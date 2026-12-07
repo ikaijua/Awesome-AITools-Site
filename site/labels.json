@@ -67,9 +67,13 @@
     "项目赞助商",
     "PROJECT SPONSORS"
   ],
-  "xuanshuDescription": [
-    "<a href=\"https://www.xuanshuapi.com/\" target=\"_blank\" rel=\"noopener\"><b>玄枢API</b></a> — 面向企业、技术团队和个人开发者的新一代 AI 模型路由网关，提供企业级稳定性的全球顶级模型（Claude、GPT、Grok 等）一站式 API 接入。充值享八折，模型 2 折起，注册送 5 美金，企业支持开票；点<a href=\"https://www.xuanshuapi.com/register?aff=AWESOME-AI-TOOLS&promo=AWESOME-AI-TOOLS\" target=\"_blank\" rel=\"noopener\">此链接</a>注册额外获赠 5 美金额度。",
-    "<a href=\"https://www.xuanshuapi.com/\" target=\"_blank\" rel=\"noopener\"><b>Xuanshu API</b></a> — a next-generation AI model routing gateway for enterprises, technical teams, and individual developers, providing one-stop API access to world-class top models (Claude, GPT, Grok, etc.) with enterprise-grade stability. Recharge and enjoy 20% off, models starting from 20% of the original price, $5 free upon registration, invoice support for enterprises. Click <a href=\"https://www.xuanshuapi.com/register?aff=AWESOME-AI-TOOLS&promo=AWESOME-AI-TOOLS\" target=\"_blank\" rel=\"noopener\">this link</a> to register and get an extra $5 credit."
+  "zapplyDescription": [
+    "<a href=\"https://app.zapply.jobs/onboarding/?ref=github-cta-ikaijua\" target=\"_blank\" rel=\"noopener\"><b>Zapply</b></a> — 求职申请平台，提供可快速自动填写职位申请的 Chrome 扩展、专属职位列表、多份简历个人档案，以及求职申请进度跟踪与坚持奖励。",
+    "<a href=\"https://app.zapply.jobs/onboarding/?ref=github-cta-ikaijua\" target=\"_blank\" rel=\"noopener\"><b>Zapply</b></a> — a job-application platform with an autofill Chrome extension, a dedicated job board, multiple resume profiles, and application tracking with streaks and commitment awards."
+  ],
+  "zapplyCta": [
+    "立即体验 Zapply ↗",
+    "Get Started ↗"
   ],
   "becomeSponsor": [
     "成为赞助商 ↗",

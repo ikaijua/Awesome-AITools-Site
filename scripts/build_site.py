@@ -263,7 +263,7 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=()):
         )
     if not zh:
         page = page.replace('CONTRIBUTING-CN.md', 'CONTRIBUTING.md')
-    page = page.replace('style.css?v=sponsors-full-20261006', 'style.css?v=weekly-v1').replace('app.js?v=static-directory-v1', 'app.js?v=weekly-v1')
+    page = page.replace('style.css?v=sponsors-full-20261006', 'style.css?v=sponsors-zapply-v1').replace('app.js?v=static-directory-v1', 'app.js?v=weekly-v1')
     prefix = relative("", current)
     for asset in ("style.css", "app.js", "assets/"):
         page = page.replace(f'="{asset}', f'="{prefix}{asset}')
