@@ -9,11 +9,11 @@
     "OpenAI 年化收入增速放缓/千问开源 35B 轻量神模/GPT-6 十二次全通最难网络靶场"
   ],
   "summary": [
-    "OpenAI 与 Claude 同周连发顶级数学难题反例，结论均待学界独立核验",
+    "OpenAI 与 Claude 同周连发顶级数学难题反例，DeepMind 开源约 2.8 万篇论文 Lean 4 形式化库",
     "OpenAI 年化收入据报约 500 亿美元但增速放缓，Cognition 与 Baseten 均获 30 亿美元级融资",
     "MiniMax 2.74T 旗舰 M4 与千问 Qwen4-35B-A3B 同日亮相，DeepSeek 风险政策上线 26 小时后撤下"
   ],
-  "description": "Awesome AI Tools 第 2026.11.30–12.06 期 AI 周刊：精选本周 24 条全球 AI 重磅动态，涵盖黎曼猜想与四维庞加莱猜想进展、ARC Prize 2026 开源大奖、OpenAI/Cognition/Baseten 资本动态、MiniMax M4 与 Qwen4-35B-A3B 发布及 AI 安全监管风向。",
+  "description": "Awesome AI Tools 第 2026.11.30–12.06 期 AI 周刊：精选本周 25 条全球 AI 重磅动态，涵盖黎曼猜想与四维庞加莱猜想进展、DeepMind 2.8 万篇论文 Lean 4 形式化库、ARC Prize 2026 开源大奖、OpenAI/Cognition/Baseten 资本动态、MiniMax M4 与 Qwen4-35B-A3B 发布及 AI 安全监管风向。",
   "source_url": "https://github.com/ikaijua/Awesome-AITools/discussions/1823",
   "banner": "assets/weekly/2026-12-06-banner.jpg",
   "items": [
@@ -59,6 +59,17 @@
         "12 月 2 日，Anthropic 在 GitHub 上公开一篇直接署名 Claude 的数学论文，宣称由内部 Claude 研究模型构造出了泛函分析经典难题「希尔伯特空间不变子空间问题」的反例，并同步释出 Lean 4 形式化证明代码供外界检查。",
         "这一开放难题在数学界悬置数十年，核心探讨在无限维可分复希尔伯特空间中对向量做有界线性变换时，是否总能找到一块「变换后仍留在自身内部」的非平凡闭局部区域。论文通过显式构造一个特殊算子，给出了否定答案，团队称其思路受到 OpenAI 此前公开数学研究的启发。",
         "Anthropic 研究人员表示已检查论文论证，且 Lean 代码可通过独立内核逐行核对逻辑步调。但仓库同样明确提醒，机器只校验了形式化证明的内部逻辑，并未自动核查形式化命题是否与论文文字表述完全等价，最终结论仍有待数学界独立审查。"
+      ]
+    },
+    {
+      "id": "deepmind-formal-papers",
+      "emoji": "📚",
+      "title": "谷歌 DeepMind 开源 Formal Papers：约 2.8 万篇论文自动翻译为 Lean 4 形式化代码",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/1823#discussioncomment-20193265",
+      "paragraphs": [
+        "12 月 4 日，Google DeepMind 在 GitHub 开源 Formal Papers 与共享库 PaperLib，将大量数学与计算机论文的定义、引理和定理逐条翻译为 Lean 4 代码，全部经 Lean 内核校验通过且禁用 sorry。按社区对仓库的统计快照，初始收录约 27,939 篇论文，其中 27,286 篇明确标注由 Gemini 4 自动生成，规模约为 OpenAI 今年 10 月那批 722 篇的 40 倍。",
+        "项目由共享库 PaperLib（约 8.6 万个 Lean 文件，构建于 Mathlib、TauCeti 与 cslib 之上）和 42 个按年代分组的仓库组成，九成以上集中于 2020 年后发表的论文，涵盖约 1.37 万篇数学论文与约 5300 篇计算机论文。面对依赖庞大前置定理的情形，项目通过 megatheorem 标签显式追踪额外公理，全库实际动用额外公理的论文仅 27 篇。",
+        "仓库中有约 1109 篇（4.0%）被 AI 标注为「关键结论被证伪」，但第三方比对发现，可核对的 920 篇里有 219 篇（24%）原作者早已发布修订版，系统处理的其实是早期草稿。DeepMind 在官方 README 中专门写明「预期其中会有错误」，强调翻译偏差不应被解读为对原论文出错的指控；Lean 创造者 Leonardo de Moura 与数学家 Kevin Buzzard 等学者也指出，编译器只能检查代码内部推导，无法保证 AI 忠实还原了论文原意，且全部记录均未经人类专家复核。"
       ]
     },
     {
