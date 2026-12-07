@@ -16,6 +16,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/ikaijua/Awesome-AITools"
 TOOL_PAGES_FILE = ROOT / "site" / "tool_pages.json"
+WEEKLY_DIR = ROOT / "site" / "weekly"
+WEEKLY_INDEX = "zh/weekly/"
 HOMES = {"zh": "", "en": "en/"}
 LANG_CODES = {"zh": "zh-CN", "en": "en"}
 
@@ -172,7 +174,40 @@ def card(tool, lang, index=None, href=None):
     return f'<article class="card{extra}"><div class="card-top">{top}</div><div class="card-category">{category}{featured}</div><p class="card-desc">{description}</p><div class="card-bottom"><span class="fee">{fee}</span>{bottom}</div></article>'
 
 
-def homepage(data, labels, routes, lang, base, template, tool_links):
+def load_weekly_issues():
+    """Load curated AI Weekly JSON issues sorted newest-first."""
+    if not WEEKLY_DIR.is_dir():
+        return []
+    issues = []
+    seen_slugs = set()
+    for path in sorted(WEEKLY_DIR.glob("*.json")):
+        issue = json.loads(path.read_text(encoding="utf-8"))
+        slug = issue.get("slug", "")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError(f"Invalid weekly slug in {path.name}: {slug!r}")
+        if slug in seen_slugs:
+            raise ValueError(f"Duplicate weekly slug: {slug!r}")
+        seen_slugs.add(slug)
+        for field in ("date", "period", "title", "description", "items"):
+            if not issue.get(field):
+                raise ValueError(f"Missing required field {field!r} in {path.name}")
+        banner = issue.get("banner")
+        if banner and not (ROOT / "site" / banner).is_file():
+            raise ValueError(f"Weekly banner not found under site/: {banner!r}")
+        seen_ids = set()
+        for item in issue["items"]:
+            item_id = item.get("id", "")
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item_id) or item_id in seen_ids:
+                raise ValueError(f"Invalid or duplicate weekly item id {item_id!r} in {path.name}")
+            seen_ids.add(item_id)
+            if not item.get("title") or not item.get("paragraphs"):
+                raise ValueError(f"Weekly item {item_id!r} in {path.name} requires title and paragraphs")
+        issues.append(issue)
+    issues.sort(key=lambda item: (item["date"], item["slug"]), reverse=True)
+    return issues
+
+
+def homepage(data, labels, routes, lang, base, template, tool_links, issues=()):
     zh = lang == "zh"
     index = 0 if zh else 1
     current = HOMES[lang]
@@ -200,13 +235,45 @@ def homepage(data, labels, routes, lang, base, template, tool_links):
         page = page.replace('可直接浏览分类与工具链接；搜索和收藏需要 JavaScript。 Browse categories and tool links below; search and saved tools require JavaScript.', '可直接浏览分类与工具链接；搜索和收藏需要 JavaScript。')
     news_label = "AI news" if zh else "ai‑news‑en"
     from urllib.parse import quote
-    page = re.sub(r'(href=")[^"]*("[^>]*data-i18n="news")', lambda m: m[1] + REPO + '/discussions?discussions_q=' + quote('is:open label:"' + news_label + '"') + m[2], page)
+    discussions_news_url = REPO + '/discussions?discussions_q=' + quote('is:open label:"' + news_label + '"')
+    if zh and issues:
+        latest = issues[0]
+        latest_path = f"{WEEKLY_INDEX}{latest['slug']}/"
+        page = re.sub(
+            r'<a\b[^>]*data-i18n="news"[^>]*>.*?</a>',
+            f'<a href="{relative(WEEKLY_INDEX, current)}" data-i18n="news">AI 周刊</a>',
+            page,
+        )
+        page = re.sub(
+            r'(<a\b[^>]*\bid="hotWeekly"[^>]*\bhref=")[^"]*(")',
+            lambda m: m[1] + relative(latest_path, current) + m[2],
+            page,
+        )
+        page = re.sub(
+            r'(<a\b[^>]*\bhref=")[^"]*("[^>]*\bid="hotWeekly")',
+            lambda m: m[1] + relative(latest_path, current) + m[2],
+            page,
+        )
+    else:
+        page = re.sub(r'(href=")[^"]*("[^>]*data-i18n="news")', lambda m: m[1] + discussions_news_url + m[2], page)
+        page = re.sub(
+            r'<a\b[^>]*\bid="hotWeekly"[^>]*>.*?</a>',
+            f'<a href="{discussions_news_url}" target="_blank" rel="noopener" id="hotWeekly">{escape(labels["hotWeekly"][index])}</a>',
+            page,
+        )
     if not zh:
         page = page.replace('CONTRIBUTING-CN.md', 'CONTRIBUTING.md')
+    page = page.replace('style.css?v=sponsors-full-20261006', 'style.css?v=weekly-v1').replace('app.js?v=static-directory-v1', 'app.js?v=weekly-v1')
     prefix = relative("", current)
     for asset in ("style.css", "app.js", "assets/"):
         page = page.replace(f'="{asset}', f'="{prefix}{asset}')
-    payload = {"data": prefix + "data.json", "homes": {key: relative(value, current) for key, value in HOMES.items()}, "categories": {key: {name: relative(path, current) for name, path in group.items()} for key, group in routes.items()}, "tools": {name: relative(path, current) for name, path in tool_links.items()}}
+    payload = {
+        "data": prefix + "data.json",
+        "homes": {key: relative(value, current) for key, value in HOMES.items()},
+        "categories": {key: {name: relative(path, current) for name, path in group.items()} for key, group in routes.items()},
+        "tools": {name: relative(path, current) for name, path in tool_links.items()},
+        "weekly": relative(WEEKLY_INDEX, current) if (zh and issues) else "",
+    }
     page = page.replace('<!-- SITE_PAYLOAD -->', f'<script id="site-labels" type="application/json">{script_json(labels)}</script><script id="site-routes" type="application/json">{script_json(payload)}</script>')
     page = page.replace('<!-- SEO_HEAD -->', head(title, description, current, HOMES, base, lang, image=f"og/{lang}.png"))
     # The generated links make language navigation available with JavaScript disabled.
@@ -257,7 +324,7 @@ def category_page(data, routes, lang, name, path, base, tool_links):
 {head(title, description, path, alternates, base, lang, [("工具目录" if zh else "Directory", HOMES[lang]), (display, path)], image=f"og/{lang}/categories/{slug}.png", items=tools)}
 <script type="application/ld+json">{script_json(faq_schema)}</script>
 <link rel="stylesheet" href="{assets}style.css?v=static-directory-v1"></head><body class="category-page">
-<header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">{"搜索工具" if zh else "Search tools"}</a>{language_link}<a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">{"搜索工具" if zh else "Search tools"}</a>{f'<a href="{relative(WEEKLY_INDEX, path)}">AI 周刊</a>' if zh else ''}{language_link}<a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main><section class="category-intro"><nav class="breadcrumbs" aria-label="{"当前位置" if zh else "Breadcrumb"}"><a href="{home}">{"工具目录" if zh else "Directory"}</a><span aria-hidden="true"> / </span><span aria-current="page">{escape(display)}</span></nav>
 <h1>{escape(display)}</h1><p>{escape(intro)}</p><p class="category-meta">{len(tools)} {"个工具 · 内容快照：" if zh else "tools · Directory snapshot: "}{data['meta']['updatedAt']}</p></section>
 <section class="directory static-directory"><aside><h2 class="aside-title">{"浏览分类" if zh else "Browse categories"}</h2><nav aria-label="{"工具分类" if zh else "Tool categories"}">{category_navigation(data, routes, lang, path, name)}</nav></aside><div class="results"><div class="cards">{''.join(card(tool, lang, None, relative(tool_links[tool["name"]], path) if tool["name"] in tool_links else None) for tool in tools)}</div>
@@ -390,7 +457,7 @@ def tool_page(data, category_routes_, slug, lang, name, path, slug_routes, name_
 <script type="application/ld+json">{script_json(listing)}</script>
 <script type="application/ld+json">{script_json(faq_schema)}</script>
 <link rel="stylesheet" href="{assets}style.css?v=tool-pages-v1"></head><body class="category-page tool-page-body">
-<header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">{"搜索工具" if zh else "Search tools"}</a>{language_link}<a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">{"搜索工具" if zh else "Search tools"}</a>{f'<a href="{relative(WEEKLY_INDEX, path)}">AI 周刊</a>' if zh else ''}{language_link}<a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main class="tool-page"><section class="tool-hero">
 <nav class="breadcrumbs" aria-label="{"当前位置" if zh else "Breadcrumb"}"><a href="{home}">{"工具目录" if zh else "Directory"}</a><span aria-hidden="true"> / </span><a href="{relative(category_path, path)}">{escape(category)}</a><span aria-hidden="true"> / </span><span aria-current="page">{escape(name)}</span></nav>
 <div class="tool-head"><span class="tool-icon" aria-hidden="true">{escape(next((c.upper() for c in name if c.isalnum()), "✳"))}</span><div><h1>{escape(name)}</h1></div></div>
@@ -409,6 +476,136 @@ def tool_page(data, category_routes_, slug, lang, name, path, slug_routes, name_
 <footer><a class="brand" href="{home}">Awesome AI Tools</a><p>{"目录来源：" if zh else "Directory source: "}<a href="{REPO}">Awesome-AITools</a> · <a href="{REPO}/blob/main/LICENSE">CC BY 4.0</a></p><a href="#">{"回到顶部 ↑" if zh else "Back to top ↑"}</a></footer></body></html>'''
 
 
+def weekly_index_page(issues, base):
+    path = WEEKLY_INDEX
+    home = relative(HOMES["zh"], path)
+    assets = relative("", path)
+    title = "AI 周刊｜每周全球 AI 重磅动态精选 | Awesome AI Tools"
+    description = "Awesome AI Tools 社区 AI 周刊归档：以克制、高效的新闻简报形式，每周精选全球前沿模型、开源生态、资本动向与 AI 安全监管要闻。"
+    image = issues[0].get("banner") if issues and issues[0].get("banner") else "og/zh.png"
+    discussions_url = f"{REPO}/discussions?discussions_q=is%3Aopen+label%3A%22AI+news%22"
+
+    cards = []
+    for issue in issues:
+        issue_path = f"{WEEKLY_INDEX}{issue['slug']}/"
+        href = relative(issue_path, path)
+        banner_html = (
+            f'<a class="weekly-card-media" href="{href}">'
+            f'<img src="{assets}{escape(issue["banner"])}" alt="{escape(issue.get("short_title", issue["title"]))}" loading="lazy"></a>'
+            if issue.get("banner") else ""
+        )
+        summary_html = "".join(f"<li>{escape(line)}</li>" for line in issue.get("summary", []))
+        cards.append(
+            f'<article class="weekly-card">{banner_html}<div class="weekly-card-body">'
+            f'<div class="weekly-badge-row"><span class="weekly-badge">AI WEEKLY</span>'
+            f'<span class="weekly-meta-text">{escape(issue["period"])} · 共 {len(issue["items"])} 条精选</span></div>'
+            f'<h2><a href="{href}">{escape(issue["title"])}</a></h2>'
+            f'<ul class="weekly-summary">{summary_html}</ul>'
+            f'<div class="weekly-card-foot"><span class="weekly-meta-text">更新于 {escape(issue["date"])}</span>'
+            f'<a class="weekly-read-more" href="{href}">阅读本期全文 →</a></div>'
+            f'</div></article>'
+        )
+
+    collection_schema = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "AI 周刊",
+        "url": base + path,
+        "inLanguage": "zh-CN",
+        "isPartOf": {"@type": "WebSite", "name": "Awesome AI Tools", "url": base},
+    }
+    return f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title><meta name="description" content="{escape(description)}">
+{head(title, description, path, {"zh": path}, base, "zh", [("工具目录", HOMES["zh"]), ("AI 周刊", path)], image=image)}
+<script type="application/ld+json">{script_json(collection_schema)}</script>
+<link rel="stylesheet" href="{assets}style.css?v=weekly-v1"></head><body class="category-page weekly-body">
+<header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">工具目录</a><a href="{relative(WEEKLY_INDEX, path)}" aria-current="page">AI 周刊</a><a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main class="weekly-shell"><section class="weekly-index-head"><nav class="breadcrumbs" aria-label="当前位置"><a href="{home}">工具目录</a><span aria-hidden="true"> / </span><span aria-current="page">AI 周刊</span></nav>
+<h1>AI 周刊</h1><p>每周精选全球 AI 领域最值得关注的模型发布、开源项目、前沿科研、资本动向与安全监管进展，去繁就简，直击事实与口径边界。</p>
+<a class="weekly-source-link" href="{discussions_url}" target="_blank" rel="noopener">查看 GitHub Discussions 原始素材与讨论区 ↗</a></section>
+<section class="weekly-list" aria-label="历期周刊">{"".join(cards)}</section></main>
+<footer><a class="brand" href="{home}">Awesome AI Tools</a><p>目录来源：<a href="{REPO}">Awesome-AITools</a> · <a href="{REPO}/blob/main/LICENSE">CC BY 4.0</a></p><a href="#">回到顶部 ↑</a></footer></body></html>'''
+
+
+def weekly_issue_page(issue, issues, base):
+    path = f"{WEEKLY_INDEX}{issue['slug']}/"
+    home = relative(HOMES["zh"], path)
+    index_href = relative(WEEKLY_INDEX, path)
+    assets = relative("", path)
+    short_title = issue.get("short_title") or f"AI 周刊｜{issue['period']}"
+    title = f"{short_title}：{issue['title']} | Awesome AI Tools"
+    description = issue["description"]
+    image = issue.get("banner") or "og/zh.png"
+
+    toc_items = "".join(
+        f'<li><a href="#{escape(item["id"])}">{escape(item.get("emoji", "•"))} {escape(item["title"])}</a></li>'
+        for item in issue["items"]
+    )
+    sections = []
+    for item in issue["items"]:
+        paras = "".join(f"<p>{escape(p)}</p>" for p in item["paragraphs"])
+        source_link = (
+            f'<a href="{escape(item["source"])}" target="_blank" rel="noopener">原素材与参考链接 ↗</a>'
+            if item.get("source") else "<span></span>"
+        )
+        sections.append(
+            f'<section class="weekly-item" id="{escape(item["id"])}">'
+            f'<h3>{escape(item["title"])}</h3>'
+            f'{paras}'
+            f'<div class="weekly-item-meta">{source_link}<a href="#toc">↑ 返回目录</a></div>'
+            f'</section>'
+        )
+
+    banner_html = (
+        f'<figure class="weekly-banner"><img src="{assets}{escape(issue["banner"])}" alt="{escape(short_title)}"></figure>'
+        if issue.get("banner") else ""
+    )
+    source_meta = (
+        f'<a href="{escape(issue["source_url"])}" target="_blank" rel="noopener">GitHub Discussion 原始素材 ↗</a>'
+        if issue.get("source_url") else ""
+    )
+
+    idx = next((i for i, item in enumerate(issues) if item["slug"] == issue["slug"]), -1)
+    nav_links = [f'<a href="{index_href}">← 返回全部周刊</a>']
+    if idx > 0:
+        newer = issues[idx - 1]
+        nav_links.append(f'<a href="{relative(WEEKLY_INDEX + newer["slug"] + "/", path)}">下一期：{escape(newer["period"])} →</a>')
+    if 0 <= idx < len(issues) - 1:
+        older = issues[idx + 1]
+        nav_links.append(f'<a href="{relative(WEEKLY_INDEX + older["slug"] + "/", path)}">上一期：{escape(older["period"])} →</a>')
+
+    article_schema = {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": issue["title"],
+        "description": description,
+        "datePublished": issue["date"],
+        "dateModified": issue["date"],
+        "inLanguage": "zh-CN",
+        "url": base + path,
+        "image": [base + image],
+        "publisher": {"@type": "Organization", "name": "Awesome-AITools", "url": REPO},
+    }
+    return f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title><meta name="description" content="{escape(description)}">
+{head(title, description, path, {"zh": path}, base, "zh", [("工具目录", HOMES["zh"]), ("AI 周刊", WEEKLY_INDEX), (issue["period"], path)], image=image)}
+<script type="application/ld+json">{script_json(article_schema)}</script>
+<link rel="stylesheet" href="{assets}style.css?v=weekly-v1"></head><body class="category-page weekly-body">
+<header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">工具目录</a><a href="{index_href}">AI 周刊</a><a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main class="weekly-shell"><article class="weekly-article"><header class="weekly-article-head" style="height:auto;display:block;padding:0;border:0">
+<nav class="breadcrumbs" aria-label="当前位置"><a href="{home}">工具目录</a><span aria-hidden="true"> / </span><a href="{index_href}">AI 周刊</a><span aria-hidden="true"> / </span><span aria-current="page">{escape(issue["period"])}</span></nav>
+<div class="weekly-badge-row" style="margin-top:16px"><span class="weekly-badge">AI WEEKLY</span><span class="weekly-meta-text">{escape(issue["period"])} · 共 {len(issue["items"])} 条</span></div>
+<h1>{escape(issue["title"])}</h1>
+<div class="weekly-article-meta"><span>发布日期：{escape(issue["date"])}</span>{source_meta}</div></header>
+{banner_html}
+<nav class="weekly-toc" id="toc" aria-label="本期速览目录"><p class="weekly-toc-title">本期速览 · 共 {len(issue["items"])} 条</p><ol>{toc_items}</ol></nav>
+{"".join(sections)}
+<div class="weekly-article-foot">{"".join(nav_links)}<a href="#">回到顶部 ↑</a></div></article></main>
+<footer><a class="brand" href="{home}">Awesome AI Tools</a><p>目录来源：<a href="{REPO}">Awesome-AITools</a> · <a href="{REPO}/blob/main/LICENSE">CC BY 4.0</a></p><a href="#">回到顶部 ↑</a></footer></body></html>'''
+
+
 def build(output, base):
     parsed = urlsplit(base)
     if parsed.scheme not in {"https", "http"} or not parsed.netloc or parsed.query or parsed.fragment:
@@ -423,7 +620,7 @@ def build(output, base):
         shutil.rmtree(output)
     output.mkdir(parents=True)
     for entry in source.iterdir():
-        if entry.name in {"index.html", "labels.json", "tool_pages.json"}:
+        if entry.name in {"index.html", "labels.json", "tool_pages.json", "weekly"}:
             continue
         if entry.is_dir():
             shutil.copytree(entry, output / entry.name)
@@ -431,21 +628,42 @@ def build(output, base):
             shutil.copy2(entry, output / entry.name)
     data = json.loads((source / "data.json").read_text(encoding="utf-8"))
     labels = json.loads((source / "labels.json").read_text(encoding="utf-8"))
+    issues = load_weekly_issues()
+    if issues:
+        latest = issues[0]
+        labels["hotWeekly"] = [
+            f"AI 周刊（{latest['period']}）：{latest['title']}",
+            labels.get("hotWeekly", ["AI 周刊", "AI Weekly News on GitHub Discussions"])[1],
+        ]
     labels["dataNote"] = [f"内容来自项目 README · 收录快照：{data['meta']['updatedAt'].replace('-', '.')} · 功能与费用请以工具官网为准", f"Source: project README · Snapshot: {data['meta']['updatedAt']} · Check official sites for current features and pricing"]
     routes = category_routes(data)
     slug_routes, slug_names, name_routes = tool_routes(data)
     template = (source / "index.html").read_text(encoding="utf-8")
     pages = {}
+    page_lastmods = {}
+    snapshot = data["meta"]["updatedAt"]
     for lang, path in HOMES.items():
-        pages[path] = homepage(data, labels, routes, lang, base, template, name_routes[lang])
+        pages[path] = homepage(data, labels, routes, lang, base, template, name_routes[lang], issues=issues)
+        page_lastmods[path] = snapshot
     for lang, group in routes.items():
         for name, path in group.items():
             if path in pages:
                 raise ValueError(f"Duplicate page path: {path}")
             pages[path] = category_page(data, routes, lang, name, path, base, name_routes[lang])
+            page_lastmods[path] = snapshot
     for slug, targets in slug_routes.items():
         for lang, path in targets.items():
             pages[path] = tool_page(data, routes, slug, lang, slug_names[slug][lang], path, slug_routes, name_routes, base)
+            page_lastmods[path] = snapshot
+    if issues:
+        pages[WEEKLY_INDEX] = weekly_index_page(issues, base)
+        page_lastmods[WEEKLY_INDEX] = issues[0]["date"]
+        for issue in issues:
+            issue_path = f"{WEEKLY_INDEX}{issue['slug']}/"
+            if issue_path in pages:
+                raise ValueError(f"Duplicate page path: {issue_path}")
+            pages[issue_path] = weekly_issue_page(issue, issues, base)
+            page_lastmods[issue_path] = issue["date"]
     for path, body in pages.items():
         destination = output / path / "index.html"
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -453,15 +671,12 @@ def build(output, base):
     ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     sitemap = ET.Element(ns + "urlset")
-    lastmod = data["meta"]["updatedAt"]
     for path in pages:
         url = ET.SubElement(sitemap, ns + "url")
         ET.SubElement(url, ns + "loc").text = base + path
-        # Every page is rebuilt from the same upstream snapshot, so the snapshot
-        # date is the latest date any page content could have changed.
-        ET.SubElement(url, ns + "lastmod").text = lastmod
+        ET.SubElement(url, ns + "lastmod").text = page_lastmods.get(path, snapshot)
     ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
-    (output / "llms.txt").write_text(llms_txt(data, routes, base), encoding="utf-8")
+    (output / "llms.txt").write_text(llms_txt(data, routes, base, issues), encoding="utf-8")
     (output / "llms-full.txt").write_text(llms_full_txt(data, routes, base), encoding="utf-8")
     (output / ".nojekyll").touch()
     # robots.txt is only honoured at the origin root. On a project subpath it is
@@ -486,10 +701,10 @@ def build(output, base):
         f"Sitemap: {base}sitemap.xml\n",
         encoding="utf-8",
     )
-    return {"base_url": base, "pages": len(pages), "categories": {lang: len(group) for lang, group in routes.items()}}
+    return {"base_url": base, "pages": len(pages), "categories": {lang: len(group) for lang, group in routes.items()}, "weekly": len(issues)}
 
 
-def llms_txt(data, routes, base):
+def llms_txt(data, routes, base, issues=()):
     """A concise plain-text summary for AI answer engines and their crawlers."""
     lines = ["# Awesome AI Tools", ""]
     lines.append(f"> Bilingual (Chinese/English) directory of {len(data['zh'])} curated AI tools and open-source projects, maintained by the [Awesome-AITools]({REPO}) community.")
@@ -510,6 +725,13 @@ def llms_txt(data, routes, base):
     lines.append("")
     lines.append(f"- Newly added tools: [Atom]({base}feed.xml) · [JSON Feed]({base}feed.json)")
     lines.append("")
+    if issues:
+        lines.append("## AI Weekly")
+        lines.append("")
+        lines.append(f"- Archive: [AI 周刊]({base}{WEEKLY_INDEX})")
+        for issue in issues[:10]:
+            lines.append(f"- [{issue['period']} · {issue['title']}]({base}{WEEKLY_INDEX}{issue['slug']}/)")
+        lines.append("")
     lines.append("## Full catalog")
     lines.append("")
     lines.append(f"- Every entry with its description and link: [llms-full.txt]({base}llms-full.txt)")

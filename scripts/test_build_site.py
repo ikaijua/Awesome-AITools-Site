@@ -175,10 +175,20 @@ class BuiltSiteTests(unittest.TestCase):
 
     def test_sitemap_carries_snapshot_lastmod(self):
         tree = ET.parse(self.output / 'sitemap.xml')
-        lastmod = {element.text for element in tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')}
-        self.assertEqual(lastmod, {self.data['meta']['updatedAt']})
-        self.assertEqual(len(tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}url')),
-                         len(tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')))
+        ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+        issues = {self.base + f"zh/weekly/{item['slug']}/": item['date'] for item in build_site.load_weekly_issues()}
+        latest_weekly = max(issues.values()) if issues else None
+        urls = tree.findall(f'.//{ns}url')
+        self.assertGreater(len(urls), 0)
+        for url in urls:
+            loc = url.find(f'{ns}loc').text
+            lastmod = url.find(f'{ns}lastmod').text
+            if loc in issues:
+                self.assertEqual(lastmod, issues[loc], loc)
+            elif loc == self.base + 'zh/weekly/' and latest_weekly:
+                self.assertEqual(lastmod, latest_weekly, loc)
+            else:
+                self.assertEqual(lastmod, self.data['meta']['updatedAt'], loc)
 
     def test_llms_txt_lists_every_category_once_per_language(self):
         text = (self.output / 'llms.txt').read_text()
@@ -229,6 +239,29 @@ class BuiltSiteTests(unittest.TestCase):
         routes = build_site.category_routes(data)
         self.assertEqual(routes, build_site.category_routes(data))
         self.assertTrue(routes['zh']['未来分类'].startswith('zh/categories/category-'))
+
+    def test_weekly_index_and_issue_pages_render_and_link_cleanly(self):
+        issues = build_site.load_weekly_issues()
+        self.assertGreaterEqual(len(issues), 1)
+        index_url = self.base + 'zh/weekly/'
+        self.assertIn(index_url, self.pages)
+        self.assertEqual(self.pages[index_url].h1_count, 1)
+        home_links = {urljoin(self.base, href) for href in self.pages[self.base].links}
+        self.assertIn(index_url, home_links)
+        latest_url = self.base + f"zh/weekly/{issues[0]['slug']}/"
+        self.assertIn(latest_url, home_links)
+        for issue in issues:
+            issue_url = self.base + f"zh/weekly/{issue['slug']}/"
+            self.assertIn(issue_url, self.pages)
+            page = self.pages[issue_url]
+            self.assertEqual(page.h1_count, 1)
+            self.assertIn('toc', page.ids)
+            for item in issue['items']:
+                self.assertIn(item['id'], page.ids)
+            articles = [script for script in page.scripts if script.get('@type') == 'NewsArticle']
+            self.assertEqual(len(articles), 1, issue_url)
+            self.assertEqual(articles[0]['headline'], issue['title'])
+        self.assertIn(index_url, (self.output / 'llms.txt').read_text())
 
     def test_invalid_base_url_is_rejected(self):
         for value in ('relative/path', 'javascript:alert(1)', 'https://example.org/?key=value'):
