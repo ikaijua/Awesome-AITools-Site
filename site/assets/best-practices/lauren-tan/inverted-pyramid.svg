@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="t3 d3">
+  <title id="t3">高信任 Agent 环境的倒金字塔模型</title>
+  <desc id="d3">从上到下展示四层投入结构：最上层薄薄一层文字规范，中间为运行时与形式化验证，底层两层为确定性静态分析与代码架构地基</desc>
+  <defs>
+    <marker id="arrDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#4e7023"/>
+    </marker>
+    <marker id="arrUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#9a9f91"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="470" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="480" y="38" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">按「可执行性」分配精力：从低信任到高信任</text>
+  <text x="480" y="59" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#787c70">越往下越确定、越值得优先投入时间；最上面只薄薄抹一层文字</text>
+
+  <!-- Left vertical scale: Effort & Trust -->
+  <line x1="68" y1="92" x2="68" y2="392" stroke="#4e7023" stroke-width="3" marker-end="url(#arrDown)"/>
+  <text x="68" y="82" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#8b9082">低信任</text>
+  <rect x="22" y="198" width="92" height="58" rx="8" fill="#eef4e0" stroke="#c8d9a8"/>
+  <text x="68" y="222" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#3b5520">投入精力</text>
+  <text x="68" y="241" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#3b5520">&amp; 信任度 ↓</text>
+  <text x="68" y="414" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#292b26">高信任</text>
+
+  <!-- Pyramid Tier 1 (Top thin layer - Prose) -->
+  <polygon points="365,86 555,86 595,152 325,152" fill="#ffffff" stroke="#c7cdbb" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="460" y="112" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#858a7c">薄薄一层 · Prose</text>
+  <text x="460" y="135" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="700" fill="#4f544a">AGENTS.md · Rules · Skills</text>
+
+  <!-- Pyramid Tier 2 (Verification) -->
+  <polygon points="315,162 605,162 652,240 268,240" fill="#f0f5e5" stroke="#c2d69b" stroke-width="1.5"/>
+  <text x="460" y="188" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#4f632e">验证层 · 抓 Bug 并确认意图对齐</text>
+  <text x="460" y="211" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="750" fill="#222a1b">运行时验证 &amp; 形式化验证</text>
+  <text x="460" y="230" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5b664f">CDP · Feature Map · 自研 CLI · TLA+ · Lean · Bombadil</text>
+
+  <!-- Pyramid Tier 3 (Static Analysis & Tests) -->
+  <polygon points="258,250 662,250 712,330 208,330" fill="#e1ecC8" stroke="#9ec05c" stroke-width="1.5"/>
+  <text x="460" y="276" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#3b5520">确定性检查 · 让构建变红的硬护栏</text>
+  <text x="460" y="299" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14.5" font-weight="750" fill="#1d2614">Lint 规则 · 类型系统 · 编译器 · 依赖图 · 测试</text>
+  <text x="460" y="319" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#465931">可复现、强制执行，报错文案直接指导 Agent 修根因</text>
+
+  <!-- Pyramid Tier 4 (Base - Architecture & API) -->
+  <polygon points="198,340 722,340 772,424 148,424" fill="#292b26"/>
+  <text x="460" y="367" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#d9f978">最硬地基 · 直接用代码本身约束</text>
+  <text x="460" y="392" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="750" fill="#ffffff">API 设计 · 架构隔离 · 目录约定 · 持续重构</text>
+  <text x="460" y="412" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#cfd6c6">从类别上消灭反模式，逼 Agent 默认就做对</text>
+
+  <!-- Right callout: Golden Rule Loop -->
+  <rect x="782" y="138" width="154" height="190" rx="12" fill="#ffffff" stroke="#d5e2b7" stroke-width="1.5"/>
+  <rect x="798" y="154" width="122" height="24" rx="12" fill="#eef4e0"/>
+  <text x="859" y="170" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">落地心法</text>
+  <text x="859" y="202" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#292b26">每次纠正 Agent</text>
+  <text x="859" y="226" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#6c8930">↓</text>
+  <text x="859" y="250" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="650" fill="#3b5520">下沉为确定性检查</text>
+  <text x="859" y="272" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">而不是往规则文档</text>
+  <text x="859" y="290" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">里再多写一行字</text>
+
+  <!-- Curved arrow connecting right card to bottom layers -->
+  <path d="M859 328 L859 382 L768 382" fill="none" stroke="#6c8930" stroke-width="2" marker-end="url(#arrDown)"/>
+</svg>

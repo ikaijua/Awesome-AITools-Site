@@ -1,509 +1,313 @@
 {
   "slug": "lauren-tan-agent-codebase-foundation",
   "date": "2026-11-16",
-  "category": "深度演讲",
+  "category": "深度演讲 · 图解",
   "tags": [
     "Agent 工程",
     "代码库约束",
-    "静态分析与验证",
+    "验证闭环",
     "架构设计"
   ],
-  "read_time": "要点速览约 5 分钟 · 含全文译稿约 15 分钟",
-  "title": "把代码库浇成 Agent 撞不过去的地基：Lauren Tan 与她一个月合入 3000 个 PR 的倒金字塔",
-  "short_title": "Lauren Tan 深度演讲：把代码库浇成 Agent 撞不过去的地基",
-  "subtitle": "Grok Bot Principal Engineer 在 AI Engineer CODE 2026 的深度演讲精读：不是「AI 怎么写代码」的心得，而是一整套把代码库改造成确定性约束系统的工程实践。",
+  "read_time": "图解速览约 3 分钟",
+  "banner": "assets/best-practices/lauren-tan/hero-garden.svg",
+  "banner_alt": "代码库是座花园，确定性护栏是水泥浇筑的地基示意图",
+  "banner_caption": "核心隐喻：代码像活物般连续涌入，工程师的角色正在变成「园丁」——浇筑水泥地基、拦截杂草，让下一个 Agent 永远只抄最好的范例。",
+  "title": "把代码库浇成 Agent 撞不过去的地基：Lauren Tan 的 3000 PR 倒金字塔",
+  "short_title": "图解 Lauren Tan 深度演讲：把代码库浇成 Agent 撞不过去的地基",
+  "subtitle": "用 6 张图看懂 Grok Bot Principal Engineer 在 AI Engineer CODE 2026 的核心工程思想：如何把代码库改造成高信任约束系统。",
   "speaker": {
-    "name": "Lauren Tan（网名 potato / 土豆姐）",
-    "role": "SpaceXAI（视频标题写作 SpaceXSI）旗下 Grok Bot 团队 Principal Engineer",
-    "bio": "此前在 Meta 参与 React Compiler，TypeScript 生态长期贡献者，Agent Skills 插件 pstack 作者",
-    "event": "AI Engineer CODE 2026 大会演讲《All Code Is Slop (Except Mine)》（切片约 17 分钟，发布于 @aiDotEngineer 频道）"
+    "name": "Lauren Tan（potato / 土豆姐）",
+    "role": "SpaceXAI · Grok Bot 团队 Principal Engineer",
+    "bio": "前 Meta React Compiler 成员 · TypeScript 生态贡献者 · pstack 作者",
+    "event": "AI Engineer CODE 2026 · 《All Code Is Slop (Except Mine)》（约 17 分钟）"
   },
   "summary": [
-    "贯穿全场的唯一判断标准：这条约束能不能让构建变红？能变红的是护栏，不能变红的只是希望。",
-    "倒金字塔模型：把精力压在代码架构、静态分析与运行时/形式化验证，而不是堆砌 AGENTS.md 与注释。",
-    "验证取代代码审查：日常 70% 的 Token 花在验证上，团队月合 11,000 PR 且回滚率稳在约 0.5%。"
+    "唯一标准：能变红的是护栏，不能变红的只是希望。",
+    "倒金字塔：精力压在代码架构、静态分析与自动验证，而非堆砌 AGENTS.md。",
+    "验证闭环：70% Token 花在验证上，Code Review 收缩成审视频、截图与状态图。"
   ],
-  "description": "深度精读 Grok Bot 工程师 Lauren Tan（土豆姐）在 AI Engineer CODE 2026 的演讲《All Code Is Slop (Except Mine)》：拆解高信任 Agent 环境的倒金字塔模型、useEffect/线程目录/禁注释三大工程案例、运行时与形式化验证实践、交叉口径核对、三个盲点及完整中文文字稿。",
+  "description": "用 6 张图解快速看懂 Grok Bot 工程师 Lauren Tan（土豆姐）在 AI Engineer CODE 2026 的核心思想：花园与水泥地基隐喻、能变红的硬护栏、高信任倒金字塔、三大工程案例、70% Token 验证闭环、外层自动模糊测试与三个冷静盲点。",
   "source_url": "https://github.com/ikaijua/Awesome-AITools/discussions/1664",
   "links": [
     {
-      "label": "GitHub Discussion #1664 原帖",
+      "label": "原帖全文文字稿（GitHub 评论）",
+      "url": "https://github.com/ikaijua/Awesome-AITools/discussions/1664#discussioncomment-19643915"
+    },
+    {
+      "label": "Discussion #1664 原帖",
       "url": "https://github.com/ikaijua/Awesome-AITools/discussions/1664"
     },
     {
-      "label": "YouTube 原视频（约 17 分钟）",
+      "label": "YouTube 原视频（17 分钟）",
       "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g"
     },
     {
       "label": "大会官方页与转录",
       "url": "https://ai.engineer/code/2026/talks/lauren-tan"
-    },
-    {
-      "label": "原帖全文文字稿评论",
-      "url": "https://github.com/ikaijua/Awesome-AITools/discussions/1664#discussioncomment-19643915"
     }
   ],
   "stats": [
     {
       "value": "3,000",
-      "label": "个人上月合入 PR",
+      "label": "个人月合 PR",
       "note": "演讲者本人口径"
     },
     {
       "value": "11,000",
-      "label": "团队上月合入 PR",
+      "label": "团队月合 PR",
       "note": "10 月约 227 人贡献"
     },
     {
       "value": "~0.5%",
-      "label": "生产环境回滚率",
-      "note": "约每天切 1 个稳定版"
+      "label": "生产回滚率",
+      "note": "约每天 1 个稳定版"
     },
     {
       "value": "70%",
-      "label": "用于验证的 Token 占比",
-      "note": "成本从「写」转到「证明写对」"
+      "label": "验证 Token 占比",
+      "note": "从「写」转向「证明对」"
     }
   ],
   "thesis": {
-    "label": "全场贯穿到底的判断标准",
+    "label": "全场贯穿到底的一条标准",
     "text": "这条约束能不能让构建变红？能变红的是护栏，不能变红的只是希望。"
   },
-  "lead_note": [
-    "2026 年 AI Engineer CODE 2026 大会演讲，视频切片约 17 分钟，发布于 @aiDotEngineer 频道。演讲人 Lauren Tan，网名 potato（中文圈称「土豆姐」），自述在 SpaceXAI（视频标题写作 SpaceXSI）旗下 Grok Bot 团队工作，大会页标注 Principal Engineer；此前在 Meta 参与 React Compiler，也是 TypeScript 生态的长期贡献者，并做出了 pstack 这套 Agent Skills。",
-    "值得完整听一遍的理由是：她给的不是「AI 怎么写代码」的心得，而是一整套把代码库改造成约束系统的工程实践。她个人上月往生产环境合入 3000 个 PR，团队上月合入 11000 个，客户端约每天切一个稳定版，回滚率稳定在约 0.5%；而且启动、打字、切换会话这些指标，比刚上线时更快。「AI 写代码必然堆技术债」这个判断，第一次有了像样的反例。",
-    "本页前半部分呈现背景梳理、核心要点提炼、口径核对与盲点拆解，文末附完整演讲中文文字稿与「写在后面」的复盘点评。"
-  ],
   "sections": [
     {
-      "id": "why-worth-watching",
-      "toc": "一、为什么这场演讲值得完整听一遍",
-      "title": "一、为什么这场演讲值得完整听一遍",
+      "id": "guardrail-vs-wish",
+      "toc": "一、护栏 vs 希望",
+      "title": "一、核心原则：能变红的才是护栏",
       "blocks": [
         {
-          "type": "subheading",
-          "text": "它同时反驳了两种流行叙事"
+          "type": "figure",
+          "src": "assets/best-practices/lauren-tan/guardrail-vs-wish.svg",
+          "alt": "对比软约束文字规范与硬约束构建红灯两种机制",
+          "caption": "在 Agent 时代，注释、文档和规则不再只是给人看的说明，而是喂给下一个模型的输入。"
         },
         {
-          "type": "paragraphs",
+          "type": "highlights",
           "items": [
-            "一种认为软件工程已经过时，工程师只需要写提示词；另一种认为模型生成的代码必然堆成技术债——快是快，欠的都是债。",
-            "这场演讲用一组生产数据把两边都推了回去。AI 没有削弱传统软件工程，反而**把静态分析、架构隔离、运行时验证、形式化验证的使用成本打下来一个数量级**。这些实践过去因为「人太贵」而普及不了，现在它们第一次变得划算。",
-            "她的原话是：**我们正进入软件测试与验证的黄金时代。**"
-          ]
-        },
-        {
-          "type": "subheading",
-          "text": "它真正的锋芒在「约束能不能被执行」，不在工具清单"
-        },
-        {
-          "type": "paragraphs",
-          "items": [
-            "全场只有一条判断标准贯穿到底：**这条约束能不能让构建变红**。能变红的是护栏，不能变红的只是希望。",
-            "`AGENTS.md`、rules、skills、代码风格指南全部属于后者。她说得很直白：只有这些东西，代码库变成一堆垃圾只是时间问题。"
-          ]
-        },
-        {
-          "type": "subheading",
-          "text": "它还是一个关于激励结构的论证"
-        },
-        {
-          "type": "paragraphs",
-          "items": [
-            "为什么禁注释不是洁癖？因为在 Agent 时代，注释、文档、rules 从「给人看的说明」变成了「给模型抄的输入」。注释里写下的自我辩护，会被下一个 Agent 当成既成惯例照抄，于是权宜之计开始自我繁殖。",
-            "这是全场最有迁移价值的一个观察。它可以推广到任何「模型把历史行为当作规范」的场景。"
+            {
+              "label": "反驳两种误区",
+              "text": "软件工程没有过时，AI 写代码也不必然堆债——AI 把静态分析、架构隔离和形式化验证的成本打低了一个数量级。"
+            },
+            {
+              "label": "激励结构变化",
+              "text": "临时绕路和辩护注释会被下一个 Agent 当成既成惯例照抄；唯一挡得住的，是能让构建直接变红的确定性规则。"
+            }
           ]
         }
       ]
     },
     {
-      "id": "core-takeaways",
-      "toc": "二、核心要点",
-      "title": "二、核心要点",
+      "id": "inverted-pyramid",
+      "toc": "二、高信任倒金字塔",
+      "title": "二、精力分配：高信任倒金字塔",
       "blocks": [
         {
-          "type": "subheading",
-          "id": "inverted-pyramid",
-          "text": "1. 倒金字塔：按「可执行性」而不是「重要性」分配精力"
+          "type": "figure",
+          "src": "assets/best-practices/lauren-tan/inverted-pyramid.svg",
+          "alt": "按可执行性分配精力的四层倒金字塔模型",
+          "caption": "越底层越确定、越值得投入；最上层的 AGENTS.md / Rules / Skills 只能薄薄抹一层。"
         },
         {
-          "type": "pyramid",
-          "caption": "Lauren Tan 的高信任 Agent 环境倒金字塔（越往下越确定、越值得优先投入）",
-          "layers": [
+          "type": "highlights",
+          "items": [
             {
-              "level": "薄薄一层 · 低信任 / 靠判断力",
-              "title": "Prose：Rules · Skills · AGENTS.md",
-              "detail": "需要靠模型判断力才生效，会被忘、会被漏、会被过度解读；只能放在最上层作为补充。",
-              "tone": "soft"
+              "label": "底层双保险",
+              "text": "用 API 设计、目录架构 + 类型/编译器/Lint/依赖图，逼 Agent **默认就做对**。"
             },
             {
-              "level": "中间层 · 验证与意图对齐",
-              "title": "运行时验证 & 形式化验证",
-              "detail": "Chrome DevTools Protocol、Feature Map、自研 CLI、TLA+、Lean、Bombadil —— 抓 bug、检不变量，并确认 Agent 真理解了你的意图。",
-              "tone": "mid"
-            },
-            {
-              "level": "底层护栏 · 确定性检查（让构建变红）",
-              "title": "Lint 规则 · 类型系统 · 编译器 · 依赖图检查 · 测试",
-              "detail": "可复现、强制执行；报错文案直接喂回给 Agent，指示它去修根因而不是绕路打补丁。",
-              "tone": "hard"
-            },
-            {
-              "level": "最硬地基 · 确定性结构",
-              "title": "代码本身：API 设计 · 架构隔离 · 重构",
-              "detail": "从类别上消灭反模式，约束 Agent 能做什么，逼它默认就做对。",
-              "tone": "foundation"
+              "label": "落地总原则",
+              "text": "**每一次纠正 Agent，都下沉成一个确定性检查**，而不是往规则文档里再多加一行字。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "three-cases",
+      "toc": "三、三大工程案例",
+      "title": "三、三大案例：消灭「吃分寸感」的反模式",
+      "blocks": [
         {
-          "type": "bullets",
-          "items": [
-            "最硬的两层是**确定性的**，直接用代码本身：API 设计、架构、重构，以及 lint 规则、类型系统、编译器、依赖图检查、测试。这两层合起来，能约束 Agent 能做什么，**逼它默认就做对**。",
-            "中间层是验证：运行时验证与形式化验证，用来抓 bug、检查不变量（invariants），**同时还能检验 Agent 到底有没有理解你的目标和意图**。",
-            "最上层薄薄抹一层 prose：rules、skills、`AGENTS.md`——**需要靠判断力才生效，会被忘、会被漏、会被过度解读**。",
-            "落地原则是：**每一次纠正 Agent，都要变成一个确定性检查**，或者用更好的 API 设计与架构把那类问题从类别上消灭。做够多次之后，code review 要盯的东西越来越少，直到「已经没什么可审的了」。"
-          ]
-        },
-        {
-          "type": "subheading",
-          "id": "codebase-as-garden",
-          "text": "2. 代码库是 Agent 最大的输入，所以它是记忆，不是资产"
-        },
-        {
-          "type": "bullets",
-          "items": [
-            "Agent 的输出取决于输入，而代码库是最大的几路输入之一。",
-            "任何临时绕路、反模式、废弃代码、技术债，都会被下一个 Agent 原样照抄。原因很简单：**它在你代码库里看起来就是既成惯例**。",
-            "她的比喻是**花园**：代码从「一次几个 PR」变成「一股连续的、像活物的水流」。她 2024 年审的是同事写的 3 个 PR，今天这个数字更像 300。",
-            "而**你立起来的约束是水泥地基**，新代码绕着它生长。于是工程师这份工作正在变成**园丁**：把代码库保持洁净，让 Agent 抄的永远是最好的那部分。"
-          ]
-        },
-        {
-          "type": "subheading",
-          "id": "three-cases",
-          "text": "3. 三个案例：需要分寸感的东西，对 Agent 就是不可用的"
-        },
-        {
-          "type": "cases",
-          "items": [
-            {
-              "tag": "案例 01 · API 约束",
-              "title": "禁掉产品代码里的 useEffect",
-              "problem": "理由不是它没用，而是「什么时候该用」没有确定信号。她引用的调侃是：用 useEffect 得先读个博士。",
-              "solution": "在产品代码里直接禁掉，只在自研客户端框架 Dune 的 API 内部允许使用。",
-              "outcome": "这类问题被从类别上消灭，code review 再也不用人工抓。"
-            },
-            {
-              "tag": "案例 02 · 目录结构传上下文",
-              "title": "只留 electron-main 与 electron-renderer 两个顶层目录",
-              "problem": "在 Cursor（Electron 应用）里观察到，Agent 爱把主线程代码 import 进渲染线程，造成长任务和卡顿。",
-              "solution": "顶层约定只留 `electron-main` 和 `electron-renderer` 两个目录，跨目录 import 由依赖图分析器加 lint 规则直接禁止。",
-              "outcome": "把「该在哪个线程」从容易出错的判断题，降级成确定性的路径题。"
-            },
-            {
-              "tag": "案例 03 · 堵死逃逸口",
-              "title": "禁掉 99% 的代码注释",
-              "problem": "注释容易变陈旧、人类本来也不读；更要命的是它不可执行，还给了 Agent 一个辩护场所（「这事太难，先绕过去」）。Cursor 时期定时器补丁与注释互相壮胆，导致 major GC 满天飞。",
-              "solution": "禁掉 99% 的注释，改为把 lint 规则的报错文案写得极其具体：直接指示 Agent 去修根因。",
-              "outcome": "消除权宜之计自我繁殖的温床，让约束真正可执行。"
-            }
-          ]
+          "type": "figure",
+          "src": "assets/best-practices/lauren-tan/three-guardrails.svg",
+          "alt": "禁用 useEffect、双目录线程隔离与禁用 99% 注释三大工程案例图解",
+          "caption": "凡是用好需要拿捏分寸的东西，对人类是灵活性，对 Agent 往往就是 slop 的源头。"
         },
         {
           "type": "callout",
           "title": "可迁移的架构评审标准",
-          "text": "**这个 API 是否存在「用对了很聪明、用错了很危险」的档位？** 对人类那是灵活性，对 Agent 就是 slop 的生产许可证。"
-        },
-        {
-          "type": "subheading",
-          "id": "verification-replaces-review",
-          "text": "4. Code Review 收缩成审「验证产物」"
-        },
-        {
-          "type": "bullets",
-          "items": [
-            "审的是**视频、截图、状态图、形式化验证结果**，而不是逐行看 diff。",
-            "**运行时验证**：给 Agent 一个能自己把代码跑起来的手段，并让它使用人类在用的调试工具，比如 Chrome DevTools Protocol。",
-            "配套 **Feature Map**：用户视角的全功能 sitemap，把「左边侧边栏那个东西」变成可寻址的共享词汇。",
-            "配套**自研 CLI**：在 skill 中嵌入自研 CLI，复用同一个 CLI 与 driver，既省 Token 又可测试。",
-            "**形式化验证与属性测试**：用 **TLA+** 对跨设备、跨平台的通知流做模型检查；用 **Lean** 证明自研虚拟列表库不会出现闪烁抖动；UI 侧在试属性测试库 **Bombadil**。她明确限定：还在实验、不是银弹、只是又一层。",
-            "全场最硬的一个数字来自她引用的同行转变：六个月前因隐蔽 bug 不敢信任 Agent，六个月后**每天 70% 的 Token 花在验证上**。她说自己的大部分 Token 用量也在验证上——**成本没有消失，只是从「写」转移到了「证明写对了」。**"
-          ]
-        },
-        {
-          "type": "subheading",
-          "id": "returns",
-          "text": "5. 投入换来的回报"
-        },
-        {
-          "type": "bullets",
-          "items": [
-            "团队上月 11,000 个 PR 进生产环境，**约每天切一个新稳定版**；10 月有约 227 人至少合入一个 PR，其中包括大量并不了解上下文的顺路贡献者。",
-            "反直觉的是：**被回滚的 PR 按比例反而更低，稳定在大约 0.5%**。",
-            "性能不是持平，而是在多个维度上比刚上线时更好：启动、打字、新建会话、切换会话全部变快。同时她强调 Grok Bot **目前仍然是 Electron 应用**，天花板依然存在。",
-            "**外层循环**：每切一个新版本，Grok Bot 会自动新开一个 Cursor 项目，**把整个应用、整个构建做一次模糊测试**——像真实用户那样跑应用找 bug，然后为每个 bug 开出已修复的 PR 并自动合并。"
-          ]
+          "text": "**这个 API 是否存在「用对了很聪明、用错了很危险」的档位？** 如果有，把它封进框架内部，用确定性约束替代人工拿捏。"
         }
       ]
     },
     {
-      "id": "quotes",
-      "toc": "三、五句可直接引用的原话",
-      "title": "三、五句可直接引用的原话（中译）",
+      "id": "verification-loop",
+      "toc": "四、验证取代审查",
+      "title": "四、验证闭环：70% Token 花在「证明写对了」",
       "blocks": [
         {
-          "type": "quotes",
+          "type": "figure",
+          "src": "assets/best-practices/lauren-tan/verification-loop.svg",
+          "alt": "70% Token 投入验证与用验证产物替代人工看 Diff 的流程图",
+          "caption": "软件测试与验证正进入黄金时代：成本没有消失，只是从「写代码」转移到了「验证对」。"
+        },
+        {
+          "type": "highlights",
+          "columns": 3,
           "items": [
             {
-              "text": "如果你只有规则、机器人、技能和一份代码风格指南，你的代码库变成一堆垃圾只是时间问题。"
+              "label": "运行时验证",
+              "text": "让 Agent 跑起真实应用，用 **CDP**、用户视角 **Feature Map** 和**自研 CLI** 自测省 Token。"
             },
             {
-              "text": "凡是用好它需要拿捏分寸的东西，最后往往都变成 slop。",
-              "context": "谈 useEffect 被禁"
+              "label": "形式化验证（实验中）",
+              "text": "**TLA+** 查跨端通知流，**Lean** 证明自研虚拟列表无闪烁抖动；非银弹，只是又一层护栏。"
             },
             {
-              "text": "注释最要命的一点是它不可执行：看起来出于好意的提醒，从来不会变成你真能依赖的东西。"
-            },
-            {
-              "text": "如果你内层的编码循环产出的就是 slop，把这个循环自动化只会产出更多 slop。"
-            },
-            {
-              "text": "Agent 让我们能测试一切，程度远超以往经济上可行的边界。",
-              "context": "她称这是软件测试与验证的黄金时代"
+              "label": "UI 属性测试 & 状态图",
+              "text": "试用 **Bombadil** 抓 UI Bug，配合 pstack 的 **state chart**，看图和视频就能审完 PR。"
             }
           ]
         }
       ]
     },
     {
-      "id": "fact-check",
-      "toc": "四、交叉核对：事实与口径边界",
-      "title": "四、交叉核对：哪些是可核事实，哪些是她本人的说法",
+      "id": "outer-loop",
+      "toc": "五、飞轮与金句",
+      "title": "五、外层飞轮：地基牢固后才谈自动化",
       "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/lauren-tan/outer-loop-results.svg",
+          "alt": "每日切稳定版并自动模糊测试与自动提修复 PR 的外层飞轮及团队指标",
+          "caption": "内层地基足够硬，才能放手跑「发版 → 自动 Fuzz → 自动提修复 PR → 自动合并」的外层循环。"
+        },
+        {
+          "type": "quotes",
+          "items": [
+            {
+              "text": "如果你只有规则、机器人、技能和风格指南，代码库变成一堆垃圾只是时间问题。"
+            },
+            {
+              "text": "凡是用好它需要拿捏分寸的东西，最后往往都变成 slop。",
+              "context": "谈禁掉 useEffect"
+            },
+            {
+              "text": "注释最要命的一点是它不可执行：善意提醒从来不会变成你能依赖的护栏。"
+            },
+            {
+              "text": "如果你内层循环产出的就是 slop，自动化只会产出更多 slop。"
+            },
+            {
+              "text": "Agent 让我们能测试一切，程度远超以往经济上可行的边界。",
+              "context": "软件测试与验证的黄金时代"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "critical-view",
+      "toc": "六、盲点与核对",
+      "title": "六、冷静看待：三个盲点与口径边界",
+      "blocks": [
+        {
+          "type": "numbered",
+          "items": [
+            {
+              "title": "极端个体样本，不可简化为「多写几条 Lint」",
+              "body": "前提包含 React Compiler 背景、从零定制的 Dune 框架与成熟 CI 自动合并体系。"
+            },
+            {
+              "title": "单位成本这一格是空的",
+              "body": "演讲强调验证吃掉大头 Token，但未公布每个合入 PR 的真实美元成本。"
+            },
+            {
+              "title": "未展开「谁来兜底」与事故治理",
+              "body": "0.5% 回滚率可能意味着自动回滚更快，而非故障更少；高并发自动合并需配套分级兜底。"
+            }
+          ]
+        },
         {
           "type": "table",
           "headers": [
-            "演讲中的说法",
-            "性质",
-            "外部核对"
+            "演讲中的关键说法",
+            "信息性质",
+            "核对边界"
           ],
           "rows": [
             [
-              "个人上月 3000 个 PR、团队 11000 个、回滚率约 0.5%、10 月 227 人贡献",
+              "个人 3000 PR / 团队 11000 PR / 回滚 ~0.5% / 227 人贡献",
               "演讲者本人口径",
-              "未见公开可复算的统计口径；「PR」的切分粒度未定义"
+              "无公开复算口径，PR 切分粒度未定义；此前不同场合自述月 PR 数为 2000 / 2500 / 4000"
             ],
             [
-              "她公开自述的月度 PR 数在不同场合为 2000 / 2500 / 4000",
-              "演讲者公开帖子",
-              "中文媒体梳理过这一路变化，前后口径不一致"
-            ],
-            [
-              "30 天 1.5 万亿 Token、外推「年化 1.32 亿美元」",
+              "「30 天 1.5 万亿 Token / 年化 1.32 亿美元」",
               "第三方推算",
-              "被指出未区分 input / output / cache write / cache read 四种计价，误差可达一两个数量级"
+              "未区分 input / output / cache 计价，误差可达一两个数量级"
             ],
             [
-              "「70% 的 Token 花在验证上」",
-              "他人推文，经演讲者转述",
-              "原帖未在本次核对中定位到，仅作线索"
+              "「70% Token 花在验证上」",
+              "转述他人推文",
+              "原帖未在核对中定位到，仅作趋势参考"
             ],
             [
-              "TLA+ / Lean / Bombadil 已在生产使用并抓到 bug",
+              "TLA+ / Lean / Bombadil 已抓到生产 Bug",
               "公司实践自述",
-              "无第三方验证，本人亦限定为「还在实验」"
+              "无第三方验证，演讲者本人亦限定为「实验阶段」"
             ],
             [
-              "约每天一个稳定版、性能优于多款同类 Agent UI",
+              "约每天 1 个稳定版，性能优于同类 Agent UI",
               "演讲者说法",
-              "「优于其他 Agent UI」为对比性主张，未给测量方法与对象"
+              "对比性主张，未给出公开基准与测量对象"
             ]
           ]
         }
       ]
     },
     {
-      "id": "blind-spots",
-      "toc": "五、三个值得留意的盲点",
-      "title": "五、听这场演讲时该留意的三个盲点",
+      "id": "further-reading",
+      "toc": "七、原片与全文",
+      "title": "七、观看原片与阅读完整文字稿",
       "blocks": [
         {
-          "type": "numbered",
+          "type": "action_cards",
           "items": [
             {
-              "title": "它是极端个体样本，不是可复现基准",
-              "body": "她的技术背景（React Compiler、TypeScript）、团队从零为 Agent 写的 Dune 框架，以及成熟的 CI 与自动合并策略，共同构成前提。把结论简化成「多写几条 lint 规则」会误导。"
+              "badge": "完整中译",
+              "title": "阅读全文演讲文字稿（含「写在后面」复盘）",
+              "desc": "本页仅保留图解与核心思想；逐章完整中文译稿保存在 GitHub Discussion 原帖评论中。",
+              "cta": "前往 GitHub 读全文 ↗",
+              "url": "https://github.com/ikaijua/Awesome-AITools/discussions/1664#discussioncomment-19643915",
+              "primary": true
             },
             {
-              "title": "单位成本这一格是空的",
-              "body": "演讲只说 Token 很贵、验证占大头，没有给出「每个合入的 PR 成本多少」。在一个把月合 3000 个 PR 当卖点的演讲里，这恰恰是最难回答、也最该被追问的一格。"
+              "badge": "原版视频",
+              "title": "All Code Is Slop (Except Mine) — Lauren Tan",
+              "desc": "AI Engineer CODE 2026 演讲原片（@aiDotEngineer，约 17 分钟）。",
+              "cta": "YouTube 观看 ↗",
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g"
             },
             {
-              "title": "它没有回答「谁来兜底」",
-              "body": "当 Agent 自动合并、自动 fuzz、自动修 bug，一次误判的传播速度也是同一个量级。演讲给了回滚率，但没有讲事故时长、故障分级与人工介入通道；而 0.5% 回滚率本身，也可能意味着「问题被更早地自动回滚」，而不是「问题更少」。"
+              "badge": "官方转录",
+              "title": "AI Engineer CODE 2026 大会官方页",
+              "desc": "查看大会原版议程介绍与机器转录时间轴（0:00 开场 → 2:25 倒金字塔 → 10:02 验证 → 15:33 行动清单）。",
+              "cta": "打开大会页 ↗",
+              "url": "https://ai.engineer/code/2026/talks/lauren-tan"
+            },
+            {
+              "badge": "社区讨论",
+              "title": "Awesome-AITools Discussion #1664",
+              "desc": "查看原始整理帖、修正项说明及社区读者反馈。",
+              "cta": "参与讨论 ↗",
+              "url": "https://github.com/ikaijua/Awesome-AITools/discussions/1664"
             }
           ]
         }
       ]
-    },
-    {
-      "id": "timeline",
-      "toc": "六、章节时间轴",
-      "title": "六、章节时间轴",
-      "blocks": [
-        {
-          "type": "table",
-          "variant": "timeline",
-          "headers": [
-            "时间",
-            "章节"
-          ],
-          "rows": [
-            ["0:00", "开场：一个月 3000 个 PR 进生产环境"],
-            ["2:25", "倒金字塔：从低信任到高信任"],
-            ["3:21", "代码库是座花园，约束是水泥地基"],
-            ["5:20", "Dune 与 useEffect：把反模式从类别上消灭"],
-            ["7:18", "命令式定时器与注释逃逸口"],
-            ["10:02", "验证取代代码审查"],
-            ["12:13", "70% 的 Token 花在验证上"],
-            ["13:46", "每天一个稳定版，回滚率约 0.5%"],
-            ["15:33", "行动清单与结语"]
-          ],
-          "note": "表内为切片内的相对时长，按大会官方转录页的时间轴折算。"
-        }
-      ]
-    },
-    {
-      "id": "sources",
-      "toc": "七、观看与出处",
-      "title": "七、观看与出处",
-      "blocks": [
-        {
-          "type": "bullets",
-          "items": [
-            "视频：[All Code Is Slop (Except Mine) — Lauren Tan](https://www.youtube.com/watch?v=O_zcc6Xl12g)（@aiDotEngineer，约 17 分钟）",
-            "大会页与官方转录：[https://ai.engineer/code/2026/talks/lauren-tan](https://ai.engineer/code/2026/talks/lauren-tan)",
-            "社区原帖与讨论：[ikaijua/Awesome-AITools Discussion #1664](https://github.com/ikaijua/Awesome-AITools/discussions/1664)（全文文字稿原评论见 [#discussioncomment-19643915](https://github.com/ikaijua/Awesome-AITools/discussions/1664#discussioncomment-19643915)）",
-            "转录整理说明：原帖整理时因本机 YouTube 直连超时，音频下载与自动字幕未能取得；逐字稿取自大会官方页的机器转录稿，译文按语义整理，并修正了明显的识别错误（Grabbot / Grathbot → Grok Bot；SpaceXsi → SpaceXAI；slap → slop；agents.mmd → AGENTS.md；TA plus → TLA+）。如与视频原声有个别出入，以原声为准。"
-          ]
-        }
-      ]
     }
-  ],
-  "transcript": {
-    "id": "full-transcript",
-    "toc": "附录：全文演讲文字稿（中文）",
-    "title": "附录：全文演讲文字稿（中文）",
-    "intro": [
-      "本文为 Lauren Tan 在 AI Engineer CODE 2026 大会演讲《All Code Is Slop (Except Mine)》的全文中译。原文为英文口语，官方页的源转录是机器识别稿，识别错误较多。",
-      "译文按语义整理并修正了明显的识别错误，保留了发言顺序与自我修正，删去少量语气词，未删减实质内容。术语首次出现时附英文原词。正文为单人演讲，通篇发言人为 Lauren Tan，不再逐段标注；文中出现的产量、回滚率等数字全部为演讲者本人口径，未做第三方复算。"
-    ],
-    "chapters": [
-      {
-        "id": "transcript-opening",
-        "title": "开场",
-        "time": "0:00",
-        "paragraphs": [
-          "大家好。不知道你们能不能看到我的幻灯片。我叫 Potato，也就是 Lauren，今天很高兴能和大家聊聊。先给我们的技术团队一点掌声，他们刚帮我搞定笔记本。（掌声）好，我看到画面了。",
-          "再次自我介绍，我叫 Potato，我在 SpaceXAI 做 Grok Bot。先举个手：在座有多少人看过别人写的代码，然后心想「这全是垃圾（slop）」？（笑）我自己也干过这事。但今天我要说服你，你可以把那些 slop 炼成金子。",
-          "上个月我干了件挺疯狂的事——我往生产环境合了 3000 个 pull request。在 Agent 出现之前，我们其实从来不在意数量这件事，除非是那种极端的例外。在前公司我们管这种人叫「编码机器」，比如 Bret Taylor。他很有名的一次是在一个周末把整个 Google Maps 重写了一遍，就是那种生产力离谱的工程师。而有了 Agent，现在人人都可以当编码机器。",
-          "我的论点是：软件工程师这份工作的「元工作」，是想办法在产能大幅提升的同时，让代码质量不掉、甚至更好。有人喜欢把这叫「软件工厂」，我喜欢说得更简单一点——这件事的核心是信任。不是盲目的信任，而是去投资你的 Agent 所处的环境，好让你能相信它会做对的事。",
-          "这条路要花不少功夫。我花了六个月才做到能合几千个 PR，其中很多是在我睡觉时合掉的。但这确实做得到，而且你们会比我快得多。我们先从「怎么把环境从低信任搬到高信任」讲起。"
-        ]
-      },
-      {
-        "id": "transcript-ch1",
-        "title": "第一章 低信任与高信任",
-        "time": "2:25",
-        "paragraphs": [
-          "这个倒金字塔，是我用来决定「该往 Agent 环境的哪个层面投时间」的模型。",
-          "最底下两层是确定性的，也就是直接用代码本身：好的 API 设计、架构、重构；lint 规则、类型系统、编译器，以及各种测试。这两层可以合起来用，去约束 Agent 能做什么，逼它默认就做对。",
-          "再往上叠验证——运行时验证和形式化验证都是很好的工具。它们用来抓 bug，检查你系统里那些希望始终成立的性质（properties）与不变量（invariants），同时也能帮你确认 Agent 到底有没有理解你的目标和意图。",
-          "最后才是在最上面薄薄地抹一层 prose，也就是 rules、skills、`AGENTS.md` 这类需要靠判断力才能生效的东西。"
-        ]
-      },
-      {
-        "id": "transcript-ch2",
-        "title": "第二章 代码库是座花园",
-        "time": "3:21",
-        "paragraphs": [
-          "我们先从代码库说起。Agent 的输出取决于输入，所以输入的质量至关重要，而你的代码库恰好就是最大的那几路输入之一。",
-          "所以每次你纠正 Agent 的时候，想一想这件事能不能变成一个确定性检查，而不是又往 rules 或 `AGENTS.md` 里加一行。因为写在代码里可复现得多，你也就能更放心地信任它。",
-          "我喜欢用的比喻是，你的代码库是一座花园。代码以前是一次几个 PR 地进来。我还记得 2024 年上班时，审的是同事写的那三个 PR，而今天这个数字更像是 300。每个工程师现在都是一个由几百甚至几千个 Agent 组成的团队的领导。代码来得太快，几乎像一股连续的水流，甚至像活的、有机的东西。",
-          "在这个比喻里，你施加的约束、你立起来的护栏，就是水泥浇筑的地基。Agent 写出的新代码会绕着它生长，就像照片里那栋被植物缠绕的建筑。所以在很多意义上，软件工程师这份工作正在变成园丁。",
-          "正因为代码是 Agent 最大的输入，任何临时绕路的写法、反模式、废弃代码、技术债，都很可能被下一个 Agent 原样照抄。因为在你代码库里，它看起来就是既成惯例的模式。这就像花园里冒出了杂草和虫害，你还没反应过来，它已经蔓延得到处都是了。所以你要把代码库尽量保持洁净，好让 Agent 抄的永远是最好的那部分。"
-        ]
-      },
-      {
-        "id": "transcript-ch3",
-        "title": "第三章 Dune 与 useEffect",
-        "time": "5:20",
-        "paragraphs": [
-          "来看几个真实例子。Dune 是我们为 Grok Bot 做的一个客户端框架，用来落地「有机架构」这个想法。技术上它其实没那么有意思，你可以把它理解成 Electron 应用的 Next.js。有意思的地方在于，它里面编码了大量约束和 lint 规则，把我们从构建桌面应用过程中学到的教训固化成了代码。",
-          "其中一条教训是：凡是用好它需要拿捏分寸的东西，最后往往都变成 slop。经典例子就是 React 里的 `useEffect`。它当然有自己的适用场景，但经常被用错。有人开玩笑说用 `useEffect` 得先读个博士。换句话说它太吃分寸，而 Agent 恰恰不擅长这件事。我们的解法简单粗暴：在产品代码里直接禁掉，只在 Dune 的一些 API 内部允许使用。于是这个问题被从类别上消灭了，我们在 code review 里再也不用去抓它。",
-          "另一个我们常用的模式是「用目录结构传递上下文」。在 Cursor（一个 Electron 应用）里我们观察到一种反模式：Agent 经常把主线程的代码 import 进渲染线程，造成长任务和卡顿。于是在 Grok Bot 和 Dune 里，我们把这件事做得极其约定化：顶层就两个目录，字面上叫 `electron-renderer` 和 `electron-main`。它们之间的 import，被我们的依赖图分析器加若干 lint 规则直接禁止。这些 lint 规则搭起来很简单，但意味着 code review 时少一件要盯的事。"
-        ]
-      },
-      {
-        "id": "transcript-ch4",
-        "title": "第四章 定时器与注释",
-        "time": "7:18",
-        "paragraphs": [
-          "还有一件让我意外的事：Agent 会把 markdown 当成给自己开脱的地方。文档、代码注释、rules、skills——它们把这些地方当作写下「我为什么可以不做对」的场所。或者你大概也见过：你随口纠正了它一句小问题，它过度解读，把它当成一条从此永远不能违反的铁律。",
-          "Cursor 里的另一个例子：Agent 特别爱用命令式定时器，`setTimeout`、`requestAnimationFrame`、`requestIdleCallback`。它们把这些当快速补丁用，但实际上是在掩盖一处架构冲突——VS Code 的命令式风格与 React 的声明式风格打架。是我们的架构选择，同时拖累了客户端性能和 Agent 的表现。",
-          "做过 JavaScript 性能优化的人都知道，大量定时器被快速创建和销毁，会引发很多 major GC，进而带来大量延迟和卡顿。但最糟的是，如你们在这张幻灯片红字里看到的，Agent 写了一堆代码注释来解释「这个权宜之计为什么是合理的」。等我们回过神，定时器已经蔓延到各处，应用性能明显受损。",
-          "在 Grok Bot 我们吸取了这个教训，决定禁掉 99% 的注释。因为注释很容易变陈旧，人类反正也不怎么读那些注释 slop。而且注释给了 Agent 一个逃逸口，让它有地方去论证「这件事太难，所以我先绕过去」。但注释最要命的一点是它不可执行。看起来出于好意的「我在注释里提醒下一个 Agent 别这么干」，最后从来不会变成你真能依赖的东西。",
-          "所以在 Grok Bot 和 Dune 里，我们现在用 lint 规则给出非常具体、非常有帮助的报错信息，指示 Agent 去修根因，而不是绕着它打补丁。",
-          "于是我们的总原则是：每一次纠正 Agent，都要变成一个确定性检查，或者想办法通过更好的 API 设计、更好的架构，从类别上消灭那一类问题。这么做得足够多次之后，你会发现 code review 里要盯的东西越来越少。到某个时点你会意识到，已经没什么可审的了，你可以让 Agent 把它们自己大部分 PR 直接合掉。"
-        ]
-      },
-      {
-        "id": "transcript-ch5",
-        "title": "第五章 验证取代代码审查",
-        "time": "10:02",
-        "paragraphs": [
-          "验证也是我们让 Agent 更自主、并提高我们对它工作信心的一大块。我们的 code review 流程现在实际上已经缩小成审「验证产物」：视频、截图、状态图、形式化验证结果。",
-          "最基础的一层是运行时验证。说白了，就是给你的 Agent 一个能自己把代码跑起来的手段，并且让它使用人类开发者也在用的调试工具，比如 Chrome DevTools Protocol。在我们的运行时验证 skill 里有一个东西叫 feature map，你可以理解成从用户视角出发、覆盖应用全部功能的 sitemap。有了它，当你说「左边侧边栏那个东西」时，Agent 不用再猜——它提供了一套共享词汇。我们还在这些 skill 里嵌入自研 CLI，这样 Agent 每次都能复用同一个 CLI 和 driver，既省 Token，又可测试。",
-          "最近我们也开始做形式化验证。我们现在用 TLA+ 对一些关键用户流程做模型检查，例如跨多设备、多平台的通知。也用 Lean 去证明某些算法。比如我们自己写了一个虚拟列表库，用 Lean 来确认不会出现闪烁或抖动的问题。这套做法我们还在实验阶段，整体看起来非常有希望，形式化验证已经帮我们抓到了不少 bug。但它当然不是银弹，我们把它当作 Agent 环境里的又一个工具、又一层。另外刚开始尝试的还有面向 UI 的属性测试，我们用一个叫 Bombadil 的库，它也已经帮我们抓到了几个 UI bug。",
-          "把镜头拉远一点。我看到 Cindy 六个月前的一条推文，当时她在说因为一些很隐蔽的 bug 被合进去了，所以她没法信任自己的 Agent。她当时缺的，其实正是验证流程。而六个月后的今天，她说她每天 70% 的 Token 都花在验证上。我觉得这和我自己的情况是吻合的：我的大部分 Token 用量也在验证上。",
-          "如果你仔细看我们这套流程，会发现这里面没有一样是全新的、前所未有的技术。它们就是好的软件工程工具，只是以前贵到用不起——难理解、难写、难维护。而 Agent 把这块成本大幅打了下来。可以说，我们正进入软件测试与验证的黄金时代：Agent 让我们能在远超以往经济可行性的程度上去测试一切。",
-          "形式化验证还能帮你更好地推理产品应该怎样工作，以及 Agent 到底有没有理解你的意图和目标。我在我的插件 pstack 里新做了一个 skill 叫 state chart，帮你从用户视角把状态机可视化出来。我发现把它和视频、截图放在一起审要轻松得多。（抱歉刚才闪到你们了。）"
-        ]
-      },
-      {
-        "id": "transcript-ch6",
-        "title": "第六章 每天一个稳定版，回滚率约 0.5%",
-        "time": "13:46",
-        "paragraphs": [
-          "好，那么投入这么多，回报长什么样？Grok Bot 团队的增速正在陡峭上爬。上个月我们团队往生产环境合了 11000 个 pull request，一个离谱的数字。客户端的发版节奏也在加快，我们大约每天切一个新的稳定版。核心团队产出多得多，同时还涌进大量顺路贡献者。他们并不总是很了解上下文，但也在提交。10 月我们统计了一下，大约有 227 个人至少合入了一个 PR。",
-          "看到增速这么快，你心里可能在想：这不该乱成一锅粥吗？这不该全是 slop 吗？但实际上，被回滚的 PR 数量按比例算反而更低了，稳定在大约 0.5%。",
-          "不过我觉得最有意思的一点是，Grok Bot 的性能不是保持不变，而是在多个维度上比刚上线时更好。启动、打字、新建会话、切换会话，全都变快了。要知道 Grok Bot 目前仍然是一个 Electron 应用，天花板是存在的，但它已经比市面上很多 Agent UI 快得多。一个 Electron 应用，在这么高的吞吐、这么多人在贡献的情况下还能这样，我觉得相当不错。"
-        ]
-      },
-      {
-        "id": "transcript-outro",
-        "title": "片尾（行动清单与结语）",
-        "time": "15:33",
-        "paragraphs": [
-          "所以在你去搭软件工厂、去自动化你眼前一切之前——每次你纠正 Agent 时，先试着通过改进代码库来纠正它。从一条 lint 规则开始，先把这类反模式的新增发生堵住，再顺手清理掉历史遗留的那些写法，然后确保你的验证故事足够硬。",
-          "这些活儿里很大一部分，本来就是自动化的前置条件。如果你内层的编码循环产出的就是 slop，那么把这个循环自动化只会产出更多 slop。你就得往问题里砸越来越多的 Token，而我们都知道 Token 有多贵。",
-          "一旦你在代码、静态分析、运行时与形式化验证上做了这些投入，你会发现有了这些地基之后很多事变得可行了。你可以很自然地在它们之上建起自己的工厂。等你准备好了，Grok Bot 是搭那条外层循环的很好方式。我们有大量连接器、有例程，可以唤起 Cursor Cloud Agent 和项目，让你去编排成百上千甚至几千个 Agent。",
-          "举个小例子：现在我们每切一个新版本，Grok Bot 会自动为我们新开一个 Cursor 项目，去把整个应用、整个构建做一次模糊测试。它通过把应用真的跑起来、像真实用户那样去用，从而发现 bug，然后为每个 bug 开出已经修好的 PR，并且自动合并。听起来很疯狂，但这之所以成立，是因为我们的代码库已经足够好，PR 默认就是好的。我们落地的多数产品代码，已经不再真的需要深入的人工审查。",
-          "所以，当你有了扎实的地基和好的有机架构，你就能把 slop 炼成金子——高速度、高质量地发布，而不在质量上妥协。我叫 Potato，也就是 Lauren。再次感谢大家听我这场演讲。"
-        ]
-      },
-      {
-        "id": "transcript-afterword",
-        "title": "写在后面",
-        "paragraphs": [
-          "这场演讲的实际价值不在标题那句挑衅，而在于它用一组生产数据同时否掉了两种流行叙事：一种认为软件工程已死、只要写提示词；另一种认为模型生成的代码必然堆成技术债。真正的变化不是「写代码变便宜」，而是那些早就该做、却一直贵到做不起的工程实践——静态分析、架构隔离、运行时与形式化验证——第一次变得划算。",
-          "她引的那条「70% 的 Token 花在验证上」是最值得停下来的数字：成本并没有消失，只是从「写」转移到了「证明写对了」。",
-          "需要打的折扣也得说清楚：这是一个极端个体样本，不是可复现基准。她公开自述的月度 PR 数在不同场合从 2000 一路变到 2500、4000，PR 的切分粒度会让「几千个 PR」的含义差别很大。她的 Cursor 用量被人外推成「年化 1.32 亿美元」之后，又被指出没有区分 input / output / cache write / cache read 四种计价，误差可能到一两个数量级。这场演讲只说了 Token 很贵、验证吃掉大头，没有给出这套实践的单位成本，这是听众最该追问而演讲没有回答的一格。而 11000 个 PR、227 人贡献、约 0.5% 回滚，同时依赖 Dune 这套为 Agent 定制的框架与成熟的 CI、自动合并策略，不能简化成「多写几条 lint 规则」。",
-          "真正值得带走的可能只有一条判断标准：这条约束能不能让构建变红。能变红的是护栏，不能变红的只是希望。而 lint 规则的报错文案本质上是喂回给 Agent 的提示词。写好报错文案，效果上等于加了一条永远会被执行、且执行后还会告诉你怎么修的规则。",
-          "至于「禁掉 99% 的注释」，它的前提是代码库本身已经是 Agent 最大的输入、并且 Agent 能自己把代码跑起来验证。地基没搭就先删注释，是这场演讲最容易被误读成行动指南的地方。"
-        ]
-      }
-    ]
-  }
+  ]
 }

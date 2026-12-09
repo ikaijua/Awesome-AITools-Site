@@ -294,6 +294,15 @@ class BuiltSiteTests(unittest.TestCase):
             schemas = [script for script in page.scripts if script.get('@type') == 'TechArticle']
             self.assertEqual(len(schemas), 1, article_url)
             self.assertEqual(schemas[0]['headline'], article['title'])
+        lauren_url = self.base + 'zh/best-practices/lauren-tan-agent-codebase-foundation/'
+        lauren_page = self.pages[lauren_url]
+        self.assertNotIn('full-transcript', lauren_page.ids)
+        svg_assets = [href for href in lauren_page.links if href.endswith('.svg')]
+        self.assertGreaterEqual(len(svg_assets), 6)
+        self.assertIn(
+            'https://github.com/ikaijua/Awesome-AITools/discussions/1664#discussioncomment-19643915',
+            lauren_page.links,
+        )
         llms = (self.output / 'llms.txt').read_text()
         self.assertIn(index_url, llms)
         self.assertIn(latest_url, llms)

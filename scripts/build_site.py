@@ -254,6 +254,9 @@ def load_best_practices():
         for field in ("date", "title", "description", "sections"):
             if not article.get(field):
                 raise ValueError(f"Missing required field {field!r} in {path.name}")
+        banner = article.get("banner")
+        if banner and not (ROOT / "site" / banner).is_file():
+            raise ValueError(f"Best-practice banner not found under site/: {banner!r}")
         seen_ids = set()
         for section in article["sections"]:
             sec_id = section.get("id", "")
@@ -263,6 +266,10 @@ def load_best_practices():
             if not section.get("title") or not section.get("blocks"):
                 raise ValueError(f"Section {sec_id!r} in {path.name} requires title and blocks")
             for block in section["blocks"]:
+                if block.get("type") == "figure":
+                    src = block.get("src", "")
+                    if not src or not (ROOT / "site" / src).is_file():
+                        raise ValueError(f"Best-practice figure not found under site/: {src!r}")
                 block_id = block.get("id")
                 if block_id:
                     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", block_id) or block_id in seen_ids:
@@ -370,7 +377,7 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), 
         )
     if not zh:
         page = page.replace('CONTRIBUTING-CN.md', 'CONTRIBUTING.md')
-    page = page.replace('style.css?v=sponsors-full-20261006', 'style.css?v=best-practices-v1').replace('app.js?v=static-directory-v1', 'app.js?v=best-practices-v1')
+    page = page.replace('style.css?v=sponsors-full-20261006', 'style.css?v=best-practices-v2').replace('app.js?v=static-directory-v1', 'app.js?v=best-practices-v1')
     prefix = relative("", current)
     for asset in ("style.css", "app.js", "assets/"):
         page = page.replace(f'="{asset}', f'="{prefix}{asset}')
@@ -432,7 +439,7 @@ def category_page(data, routes, lang, name, path, base, tool_links):
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
 {head(title, description, path, alternates, base, lang, [("工具目录" if zh else "Directory", HOMES[lang]), (display, path)], image=f"og/{lang}/categories/{slug}.png", items=tools)}
 <script type="application/ld+json">{script_json(faq_schema)}</script>
-<link rel="stylesheet" href="{assets}style.css?v=best-practices-v1"></head><body class="category-page">
+<link rel="stylesheet" href="{assets}style.css?v=best-practices-v2"></head><body class="category-page">
 <header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">{"搜索工具" if zh else "Search tools"}</a>{f'<a href="{relative(WEEKLY_INDEX, path)}">AI 周刊</a><a href="{relative(BEST_PRACTICES_INDEX, path)}">最佳实践</a>' if zh else ''}{language_link}<a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main><section class="category-intro"><nav class="breadcrumbs" aria-label="{"当前位置" if zh else "Breadcrumb"}"><a href="{home}">{"工具目录" if zh else "Directory"}</a><span aria-hidden="true"> / </span><span aria-current="page">{escape(display)}</span></nav>
 <h1>{escape(display)}</h1><p>{escape(intro)}</p><p class="category-meta">{len(tools)} {"个工具 · 内容快照：" if zh else "tools · Directory snapshot: "}{data['meta']['updatedAt']}</p></section>
@@ -565,7 +572,7 @@ def tool_page(data, category_routes_, slug, lang, name, path, slug_routes, name_
 {head(title, description, path, alternates, base, lang, [("工具目录" if zh else "Directory", HOMES[lang]), (category, category_path), (name, path)], image=f"og/{lang}/tools/{slug}.png")}
 <script type="application/ld+json">{script_json(listing)}</script>
 <script type="application/ld+json">{script_json(faq_schema)}</script>
-<link rel="stylesheet" href="{assets}style.css?v=best-practices-v1"></head><body class="category-page tool-page-body">
+<link rel="stylesheet" href="{assets}style.css?v=best-practices-v2"></head><body class="category-page tool-page-body">
 <header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">{"搜索工具" if zh else "Search tools"}</a>{f'<a href="{relative(WEEKLY_INDEX, path)}">AI 周刊</a><a href="{relative(BEST_PRACTICES_INDEX, path)}">最佳实践</a>' if zh else ''}{language_link}<a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main class="tool-page"><section class="tool-hero">
 <nav class="breadcrumbs" aria-label="{"当前位置" if zh else "Breadcrumb"}"><a href="{home}">{"工具目录" if zh else "Directory"}</a><span aria-hidden="true"> / </span><a href="{relative(category_path, path)}">{escape(category)}</a><span aria-hidden="true"> / </span><span aria-current="page">{escape(name)}</span></nav>
@@ -628,7 +635,7 @@ def weekly_index_page(issues, base):
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
 {head(title, description, path, {"zh": path}, base, "zh", [("工具目录", HOMES["zh"]), ("AI 周刊", path)], image=image)}
 <script type="application/ld+json">{script_json(collection_schema)}</script>
-<link rel="stylesheet" href="{assets}style.css?v=best-practices-v1"></head><body class="category-page weekly-body">
+<link rel="stylesheet" href="{assets}style.css?v=best-practices-v2"></head><body class="category-page weekly-body">
 <header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">工具目录</a><a href="{relative(WEEKLY_INDEX, path)}" aria-current="page">AI 周刊</a><a href="{relative(BEST_PRACTICES_INDEX, path)}">最佳实践</a><a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main class="weekly-shell"><section class="weekly-index-head"><nav class="breadcrumbs" aria-label="当前位置"><a href="{home}">工具目录</a><span aria-hidden="true"> / </span><span aria-current="page">AI 周刊</span></nav>
 <h1>AI 周刊</h1><p>每周精选全球 AI 领域最值得关注的模型发布、开源项目、前沿科研、资本动向与安全监管进展，去繁就简，直击事实与口径边界。</p>
@@ -701,7 +708,7 @@ def weekly_issue_page(issue, issues, base):
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
 {head(title, description, path, {"zh": path}, base, "zh", [("工具目录", HOMES["zh"]), ("AI 周刊", WEEKLY_INDEX), (issue["period"], path)], image=image)}
 <script type="application/ld+json">{script_json(article_schema)}</script>
-<link rel="stylesheet" href="{assets}style.css?v=best-practices-v1"></head><body class="category-page weekly-body">
+<link rel="stylesheet" href="{assets}style.css?v=best-practices-v2"></head><body class="category-page weekly-body">
 <header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">工具目录</a><a href="{index_href}">AI 周刊</a><a href="{relative(BEST_PRACTICES_INDEX, path)}">最佳实践</a><a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main class="weekly-shell"><article class="weekly-article"><header class="weekly-article-head" style="height:auto;display:block;padding:0;border:0">
 <nav class="breadcrumbs" aria-label="当前位置"><a href="{home}">工具目录</a><span aria-hidden="true"> / </span><a href="{index_href}">AI 周刊</a><span aria-hidden="true"> / </span><span aria-current="page">{escape(issue["period"])}</span></nav>
@@ -715,8 +722,40 @@ def weekly_issue_page(issue, issues, base):
 <footer><a class="brand" href="{home}">Awesome AI Tools</a><p>目录来源：<a href="{REPO}">Awesome-AITools</a> · <a href="{REPO}/blob/main/LICENSE">CC BY 4.0</a></p><a href="#">回到顶部 ↑</a></footer></body></html>'''
 
 
-def render_bp_block(block):
+def render_bp_block(block, assets=""):
     kind = block["type"]
+    if kind == "figure":
+        caption = f'<figcaption>{format_inline(block["caption"])}</figcaption>' if block.get("caption") else ""
+        return (
+            f'<figure class="bp-figure">'
+            f'<img src="{assets}{escape(block["src"])}" alt="{escape(block.get("alt", ""))}" loading="lazy">'
+            f'{caption}</figure>'
+        )
+    if kind == "highlights":
+        cols = block.get("columns", 2)
+        grid_cls = "bp-highlights bp-highlights-3" if cols == 3 else "bp-highlights"
+        cards = []
+        for item in block["items"]:
+            cards.append(
+                f'<div class="bp-highlight-card">'
+                f'<div class="bp-highlight-label">{escape(item["label"])}</div>'
+                f'<p>{format_inline(item["text"])}</p>'
+                f'</div>'
+            )
+        return f'<div class="{grid_cls}">{"".join(cards)}</div>'
+    if kind == "action_cards":
+        cards = []
+        for item in block["items"]:
+            cls = "bp-action-card bp-action-primary" if item.get("primary") else "bp-action-card"
+            badge = f'<span class="bp-action-badge">{escape(item["badge"])}</span>' if item.get("badge") else ""
+            cards.append(
+                f'<a class="{cls}" href="{escape(item["url"])}" target="_blank" rel="noopener">'
+                f'{badge}<h4>{escape(item["title"])}</h4>'
+                f'<p>{escape(item["desc"])}</p>'
+                f'<span class="bp-action-cta">{escape(item["cta"])}</span>'
+                f'</a>'
+            )
+        return f'<div class="bp-action-grid">{"".join(cards)}</div>'
     if kind == "subheading":
         id_attr = f' id="{escape(block["id"])}"' if block.get("id") else ""
         return f'<h3{id_attr} class="bp-subheading">{escape(block["text"])}</h3>'
@@ -819,8 +858,13 @@ def best_practices_index_page(articles, base):
                 for s in article["stats"][:4]
             )
             stats_strip = f'<div class="bp-card-stats">{stat_items}</div>'
+        banner_html = (
+            f'<a class="bp-card-media" href="{href}">'
+            f'<img src="{assets}{escape(article["banner"])}" alt="{escape(article.get("banner_alt", article["title"]))}" loading="lazy"></a>'
+            if article.get("banner") else ""
+        )
         cards.append(
-            f'<article class="bp-card">'
+            f'<article class="bp-card">{banner_html}<div class="bp-card-inner">'
             f'<div class="bp-card-top"><span class="bp-badge">{escape(article.get("category", "最佳实践"))}</span>'
             f'<div class="bp-tags">{tags_html}</div></div>'
             f'<h2><a href="{href}">{escape(article["title"])}</a></h2>'
@@ -829,8 +873,8 @@ def best_practices_index_page(articles, base):
             f'<ul class="bp-card-summary">{summary_html}</ul>'
             f'<div class="bp-card-foot">'
             f'<span class="bp-meta-text">{escape(" · ".join([article["date"], *meta_parts]))}</span>'
-            f'<a class="bp-read-more" href="{href}">阅读精读与全文 →</a>'
-            f'</div></article>'
+            f'<a class="bp-read-more" href="{href}">查看图解精读 →</a>'
+            f'</div></div></article>'
         )
 
     collection_schema = {
@@ -846,7 +890,7 @@ def best_practices_index_page(articles, base):
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
 {head(title, description, path, {"zh": path}, base, "zh", [("工具目录", HOMES["zh"]), ("最佳实践", path)], image=image)}
 <script type="application/ld+json">{script_json(collection_schema)}</script>
-<link rel="stylesheet" href="{assets}style.css?v=best-practices-v1"></head><body class="category-page bp-body">
+<link rel="stylesheet" href="{assets}style.css?v=best-practices-v2"></head><body class="category-page bp-body">
 <header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">工具目录</a><a href="{relative(WEEKLY_INDEX, path)}">AI 周刊</a><a href="{relative(BEST_PRACTICES_INDEX, path)}" aria-current="page">最佳实践</a><a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main class="bp-index-shell"><section class="bp-index-head"><nav class="breadcrumbs" aria-label="当前位置"><a href="{home}">工具目录</a><span aria-hidden="true"> / </span><span aria-current="page">最佳实践</span></nav>
 <div class="eyebrow" style="margin-top:18px"><span></span> ENGINEERING BEST PRACTICES</div>
@@ -914,9 +958,18 @@ def best_practice_article_page(article, articles, base):
         paras = "".join(f"<p>{format_inline(p)}</p>" for p in article["lead_note"])
         lead_html = f'<section class="bp-lead" aria-label="导读">{paras}</section>'
 
+    hero_figure_html = ""
+    if article.get("banner"):
+        cap = f'<figcaption>{format_inline(article["banner_caption"])}</figcaption>' if article.get("banner_caption") else ""
+        hero_figure_html = (
+            f'<figure class="bp-figure bp-hero-figure">'
+            f'<img src="{assets}{escape(article["banner"])}" alt="{escape(article.get("banner_alt", article["title"]))}">'
+            f'{cap}</figure>'
+        )
+
     sections_html = []
     for sec in article["sections"]:
-        body_html = "\n".join(render_bp_block(block) for block in sec["blocks"])
+        body_html = "\n".join(render_bp_block(block, assets=assets) for block in sec["blocks"])
         sections_html.append(
             f'<section class="bp-section" id="{escape(sec["id"])}">'
             f'<h2>{escape(sec["title"])}</h2>'
@@ -979,7 +1032,7 @@ def best_practice_article_page(article, articles, base):
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
 {head(title, description, path, {"zh": path}, base, "zh", [("工具目录", HOMES["zh"]), ("最佳实践", BEST_PRACTICES_INDEX), (short_title, path)], image=image)}
 <script type="application/ld+json">{script_json(article_schema)}</script>
-<link rel="stylesheet" href="{assets}style.css?v=best-practices-v1"></head><body class="category-page bp-body">
+<link rel="stylesheet" href="{assets}style.css?v=best-practices-v2"></head><body class="category-page bp-body">
 <header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">工具目录</a><a href="{relative(WEEKLY_INDEX, path)}">AI 周刊</a><a href="{index_href}">最佳实践</a><a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main class="bp-layout">
 <aside class="bp-rail" aria-label="文章目录">
@@ -997,6 +1050,7 @@ def best_practice_article_page(article, articles, base):
 </header>
 {stats_html}
 {thesis_html}
+{hero_figure_html}
 <nav class="bp-mobile-toc" id="toc" aria-label="本文目录"><p class="bp-rail-title">本文目录</p><ol>{toc_links_html}</ol></nav>
 {lead_html}
 {"".join(sections_html)}
