@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="t6 d6">
+  <title id="t6">外层自动化模糊测试循环与生产回报</title>
+  <desc id="d6">展示每日切稳定版后自动启动全量模糊测试、发现 Bug、自动开修复 PR 并自动合并的外层飞轮，以及团队生产指标</desc>
+  <defs>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#4e7023"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="380" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+
+  <!-- Left: Outer Fuzzing Loop -->
+  <rect x="24" y="24" width="568" height="332" rx="14" fill="#ffffff" stroke="#e0e4d6" stroke-width="1.5"/>
+  <rect x="44" y="42" width="136" height="24" rx="12" fill="#292b26"/>
+  <text x="112" y="58" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#d9f978">外层自动化循环</text>
+  <text x="192" y="59" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#292b26">地基打牢之后，自动化才会放大质量</text>
+
+  <!-- 2x2 clockwise flywheel -->
+  <!-- Node 1 (Top Left) -->
+  <rect x="48" y="92" width="224" height="84" rx="11" fill="#f5f8ee" stroke="#c8d9a8" stroke-width="1.3"/>
+  <text x="66" y="117" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#6c8930">01 · 发版触发</text>
+  <text x="66" y="140" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="750" fill="#292b26">约每天切一个新稳定版</text>
+  <text x="66" y="160" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#636a5c">Grok Bot 自动拉起测试任务</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M274 134 L328 134" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrL)"/>
+
+  <!-- Node 2 (Top Right) -->
+  <rect x="336" y="92" width="224" height="84" rx="11" fill="#f5f8ee" stroke="#c8d9a8" stroke-width="1.3"/>
+  <text x="354" y="117" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#6c8930">02 · 全量模糊测试</text>
+  <text x="354" y="140" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="750" fill="#292b26">新开 Cursor 项目实跑应用</text>
+  <text x="354" y="160" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#636a5c">像真实用户一样操作找 Bug</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M448 178 L448 214" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrL)"/>
+
+  <!-- Node 3 (Bottom Right) -->
+  <rect x="336" y="222" width="224" height="84" rx="11" fill="#f5f8ee" stroke="#c8d9a8" stroke-width="1.3"/>
+  <text x="354" y="247" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#6c8930">03 · 自动提修复 PR</text>
+  <text x="354" y="270" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="750" fill="#292b26">为每个 Bug 开出已修复 PR</text>
+  <text x="354" y="290" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#636a5c">附带运行验证与护栏检查</text>
+
+  <!-- Arrow 3->4 -->
+  <path d="M334 264 L280 264" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrL)"/>
+
+  <!-- Node 4 (Bottom Left) -->
+  <rect x="48" y="222" width="224" height="84" rx="11" fill="#292b26"/>
+  <text x="66" y="247" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">04 · 自动合入主干</text>
+  <text x="66" y="270" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="750" fill="#ffffff">护栏全绿 → 自动合并</text>
+  <text x="66" y="290" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#cfd6c6">进入下一日稳定版闭环</text>
+
+  <!-- Arrow 4->1 -->
+  <path d="M160 220 L160 184" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrL)"/>
+
+  <!-- Warning foot inside left panel -->
+  <text x="308" y="336" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="650" fill="#8f4a0e">前置条件：若内层循环产出的是 Slop，自动化只会以更快速度生产更多 Slop</text>
+
+  <!-- Right: Production Outcomes Scoreboard -->
+  <rect x="612" y="24" width="324" height="332" rx="14" fill="#292b26"/>
+  <text x="636" y="58" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#d9f978" letter-spacing="1">PRODUCTION RESULTS</text>
+  <text x="636" y="82" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#ffffff">团队生产数据（演讲者口径）</text>
+
+  <rect x="636" y="102" width="276" height="58" rx="10" fill="#353932"/>
+  <text x="654" y="137" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="800" fill="#d9f978">11,000</text>
+  <text x="752" y="128" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="650" fill="#ffffff">团队单月合入 PR</text>
+  <text x="752" y="147" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#b7beb0">10 月约 227 人参与贡献</text>
+
+  <rect x="636" y="172" width="276" height="58" rx="10" fill="#353932"/>
+  <text x="654" y="207" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="800" fill="#d9f978">~0.5%</text>
+  <text x="752" y="198" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="650" fill="#ffffff">生产回滚率更低</text>
+  <text x="752" y="217" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#b7beb0">约每天切 1 个稳定版</text>
+
+  <rect x="636" y="242" width="276" height="66" rx="10" fill="#354229" stroke="#7da33f"/>
+  <text x="654" y="268" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="750" fill="#d9f978">↑ 多维度性能不降反升</text>
+  <text x="654" y="292" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" fill="#e6efda">启动 / 打字 / 新建与切换会话全面变快</text>
+
+  <text x="636" y="335" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#9ea597">注：仍为 Electron 应用，数据为演讲者自述</text>
+</svg>

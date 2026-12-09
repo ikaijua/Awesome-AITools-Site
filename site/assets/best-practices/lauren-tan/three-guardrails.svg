@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t4 d4">
+  <title id="t4">三个工程案例：把吃分寸感的判断题，降级成确定性规则</title>
+  <desc id="d4">用三联图展示禁用 useEffect、electron-main 与 electron-renderer 双目录隔离、禁用 99% 注释改用清晰 Lint 报错</desc>
+  <defs>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#4e7023"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+
+  <!-- Card 1: useEffect -->
+  <rect x="24" y="24" width="292" height="372" rx="14" fill="#ffffff" stroke="#e0e4d6" stroke-width="1.5"/>
+  <rect x="42" y="42" width="132" height="24" rx="12" fill="#eef4e0"/>
+  <text x="108" y="58" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" font-weight="700" fill="#3b5520">案例 01 · API 约束</text>
+  <text x="42" y="92" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="750" fill="#171a15">禁掉产品里的 useEffect</text>
+
+  <!-- Visual mini diagram 1 -->
+  <rect x="42" y="114" width="256" height="74" rx="10" fill="#fff7f6" stroke="#efc6bf"/>
+  <text x="58" y="138" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#b43225">产品代码层</text>
+  <rect x="58" y="148" width="116" height="28" rx="6" fill="#fde9e6" stroke="#e5a9a0"/>
+  <text x="116" y="166" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#a82a1e">useEffect()</text>
+  <line x1="64" y1="162" x2="168" y2="162" stroke="#cf3d2e" stroke-width="2.2"/>
+  <text x="234" y="166" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#a82a1e">✕ 禁止使用</text>
+
+  <path d="M170 194 L170 218" stroke="#4e7023" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <rect x="42" y="224" width="256" height="74" rx="10" fill="#292b26"/>
+  <text x="58" y="248" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#d9f978">Dune 框架 API 内部</text>
+  <rect x="58" y="258" width="224" height="28" rx="6" fill="#3a452d" stroke="#7da33f"/>
+  <text x="170" y="276" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="650" fill="#edf4df">✓ 统一封装在内部受控调用</text>
+
+  <text x="42" y="328" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#292b26">核心逻辑</text>
+  <text x="42" y="350" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5e6458">何时该用没有确定信号，Agent 拿捏</text>
+  <text x="42" y="370" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5e6458">不住分寸 → 直接从类别上消灭。</text>
+
+  <!-- Card 2: Thread directories -->
+  <rect x="334" y="24" width="292" height="372" rx="14" fill="#ffffff" stroke="#e0e4d6" stroke-width="1.5"/>
+  <rect x="352" y="42" width="148" height="24" rx="12" fill="#eef4e0"/>
+  <text x="426" y="58" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" font-weight="700" fill="#3b5520">案例 02 · 目录即上下文</text>
+  <text x="352" y="92" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="750" fill="#171a15">双目录锁死线程边界</text>
+
+  <!-- Visual mini diagram 2 -->
+  <rect x="352" y="114" width="256" height="184" rx="10" fill="#f7f9f2" stroke="#dce5ca"/>
+  <!-- Left folder -->
+  <rect x="360" y="132" width="108" height="114" rx="9" fill="#ffffff" stroke="#9ec05c" stroke-width="1.5"/>
+  <rect x="360" y="132" width="108" height="28" rx="9" fill="#292b26"/>
+  <text x="414" y="150" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="#d9f978">electron-main</text>
+  <text x="414" y="184" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="650" fill="#292b26">主线程</text>
+  <text x="414" y="206" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#787c70">系统 / 文件</text>
+  <text x="414" y="224" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#787c70">耗时任务</text>
+
+  <!-- Right folder -->
+  <rect x="492" y="132" width="108" height="114" rx="9" fill="#ffffff" stroke="#9ec05c" stroke-width="1.5"/>
+  <rect x="492" y="132" width="108" height="28" rx="9" fill="#3b5520"/>
+  <text x="546" y="150" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" font-weight="700" fill="#ffffff">electron-renderer</text>
+  <text x="546" y="184" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="650" fill="#292b26">渲染线程</text>
+  <text x="546" y="206" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#787c70">UI 交互</text>
+  <text x="546" y="224" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#787c70">禁止卡顿</text>
+
+  <!-- Blocked bridge between them -->
+  <line x1="468" y1="194" x2="492" y2="194" stroke="#cf3d2e" stroke-width="2.5" stroke-dasharray="3 2"/>
+  <circle cx="480" cy="194" r="11" fill="#cf3d2e"/>
+  <text x="480" y="198" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="800" fill="#ffffff">✕</text>
+
+  <rect x="360" y="258" width="240" height="28" rx="6" fill="#fde9e6" stroke="#efc1ba"/>
+  <text x="480" y="276" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.8" font-weight="700" fill="#a82a1e">依赖图分析 + Lint 禁止跨目录 import</text>
+
+  <text x="352" y="328" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#292b26">核心逻辑</text>
+  <text x="352" y="350" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5e6458">把「该放哪个线程」的判断题，直接</text>
+  <text x="352" y="370" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5e6458">降级成一眼就能校验的路径题。</text>
+
+  <!-- Card 3: Ban 99% comments -->
+  <rect x="644" y="24" width="292" height="372" rx="14" fill="#ffffff" stroke="#e0e4d6" stroke-width="1.5"/>
+  <rect x="662" y="42" width="144" height="24" rx="12" fill="#eef4e0"/>
+  <text x="734" y="58" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" font-weight="700" fill="#3b5520">案例 03 · 堵死逃逸口</text>
+  <text x="662" y="92" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="750" fill="#171a15">禁掉 99% 的代码注释</text>
+
+  <!-- Visual mini diagram 3 -->
+  <rect x="662" y="114" width="256" height="74" rx="10" fill="#fff7f6" stroke="#efc6bf"/>
+  <text x="676" y="137" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#a82a1e">// 太难修了，先用 setTimeout 绕过</text>
+  <text x="676" y="156" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#a82a1e">setTimeout(fixHack, 50);</text>
+  <text x="676" y="177" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="650" fill="#8f2419">✕ 不可执行，反而成了 Agent 的辩护场</text>
+
+  <path d="M790 194 L790 218" stroke="#4e7023" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <rect x="662" y="224" width="256" height="74" rx="10" fill="#292b26"/>
+  <text x="676" y="247" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#ffb3ab">ERROR [no-imperative-timer]</text>
+  <text x="676" y="267" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#e6ecda">禁止定时器补丁，请改用 Dune 声明式状态</text>
+  <text x="676" y="286" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">✓ 报错文案 = 必执行的修根因 Prompt</text>
+
+  <text x="662" y="328" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#292b26">核心逻辑</text>
+  <text x="662" y="350" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5e6458">前提是代码库已是最大输入且能自动</text>
+  <text x="662" y="370" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5e6458">运行验证——地基没搭别盲目删注释。</text>
+</svg>

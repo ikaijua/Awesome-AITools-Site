@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t5 d5">
+  <title id="t5">验证取代代码审查与 70% Token 成本转移</title>
+  <desc id="d5">上方展示 30% 写代码与 70% 验证的 Token 占比，下方展示 Agent 产出验证证据替代人工逐行看 Diff 的评审流</desc>
+  <defs>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#4e7023"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+
+  <!-- Top Section: 70% Token Shift Bar -->
+  <rect x="28" y="24" width="904" height="148" rx="14" fill="#ffffff" stroke="#e0e4d6" stroke-width="1.5"/>
+  <text x="52" y="54" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="750" fill="#171a15">Token 成本没有消失，而是从「写代码」转移到了「证明写对了」</text>
+
+  <!-- Segmented bar (width 856: 30% = 256, 70% = 600) -->
+  <rect x="52" y="72" width="252" height="46" rx="8" fill="#e8ece0" stroke="#cfd6c2"/>
+  <text x="178" y="100" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#4c5246">~30% 生成与修改代码</text>
+
+  <rect x="312" y="72" width="596" height="46" rx="8" fill="#292b26"/>
+  <rect x="312" y="72" width="12" height="46" rx="4" fill="#d9f978"/>
+  <text x="612" y="100" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="750" fill="#d9f978">~70% 运行时验证 · 形式化验证 · 属性测试</text>
+
+  <!-- Sub-labels under 70% bar -->
+  <text x="414" y="144" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#536535">CDP + Feature Map + 自研 CLI</text>
+  <text x="630" y="144" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#536535">TLA+ 通知流 · Lean 虚拟列表</text>
+  <text x="822" y="144" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#536535">Bombadil UI 属性测试</text>
+
+  <!-- Bottom Section: Code Review Transformation Pipeline -->
+  <rect x="28" y="192" width="904" height="204" rx="14" fill="#ffffff" stroke="#e0e4d6" stroke-width="1.5"/>
+  <text x="52" y="222" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="750" fill="#171a15">Code Review 收缩成审「验证产物」，不再逐行盯 Diff</text>
+
+  <!-- Step 1 -->
+  <rect x="52" y="246" width="164" height="122" rx="12" fill="#f5f7ee" stroke="#d5e0be"/>
+  <text x="134" y="274" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#6c8930">STEP 01</text>
+  <text x="134" y="300" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="750" fill="#292b26">Agent 自跑应用</text>
+  <text x="134" y="324" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6357">调用人类同款工具</text>
+  <text x="134" y="344" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6357">CDP / CLI / 映射表</text>
+
+  <path d="M218 307 L252 307" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrV)"/>
+
+  <!-- Step 2: 4 Artifacts Grid -->
+  <rect x="260" y="246" width="276" height="122" rx="12" fill="#f7faf0" stroke="#9ec05c" stroke-width="1.5"/>
+  <text x="398" y="270" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#3b5520">STEP 02 · 自动产出四类验证证据</text>
+
+  <rect x="276" y="282" width="116" height="32" rx="7" fill="#ffffff" stroke="#d4e0bb"/>
+  <text x="334" y="302" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="650" fill="#292b26">▶ 操作录屏视频</text>
+  <rect x="404" y="282" width="116" height="32" rx="7" fill="#ffffff" stroke="#d4e0bb"/>
+  <text x="462" y="302" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="650" fill="#292b26">▣ 关键界面截图</text>
+  <rect x="276" y="322" width="116" height="32" rx="7" fill="#ffffff" stroke="#d4e0bb"/>
+  <text x="334" y="342" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="650" fill="#292b26">◈ 用户状态图</text>
+  <rect x="404" y="322" width="116" height="32" rx="7" fill="#ffffff" stroke="#d4e0bb"/>
+  <text x="462" y="342" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="650" fill="#292b26">✓ 形式化证明</text>
+
+  <path d="M538 307 L572 307" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrV)"/>
+
+  <!-- Step 3 -->
+  <rect x="580" y="246" width="150" height="122" rx="12" fill="#f5f7ee" stroke="#d5e0be"/>
+  <text x="655" y="274" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#6c8930">STEP 03</text>
+  <text x="655" y="300" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="750" fill="#292b26">核对意图对齐</text>
+  <text x="655" y="324" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6357">看视频与状态机</text>
+  <text x="655" y="344" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6357">确认理解了目标</text>
+
+  <path d="M732 307 L764 307" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrV)"/>
+
+  <!-- Step 4 -->
+  <rect x="772" y="246" width="136" height="122" rx="12" fill="#292b26"/>
+  <text x="840" y="274" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">RESULT</text>
+  <text x="840" y="302" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="750" fill="#ffffff">高信任合入</text>
+  <text x="840" y="328" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#cfd6c6">多数产品代码</text>
+  <text x="840" y="348" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#cfd6c6">可自动合并</text>
+</svg>

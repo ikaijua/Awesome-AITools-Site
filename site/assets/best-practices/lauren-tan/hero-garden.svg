@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t1 d1">
+  <title id="t1">代码库是花园，约束是水泥浇筑的地基</title>
+  <desc id="d1">展示 Agent 代码持续涌入代码库，确定性护栏拦住劣质代码并让新代码绕着健康地基生长的示意图</desc>
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cdd4bf"/>
+    </pattern>
+    <linearGradient id="greenGrow" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#3b5520"/>
+      <stop offset="100%" stop-color="#7ea33c"/>
+    </linearGradient>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 z" fill="#4f5747"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 z" fill="#cf3d2e"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 z" fill="#4e7023"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="16" fill="#f5f7ee"/>
+  <rect width="960" height="420" rx="16" fill="url(#dots)" opacity="0.65"/>
+
+  <!-- Top bar -->
+  <rect x="32" y="24" width="156" height="28" rx="6" fill="#292b26"/>
+  <text x="110" y="42" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#d9f978" letter-spacing="1">CORE METAPHOR</text>
+  <text x="204" y="43" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#292b26">代码库是座花园，约束是水泥浇筑的地基</text>
+
+  <!-- Left zone: Continuous PR Stream from Agents -->
+  <rect x="32" y="76" width="218" height="218" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <text x="141" y="106" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#3b5520">AGENT 连续代码流</text>
+  <text x="141" y="126" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">从每天审 3 个 PR → 300+ PR</text>
+
+  <!-- PR chips -->
+  <rect x="46" y="144" width="190" height="32" rx="8" fill="#eef4e0" stroke="#c8d9a8"/>
+  <circle cx="62" cy="160" r="5" fill="#5e8726"/>
+  <text x="74" y="164" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" font-weight="600" fill="#292b26">PR #2998 · 遵循架构约定</text>
+
+  <rect x="46" y="186" width="190" height="32" rx="8" fill="#eef4e0" stroke="#c8d9a8"/>
+  <circle cx="62" cy="202" r="5" fill="#5e8726"/>
+  <text x="74" y="206" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" font-weight="600" fill="#292b26">PR #2999 · 附验证截图</text>
+
+  <rect x="46" y="228" width="190" height="32" rx="8" fill="#fdf0ee" stroke="#efc1ba"/>
+  <circle cx="62" cy="244" r="5" fill="#cf3d2e"/>
+  <text x="74" y="248" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" font-weight="600" fill="#8f2419">PR #3000 · 临时绕路补丁</text>
+
+  <text x="141" y="281" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#787c70">代码库本身也是 Agent 最大输入</text>
+
+  <!-- Center gate: Red Build Guardrail -->
+  <path d="M250 180 L306 180" stroke="#4e7023" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <path d="M250 244 L306 244" stroke="#cf3d2e" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrRed)"/>
+
+  <rect x="314" y="76" width="212" height="218" rx="14" fill="#292b26"/>
+  <rect x="334" y="96" width="172" height="26" rx="13" fill="#3a3d35"/>
+  <text x="420" y="113" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#d9f978">确定性护栏 · 水泥地基</text>
+
+  <!-- Pass lane -->
+  <rect x="334" y="136" width="172" height="58" rx="10" fill="#354229" stroke="#7da33f"/>
+  <text x="420" y="158" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#d9f978">✓ 构建绿灯 · 默认做对</text>
+  <text x="420" y="179" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#d7e4c5">类型 · Lint · 依赖图 · 测试</text>
+
+  <!-- Block lane -->
+  <rect x="334" y="208" width="172" height="68" rx="10" fill="#4a2320" stroke="#e06154"/>
+  <text x="420" y="230" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#ffb3ab">✕ 构建变红 · 直接拦截</text>
+  <text x="420" y="250" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#f3d2ce">报错文案喂回 Agent 修根因</text>
+  <text x="420" y="266" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#e6a79f">不让杂草进入代码库</text>
+
+  <!-- Feedback arc from Red Block back to Agent -->
+  <path d="M420 276 L420 318 L141 318 L141 300" fill="none" stroke="#cf3d2e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrRed)"/>
+  <rect x="218" y="305" width="136" height="24" rx="12" fill="#fdf0ee" stroke="#efc1ba"/>
+  <text x="286" y="321" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="650" fill="#a82a1e">打回重做 · 修根因</text>
+
+  <!-- Arrow from Gate to Garden -->
+  <path d="M526 166 L584 166" stroke="#4e7023" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+  <!-- Right zone: Thriving Garden on Concrete Foundation -->
+  <rect x="592" y="76" width="336" height="218" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <text x="760" y="105" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">有机生长的洁净代码库</text>
+
+  <!-- Stylized architectural trellis + organic vines -->
+  <g transform="translate(626, 120)">
+    <!-- Concrete architectural columns -->
+    <rect x="26" y="34" width="14" height="84" rx="3" fill="#3b3e37"/>
+    <rect x="126" y="22" width="14" height="96" rx="3" fill="#3b3e37"/>
+    <rect x="226" y="34" width="14" height="84" rx="3" fill="#3b3e37"/>
+    <rect x="18" y="68" width="230" height="8" rx="3" fill="#595e53"/>
+    <!-- Solid concrete slab -->
+    <rect x="0" y="114" width="268" height="24" rx="6" fill="#292b26"/>
+    <text x="134" y="130" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">CONCRETE FOUNDATION · 架构与护栏</text>
+    <!-- Growing green vines & leaves wrapping around structure -->
+    <path d="M33 114 C16 92, 52 72, 34 46 C26 30, 52 16, 78 24" fill="none" stroke="url(#greenGrow)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M133 114 C112 88, 156 64, 134 32 C126 16, 152 6, 178 16" fill="none" stroke="url(#greenGrow)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M233 114 C214 90, 252 72, 234 42 C226 26, 204 18, 186 24" fill="none" stroke="url(#greenGrow)" stroke-width="4" stroke-linecap="round"/>
+    <!-- Leaves -->
+    <ellipse cx="60" cy="40" rx="14" ry="7" transform="rotate(-24 60 40)" fill="#8ab342"/>
+    <ellipse cx="96" cy="54" rx="15" ry="7.5" transform="rotate(18 96 54)" fill="#6c8930"/>
+    <ellipse cx="164" cy="24" rx="16" ry="8" transform="rotate(-18 164 24)" fill="#b7d963"/>
+    <ellipse cx="198" cy="48" rx="14" ry="7" transform="rotate(22 198 48)" fill="#7ea33c"/>
+    <ellipse cx="114" cy="86" rx="13" ry="6.5" transform="rotate(-20 114 86)" fill="#9ac44d"/>
+    <ellipse cx="212" cy="88" rx="13" ry="6.5" transform="rotate(20 212 88)" fill="#8ab342"/>
+    <circle cx="80" cy="24" r="5" fill="#d9f978" stroke="#3b5520" stroke-width="1.5"/>
+    <circle cx="180" cy="17" r="5.5" fill="#d9f978" stroke="#3b5520" stroke-width="1.5"/>
+  </g>
+  <text x="760" y="280" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e" font-weight="600">新代码绕着护栏生长 → 下一个 Agent 永远只抄好范例</text>
+
+  <!-- Bottom takeaway pill strip -->
+  <rect x="32" y="348" width="896" height="48" rx="10" fill="#ffffff" stroke="#dde4cf" stroke-width="1.2"/>
+  <text x="480" y="377" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="650" fill="#292b26">工程师的新角色 = <tspan fill="#3b5520" font-weight="750">园丁</tspan>：浇筑地基、除掉杂草，让数百个 Agent 在高信任环境里高速产出</text>
+</svg>
