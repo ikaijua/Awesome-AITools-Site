@@ -227,6 +227,34 @@ def build(dist, base_url, only=None):
                 footer_right=domain,
                 out=out, glow=accent(category),
             ))
+
+    practices = build_site.load_best_practices()
+    if practices:
+        bp_index_out = dist / "og" / "zh" / "best-practices" / "index.png"
+        if not only or only in str(bp_index_out):
+            made.append(card(
+                "最佳实践",
+                "一线工程团队与实践者的 AI 研发方法论、深度演讲精读、工程案例拆解与事实核对。",
+                label="AWESOME AI TOOLS · 最佳实践",
+                tag=f"共 {len(practices)} 篇深度精读",
+                footer_left="工程护栏 · 验证体系 · 可复用范式",
+                footer_right="ikaijua.github.io",
+                out=bp_index_out, glow="#34D399",
+            ))
+        for article in practices:
+            bp_out = dist / "og" / "zh" / "best-practices" / f"{article['slug']}.png"
+            if only and only not in str(bp_out):
+                continue
+            speaker_name = article["speaker"]["name"] if article.get("speaker") else "Awesome AI Tools"
+            made.append(card(
+                article.get("short_title") or article["title"],
+                article.get("subtitle") or article["description"],
+                label="AWESOME AI TOOLS · 最佳实践",
+                tag=article.get("category", "最佳实践"),
+                footer_left=f"{speaker_name}  ·  {article['date']}",
+                footer_right="ikaijua.github.io",
+                out=bp_out, glow=accent(article["slug"]),
+            ))
     return {"cards": len(made)}
 
 

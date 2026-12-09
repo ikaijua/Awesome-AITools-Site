@@ -178,6 +178,8 @@ class BuiltSiteTests(unittest.TestCase):
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         issues = {self.base + f"zh/weekly/{item['slug']}/": item['date'] for item in build_site.load_weekly_issues()}
         latest_weekly = max(issues.values()) if issues else None
+        practices = {self.base + f"zh/best-practices/{item['slug']}/": item['date'] for item in build_site.load_best_practices()}
+        latest_practice = max(practices.values()) if practices else None
         urls = tree.findall(f'.//{ns}url')
         self.assertGreater(len(urls), 0)
         for url in urls:
@@ -187,6 +189,10 @@ class BuiltSiteTests(unittest.TestCase):
                 self.assertEqual(lastmod, issues[loc], loc)
             elif loc == self.base + 'zh/weekly/' and latest_weekly:
                 self.assertEqual(lastmod, latest_weekly, loc)
+            elif loc in practices:
+                self.assertEqual(lastmod, practices[loc], loc)
+            elif loc == self.base + 'zh/best-practices/' and latest_practice:
+                self.assertEqual(lastmod, latest_practice, loc)
             else:
                 self.assertEqual(lastmod, self.data['meta']['updatedAt'], loc)
 
@@ -262,6 +268,43 @@ class BuiltSiteTests(unittest.TestCase):
             self.assertEqual(len(articles), 1, issue_url)
             self.assertEqual(articles[0]['headline'], issue['title'])
         self.assertIn(index_url, (self.output / 'llms.txt').read_text())
+
+    def test_best_practices_index_and_article_pages_render_and_link_cleanly(self):
+        articles = build_site.load_best_practices()
+        self.assertGreaterEqual(len(articles), 1)
+        index_url = self.base + 'zh/best-practices/'
+        self.assertIn(index_url, self.pages)
+        self.assertEqual(self.pages[index_url].h1_count, 1)
+        home_links = {urljoin(self.base, href) for href in self.pages[self.base].links}
+        self.assertIn(index_url, home_links)
+        latest_url = self.base + f"zh/best-practices/{articles[0]['slug']}/"
+        self.assertIn(latest_url, home_links)
+        for article in articles:
+            article_url = self.base + f"zh/best-practices/{article['slug']}/"
+            self.assertIn(article_url, self.pages)
+            page = self.pages[article_url]
+            self.assertEqual(page.h1_count, 1)
+            self.assertIn('toc', page.ids)
+            for section in article['sections']:
+                self.assertIn(section['id'], page.ids)
+            if article.get('transcript'):
+                self.assertIn(article['transcript'].get('id', 'full-transcript'), page.ids)
+                for chapter in article['transcript'].get('chapters', []):
+                    self.assertIn(chapter['id'], page.ids)
+            schemas = [script for script in page.scripts if script.get('@type') == 'TechArticle']
+            self.assertEqual(len(schemas), 1, article_url)
+            self.assertEqual(schemas[0]['headline'], article['title'])
+        llms = (self.output / 'llms.txt').read_text()
+        self.assertIn(index_url, llms)
+        self.assertIn(latest_url, llms)
+
+    def test_format_inline_escapes_html_safely(self):
+        rendered = build_site.format_inline('**加粗** `useEffect` <script>x</script> [链接](https://example.com/?a=1&b=2)')
+        self.assertIn('<strong>加粗</strong>', rendered)
+        self.assertIn('<code>useEffect</code>', rendered)
+        self.assertIn('&lt;script&gt;x&lt;/script&gt;', rendered)
+        self.assertIn('href="https://example.com/?a=1&amp;b=2"', rendered)
+        self.assertNotIn('<script>', rendered)
 
     def test_invalid_base_url_is_rejected(self):
         for value in ('relative/path', 'javascript:alert(1)', 'https://example.org/?key=value'):
