@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" role="img" aria-labelledby="t5 d5">
+  <title id="t5">纯权重防篡改方案的两个现实死穴</title>
+  <desc id="d5">左侧说明抗微调模型仍可能被无训练前缀预填和激活干预绕过，右侧说明互信息擦除在数学上不能保证防篡改</desc>
+  <rect width="960" height="350" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+
+  <text x="480" y="36" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">2025–2026 前沿研究警示：为什么只靠「防篡改权重」还不够？</text>
+
+  <!-- Left card -->
+  <rect x="24" y="56" width="444" height="270" rx="14" fill="#fffaf9" stroke="#eccbc6" stroke-width="1.5"/>
+  <rect x="44" y="76" width="136" height="26" rx="13" fill="#fde9e6"/>
+  <text x="112" y="93" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#b43225">盲区 1 · 绕过方式变了</text>
+  <text x="192" y="94" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#5c2822">抗微调 ≠ 抗无训练攻击</text>
+
+  <rect x="44" y="120" width="404" height="62" rx="10" fill="#ffffff" stroke="#efd4cf"/>
+  <text x="246" y="145" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#292b26">防篡改模型能扛住数百步「梯度微调」</text>
+  <text x="246" y="166" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">但本地运行者根本不需要做微调</text>
+
+  <text x="246" y="206" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#cf3d2e">↓</text>
+
+  <rect x="44" y="220" width="404" height="84" rx="10" fill="#fde9e6" stroke="#eab9b2"/>
+  <text x="246" y="246" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#9e261b">直接改系统提示词 + 回复预填 + 运行时拦截激活</text>
+  <text x="246" y="268" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#8a3c34">权重完好无损，护栏照样在推理期失效</text>
+  <text x="246" y="287" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#8a3c34">说明纯靠权重抗微调，防不住本地运行时操控</text>
+
+  <!-- Right card -->
+  <rect x="492" y="56" width="444" height="270" rx="14" fill="#fffaf9" stroke="#eccbc6" stroke-width="1.5"/>
+  <rect x="512" y="76" width="136" height="26" rx="13" fill="#fde9e6"/>
+  <text x="580" y="93" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#b43225">盲区 2 · 数学漏洞</text>
+  <text x="660" y="94" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#5c2822">信息擦除 ≠ 认证防篡改</text>
+
+  <rect x="512" y="120" width="404" height="62" rx="10" fill="#ffffff" stroke="#efd4cf"/>
+  <text x="714" y="145" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#292b26">Rosati 等人证明（arXiv:2610.09004）</text>
+  <text x="714" y="166" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">即使发布时测得有害表征互信息（MI）接近 0</text>
+
+  <text x="714" y="206" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#cf3d2e">↓</text>
+
+  <rect x="512" y="220" width="404" height="84" rx="10" fill="#fde9e6" stroke="#eab9b2"/>
+  <text x="714" y="246" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#9e261b">等价重参数化会改变梯度下降几何路径</text>
+  <text x="714" y="268" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#8a3c34">输出看似没信息，微调仍可能在极少步数内破防</text>
+  <text x="714" y="287" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#8a3c34">目前尚无纯数学意义上的绝对开源防篡改认证</text>
+</svg>

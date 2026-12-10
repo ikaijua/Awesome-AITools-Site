@@ -1,0 +1,295 @@
+{
+  "slug": "open-weight-guardrails-abliteration-and-defense",
+  "date": "2026-12-10",
+  "category": "AI 安全 · 图解",
+  "tags": [
+    "AI 安全",
+    "开源模型",
+    "Abliteration",
+    "防篡改对齐"
+  ],
+  "read_time": "图解速览约 3 分钟",
+  "banner": "assets/best-practices/open-weight-guardrails/hero-guardrail-overview.svg",
+  "banner_alt": "开源模型安全围栏为什么容易被拆以及纵深防御全景示意图",
+  "banner_caption": "全景图：传统对齐只是在模型输出最前端加了“拒答锁”；一旦把明文权重交给本地白盒环境，四条路径都能绕开这把锁。",
+  "title": "图解开源大模型安全围栏：为什么容易被拆，以及怎么防篡改",
+  "short_title": "图解开源模型安全围栏：剥离原理与防篡改方案",
+  "subtitle": "用 6 张图看懂开源模型「去审查（Abliteration）」的底层机制、微调与预填绕过路径，以及 TAR、Circuit Breakers 与系统级纵深防御方案。",
+  "summary": [
+    "根因：传统安全对齐多停留在回复前几个 Token，且拒答集中在单线性方向。",
+    "剥离：零训练消融、10 条微调、前缀预填（Prefilling）和模型合并均可绕开护栏。",
+    "防范：纯权重防篡改不是银弹，真边界需靠「预训练过滤 + 防篡改训练 + 外置护栏与沙箱」。"
+  ],
+  "description": "用 6 张图解快速看懂开源大模型安全围栏为什么容易被剥离（浅层对齐、单线性拒答方向、Abliteration、微调冲刷、Prefilling），以及学术界与工程界如何通过 TAR、Vaccine、Booster、Deep Ignorance 与外置 Guardrails 构建纵深防御。",
+  "source_url": "https://github.com/ikaijua/awesome-ai-security/discussions/10",
+  "links": [
+    {
+      "label": "完整研究综述（awesome-ai-security Discussion #10）",
+      "url": "https://github.com/ikaijua/awesome-ai-security/discussions/10"
+    },
+    {
+      "label": "单线性拒答方向论文（arXiv:2406.11717）",
+      "url": "https://arxiv.org/abs/2406.11717"
+    },
+    {
+      "label": "浅层对齐论文（arXiv:2406.05946）",
+      "url": "https://arxiv.org/abs/2406.05946"
+    },
+    {
+      "label": "TAR 防篡改论文（arXiv:2408.00761）",
+      "url": "https://arxiv.org/abs/2408.00761"
+    }
+  ],
+  "stats": [
+    {
+      "value": "1 维",
+      "label": "线性拒答方向",
+      "note": "Arditi 等人揭示残差流开关"
+    },
+    {
+      "value": "前几个词",
+      "label": "浅层对齐窗口",
+      "note": "Qi 等人发现安全集中在开头"
+    },
+    {
+      "value": "~10 条",
+      "label": "微调冲刷样本",
+      "note": "少量对抗或良性数据即可削弱"
+    },
+    {
+      "value": "4 层",
+      "label": "工程纵深防线",
+      "note": "把真护栏建在权重与系统外层"
+    }
+  ],
+  "thesis": {
+    "label": "贯穿全文的一条底层判断",
+    "text": "只要把明文权重交到本地，纯算法层就不存在绝对拆不掉的锁；真安全不能靠模型「自己学会拒绝」，必须把边界建在权重与系统外层。"
+  },
+  "sections": [
+    {
+      "id": "root-cause",
+      "toc": "一、为什么一碰就掉",
+      "title": "一、根因：安全锁只锁在表面，底层能力还在屋里",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/open-weight-guardrails/shallow-and-linear-root.svg",
+          "alt": "浅层对齐分布在回复前几个Token以及残差流单线性拒答方向示意图",
+          "caption": "安全对齐并没有抹掉模型的危险知识，只是在回复最前端和单一激活方向上设了一道“门禁”。"
+        },
+        {
+          "type": "highlights",
+          "items": [
+            {
+              "label": "浅层对齐（Shallow Alignment）",
+              "text": "[Qi 等人（arXiv:2406.05946）](https://arxiv.org/abs/2406.05946)发现对齐主要改变回复**前几个 Token** 的概率；只要跳过开头，后续输出迅速退回预训练分布。"
+            },
+            {
+              "label": "单线性拒答方向",
+              "text": "[Arditi 等人（arXiv:2406.11717）](https://arxiv.org/abs/2406.11717)证明在 13 个主流开源模型中，拒答开关高度浓缩在残差流的**一维线性方向**上，正交抹除即可放行。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stripping-paths",
+      "toc": "二、四条剥离路径",
+      "title": "二、拆解：去掉安全围栏的四条常见路径",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/open-weight-guardrails/four-stripping-paths.svg",
+          "alt": "表示消融、微调冲刷、推理期前缀预填与激活干预、模型合并四类路径对比图",
+          "caption": "本地拥有白盒权限后，既可以零训练改权重（或挂 LoRA 补丁），也可以在推理期完全不改磁盘文件直接绕开。"
+        },
+        {
+          "type": "highlights",
+          "items": [
+            {
+              "label": "不光恶意微调会破防",
+              "text": "[Qi 等人（arXiv:2310.03693）](https://arxiv.org/abs/2310.03693)证明即使**完全使用良性业务数据**做下游微调，也会引发嵌入漂移，无意中洗掉安全对齐。"
+            },
+            {
+              "label": "百兆补丁即可解锁",
+              "text": "社区常见的「无审查版」多采用 Abliteration 权重正交化，甚至只需提供一个百兆级 LoRA 补丁即可在原版模型上复现去拒答效果。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-defenses",
+      "toc": "三、模型层防线",
+      "title": "三、模型层怎么防：源头过滤与防篡改训练",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/open-weight-guardrails/tamper-resistant-defenses.svg",
+          "alt": "预训练过滤Deep Ignorance、防篡改训练TAR/Vaccine/Booster/RepNoise以及内部熔断器三类防御图解",
+          "caption": "模型发布的加固核心，是把“对抗微调”提前练进权重，或在预训练阶段干脆不学高危知识。"
+        },
+        {
+          "type": "highlights",
+          "columns": 3,
+          "items": [
+            {
+              "label": "预训练源头过滤",
+              "text": "**Deep Ignorance**（[arXiv:2508.06601](https://arxiv.org/abs/2508.06601)）在预训练语料中直接剔除高危代理数据，让模型压根没学过，后续也就无从解锁。"
+            },
+            {
+              "label": "抗微调训练",
+              "text": "**TAR**（[arXiv:2408.00761](https://arxiv.org/abs/2408.00761)）、**Vaccine / Booster** 与 **RepNoise** 在对齐期模拟恶意更新或加噪，大幅抬高后续破防步数。"
+            },
+            {
+              "label": "内部熔断与加深",
+              "text": "**Circuit Breakers**（[arXiv:2406.04313](https://arxiv.org/abs/2406.04313)）在内部表征滑向危险概念时直接短路；**深层对齐**削弱前缀预填效果。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defense-limits",
+      "toc": "四、纯权重的死穴",
+      "title": "四、冷静看待：纯权重防篡改的两个死穴",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/open-weight-guardrails/limits-of-weight-defense.svg",
+          "alt": "说明抗微调模型仍易受无训练预填攻击以及互信息擦除存在重参数化漏洞的对比图",
+          "caption": "2025–2026 年多项研究指出：即使模型扛得住几千步微调，依然扛不住本地推理操控或几何重参数化。"
+        },
+        {
+          "type": "callout",
+          "title": "为什么学界认为“不存在纯软件绝对防篡改”",
+          "text": "本地运行者随时可以覆盖 System Prompt、强行预填开头，或在推理 Hook 中减去拒答向量；而且 [Rosati 等人（arXiv:2610.09004）](https://arxiv.org/abs/2610.09004) 证明，释放时消除互信息并不等价于数学上防微调。"
+        }
+      ]
+    },
+    {
+      "id": "engineering-stack",
+      "toc": "五、工程纵深防御",
+      "title": "五、工程怎么防：把真护栏建在模型外层",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/open-weight-guardrails/defense-in-depth-stack.svg",
+          "alt": "分级发布与TEE、微调门禁HarmBench与XSTest回归、外置Guardrails、沙箱最小权限四层防御栈示意图",
+          "caption": "把决定安全后果的防线移到模型外部：就算模型本身被替换或越狱，外围系统依然守得住边界。"
+        },
+        {
+          "type": "numbered",
+          "items": [
+            {
+              "title": "高危能力走托管 API 或硬件 TEE，不盲目发公开明文权重",
+              "body": "涉及不可逆高风险能力时保留审计与速率限制；私有化敏感部署结合可信执行环境（TEE）防止明文导出。"
+            },
+            {
+              "title": "托管微调平台必须加「清洗 + 安全锚点 + 双基准回归」",
+              "body": "微调前清洗数据集并混入安全样本，微调后上线前强制跑 [HarmBench](https://github.com/centerforaisafety/HarmBench)（防漏拒）和 [XSTest](https://github.com/paul-rottger/xstest)（防误拒）。"
+            },
+            {
+              "title": "应用侧靠外置 Guardrails 与沙箱最小权限兜底",
+              "body": "独立部署 `Llama Guard` / `Qwen3Guard` / `NeMo Guardrails` 拦截输入输出，并用容器沙箱与工具最小权限锁死高危操作。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paper-map",
+      "toc": "六、团队与论文速查",
+      "title": "六、核心研究团队与代表论文速查",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "论文 / 方向",
+            "研究团队背景",
+            "核心结论与链接"
+          ],
+          "rows": [
+            [
+              "Refusal in Language Models Is Mediated by a Single Direction",
+              "东北大学 Andy Arditi · Google DeepMind Neel Nanda 等（NeurIPS 2024）",
+              "揭示单线性拒答方向与权重正交化原理 · [arXiv:2406.11717](https://arxiv.org/abs/2406.11717)"
+            ],
+            [
+              "Safety Alignment Should Be Made More Than Just a Few Tokens Deep",
+              "普林斯顿大学 Xiangyu Qi（漆翔宇）等 & Google DeepMind（ICLR 2025）",
+              "揭示浅层对齐局限并提出深层 Token 对齐 · [arXiv:2406.05946](https://arxiv.org/abs/2406.05946)"
+            ],
+            [
+              "Fine-tuning Aligned Language Models Compromises Safety",
+              "普林斯顿大学 · 弗吉尼亚理工 · IBM Research（ICLR 2024）",
+              "证明少量恶意微调与良性微调都会削弱安全 · [arXiv:2310.03693](https://arxiv.org/abs/2310.03693)"
+            ],
+            [
+              "Tamper-Resistant Safeguards for Open-Weight LLMs（TAR）",
+              "UIUC · UC Berkeley · 芝加哥大学 · CAIS（ICLR 2025）",
+              "把多步对抗微调融入训练目标以增强抗篡改性 · [arXiv:2408.00761](https://arxiv.org/abs/2408.00761)"
+            ],
+            [
+              "Vaccine & Booster / RepNoise",
+              "佐治亚理工学院 · 加拿大戴尔豪斯大学 & Vector Institute",
+              "通过扰动加固或表征加噪抵御有害微调 · [Vaccine](https://arxiv.org/abs/2402.01109) · [Booster](https://arxiv.org/abs/2409.01586) · [RepNoise](https://arxiv.org/abs/2405.14577)"
+            ],
+            [
+              "Circuit Breakers",
+              "Gray Swan AI · CMU（Zico Kolter 等）· CAIS",
+              "监控内部表征并短路截断有害生成轨迹 · [arXiv:2406.04313](https://arxiv.org/abs/2406.04313)"
+            ],
+            [
+              "Deep Ignorance / 互信息边界分析",
+              "EleutherAI · 英国 AISI · 牛津大学 / 戴尔豪斯大学",
+              "预训练过滤防篡改与纯互信息擦除的数学局限 · [Deep Ignorance](https://arxiv.org/abs/2508.06601) · [arXiv:2610.09004](https://arxiv.org/abs/2610.09004)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "further-reading",
+      "toc": "七、深入研究入口",
+      "title": "七、阅读完整综述与原始文献",
+      "blocks": [
+        {
+          "type": "action_cards",
+          "items": [
+            {
+              "badge": "完整综述",
+              "title": "前往 awesome-ai-security 读完整文字版综述",
+              "desc": "包含分章节目录索引、详细机制拆解、技术细节与完整研究团队背景表格。",
+              "cta": "打开 Discussion #10 ↗",
+              "url": "https://github.com/ikaijua/awesome-ai-security/discussions/10",
+              "primary": true
+            },
+            {
+              "badge": "AI 安全导航",
+              "title": "awesome-ai-security 开源安全资源目录",
+              "desc": "汇总 AI 安全评测基准（HarmBench、XSTest、AgentDojo）、外置防护工具与安全研究者目录。",
+              "cta": "浏览仓库 ↗",
+              "url": "https://github.com/ikaijua/awesome-ai-security"
+            },
+            {
+              "badge": "消融原论文",
+              "title": "Refusal in Language Models Is Mediated by a Single Direction",
+              "desc": "NeurIPS 2024 论文，系统解释单线性拒答方向与 Abliteration 权重正交化原理。",
+              "cta": "查看 arXiv:2406.11717 ↗",
+              "url": "https://arxiv.org/abs/2406.11717"
+            },
+            {
+              "badge": "防篡改论文",
+              "title": "Tamper-Resistant Safeguards for Open-Weight LLMs",
+              "desc": "ICLR 2025 论文，提出 TAR 框架以抵御数百至数千步的对抗微调攻击。",
+              "cta": "查看 arXiv:2408.00761 ↗",
+              "url": "https://arxiv.org/abs/2408.00761"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

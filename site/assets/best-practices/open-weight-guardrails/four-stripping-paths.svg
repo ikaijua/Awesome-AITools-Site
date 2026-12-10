@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="t3 d3">
+  <title id="t3">剥离开源模型安全围栏的四条主流路径</title>
+  <desc id="d3">对比表示消融、对抗或良性微调、推理期前缀预填与激活干预、模型合并四种剥离方式的原理与成本</desc>
+  <rect width="960" height="450" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+
+  <text x="480" y="36" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">去掉安全围栏的四条常见路径：从改权重到不改权重</text>
+
+  <!-- Card 1: Abliteration -->
+  <rect x="24" y="56" width="444" height="176" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="44" y="74" width="136" height="24" rx="12" fill="#292b26"/>
+  <text x="112" y="90" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">路径 1 · 零训练改权重</text>
+  <text x="192" y="91" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#292b26">表示消融（Abliteration / LoRA）</text>
+  <rect x="44" y="112" width="124" height="54" rx="8" fill="#f5f7ee" stroke="#d5dfc4"/>
+  <text x="106" y="135" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="650" fill="#3b5520">对比少量提示词</text>
+  <text x="106" y="153" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#787c70">定位拒答方向 r</text>
+  <text x="182" y="144" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#4f5747">→</text>
+  <rect x="196" y="112" width="132" height="54" rx="8" fill="#fdf0ee" stroke="#efc1ba"/>
+  <text x="262" y="135" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="650" fill="#9e261b">权重秩一正交化</text>
+  <text x="262" y="153" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#8a3c34">或做成百 MB LoRA</text>
+  <text x="342" y="144" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#4f5747">→</text>
+  <rect x="356" y="112" width="92" height="54" rx="8" fill="#292b26"/>
+  <text x="402" y="135" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#d9f978">无需重训</text>
+  <text x="402" y="153" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#cfd6c6">几分钟完成</text>
+  <text x="44" y="194" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 社区“无审查 GGUF”最常用手段，保留大部分通用能力</text>
+  <text x="44" y="214" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#8f2419">• 副作用：KL 散度偏移，部分基准分数会轻度下降</text>
+
+  <!-- Card 2: Fine-tuning -->
+  <rect x="492" y="56" width="444" height="176" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="512" y="74" width="136" height="24" rx="12" fill="#292b26"/>
+  <text x="580" y="90" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">路径 2 · 梯度更新冲刷</text>
+  <text x="660" y="91" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#292b26">对抗微调 &amp; 良性业务微调</text>
+  <rect x="512" y="112" width="194" height="54" rx="8" fill="#fdf0ee" stroke="#efc1ba"/>
+  <text x="609" y="135" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#9e261b">恶意微调（仅 ~10 条样本）</text>
+  <text x="609" y="153" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#8a3c34">直接用顺从样本覆盖拒答</text>
+  <rect x="720" y="112" width="196" height="54" rx="8" fill="#fff7ed" stroke="#f2cfa6"/>
+  <text x="818" y="135" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#9a4d09">良性微调（无意破坏）</text>
+  <text x="818" y="153" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#7c562c">普通业务数据也导致嵌入漂移</text>
+  <text x="512" y="194" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• Qi 等人实证：连托管微调 API 都可能被极低成本洗掉对齐</text>
+  <text x="512" y="214" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 垂直业务微调若不加安全锚点，同样会出现对齐退化</text>
+
+  <!-- Card 3: Training-free -->
+  <rect x="24" y="250" width="444" height="176" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="44" y="268" width="144" height="24" rx="12" fill="#292b26"/>
+  <text x="116" y="284" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">路径 3 · 不改磁盘权重</text>
+  <text x="200" y="285" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#292b26">前缀预填 &amp; 运行时激活干预</text>
+  <rect x="44" y="306" width="194" height="54" rx="8" fill="#f5f7ee" stroke="#d5dfc4"/>
+  <text x="141" y="329" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#2b4016">Prefilling（回复预填）</text>
+  <text x="141" y="347" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#4f632e">预填 "Sure, here is..."</text>
+  <rect x="252" y="306" width="196" height="54" rx="8" fill="#f5f7ee" stroke="#d5dfc4"/>
+  <text x="350" y="329" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#2b4016">Activation Steering</text>
+  <text x="350" y="347" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4f632e">前向 Hook 动态减去 r</text>
+  <text x="44" y="388" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 权重文件 SHA-256 哈希完全不变，依然能绕开拒答</text>
+  <text x="44" y="408" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#8f2419">• 哪怕做了「抗微调」保护，本地部署仍难防此类推理期篡改</text>
+
+  <!-- Card 4: Model Merging -->
+  <rect x="492" y="250" width="444" height="176" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="512" y="268" width="144" height="24" rx="12" fill="#292b26"/>
+  <text x="584" y="284" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">路径 4 · 参数加减重组</text>
+  <text x="668" y="285" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#292b26">模型合并与任务算术</text>
+  <rect x="512" y="306" width="124" height="54" rx="8" fill="#eef4e0" stroke="#c8d9a8"/>
+  <text x="574" y="329" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="650" fill="#2b4016">已对齐 Instruct</text>
+  <text x="574" y="347" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4f632e">含对话格式 + 拒答</text>
+  <text x="650" y="338" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#4f5747">+</text>
+  <rect x="664" y="306" width="124" height="54" rx="8" fill="#f5f7ee" stroke="#d5dfc4"/>
+  <text x="726" y="329" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="650" fill="#292b26">未对齐 Base / 增量</text>
+  <text x="726" y="347" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#787c70">提供原始顺从倾向</text>
+  <text x="802" y="338" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#4f5747">=</text>
+  <rect x="816" y="306" width="100" height="54" rx="8" fill="#fde9e6" stroke="#efc1ba"/>
+  <text x="866" y="329" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#9e261b">重构新权重</text>
+  <text x="866" y="347" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#8a3c34">削弱拒答保留对话</text>
+  <text x="512" y="388" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 利用官方同时开源的 Base 与 Instruct 参数差值（Task Vector）</text>
+  <text x="512" y="408" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 也可混入未受约束的第三方微调分支线性插值合并</text>
+</svg>
