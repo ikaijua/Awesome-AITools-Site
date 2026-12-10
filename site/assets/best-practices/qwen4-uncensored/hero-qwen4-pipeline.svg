@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="tq1 dq1">
+  <title id="tq1">Qwen4-35B-A3B 转换为 Uncensored-GGUF 的 6 步全流程</title>
+  <desc id="dq1">展示从原版 BF16 模型解剖、提取逐层拒答方向、权重正交化与 LoRA 抽出、llama.cpp 与 imatrix 混合量化、PLE 查表分片到 KL 与 MMLU 回归验证的完整链路</desc>
+  <defs>
+    <pattern id="dotsq1" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cdd4bf"/>
+    </pattern>
+    <marker id="arrq1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#4e7023"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="16" fill="#f5f7ee"/>
+  <rect width="960" height="420" rx="16" fill="url(#dotsq1)" opacity="0.65"/>
+
+  <!-- Header -->
+  <rect x="32" y="22" width="154" height="28" rx="6" fill="#292b26"/>
+  <text x="109" y="40" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#d9f978" letter-spacing="1">FULL PIPELINE</text>
+  <text x="202" y="41" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#292b26">从官方 Qwen4-35B-A3B 到 Uncensored-GGUF：不重训模型的 6 步转换链路</text>
+
+  <!-- Row 1: Steps 1 -> 2 -> 3 -->
+  <rect x="32" y="72" width="272" height="122" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="48" y="88" width="76" height="22" rx="11" fill="#eef4e0"/>
+  <text x="86" y="103" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">STEP 01</text>
+  <text x="134" y="104" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">原版 BF16 解剖</text>
+  <text x="48" y="132" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 35B MoE（3B 激活）+ 混合注意力</text>
+  <text x="48" y="152" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 20B PLE n-gram 表 + 2B MTP 层</text>
+  <text x="48" y="172" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">• 保持架构不变，不碰预训练结构</text>
+
+  <path d="M304 133 L338 133" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrq1)"/>
+
+  <rect x="344" y="72" width="272" height="122" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="360" y="88" width="76" height="22" rx="11" fill="#eef4e0"/>
+  <text x="398" y="103" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">STEP 02</text>
+  <text x="446" y="104" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">找逐层拒答方向</text>
+  <text x="360" y="132" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 成对输入有害提示 vs 良性提示</text>
+  <text x="360" y="152" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 计算每层残差流激活均值差 r_l</text>
+  <text x="360" y="172" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">• 实测需兼顾多语言与 Thinking 模式</text>
+
+  <path d="M616 133 L650 133" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrq1)"/>
+
+  <rect x="656" y="72" width="272" height="122" rx="14" fill="#292b26"/>
+  <rect x="672" y="88" width="76" height="22" rx="11" fill="#3a3d35"/>
+  <text x="710" y="103" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">STEP 03</text>
+  <text x="758" y="104" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">正交化与 LoRA</text>
+  <text x="672" y="132" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#d9f978">W' = W − α · (r̂ r̂ᵀ W)</text>
+  <text x="672" y="152" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#d7e4c5">• 擦除写入残差流的拒答投影</text>
+  <text x="672" y="172" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#d7e4c5">• 差值另存为 107 MB LoRA.gguf</text>
+
+  <!-- Connector Step 3 -> Step 4 -->
+  <path d="M792 194 L792 214 L168 214 L168 228" fill="none" stroke="#4e7023" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrq1)"/>
+
+  <!-- Row 2: Steps 4 -> 5 -> 6 -->
+  <rect x="32" y="232" width="272" height="122" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="48" y="248" width="76" height="22" rx="11" fill="#eef4e0"/>
+  <text x="86" y="263" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">STEP 04</text>
+  <text x="134" y="264" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">AD 混合精度量化</text>
+  <text x="48" y="292" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• llama.cpp 转 qwen4exp GGUF</text>
+  <text x="48" y="312" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 用 imatrix.gguf 标定张量重要性</text>
+  <text x="48" y="332" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">• 输出 23.14–59.99 GB 八档规格</text>
+
+  <path d="M304 293 L338 293" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrq1)"/>
+
+  <rect x="344" y="232" width="272" height="122" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="360" y="248" width="76" height="22" rx="11" fill="#eef4e0"/>
+  <text x="398" y="263" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">STEP 05</text>
+  <text x="446" y="264" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">拆分 PLE 查表分片</text>
+  <text x="360" y="292" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• Shard 1：MoE 与注意力（进显存）</text>
+  <text x="360" y="312" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• Shard 2：PLE 查表（留 SSD mmap）</text>
+  <text x="360" y="332" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">• 另附原版 mmproj 视觉投影文件</text>
+
+  <path d="M616 293 L650 293" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrq1)"/>
+
+  <rect x="656" y="232" width="272" height="122" rx="14" fill="#fffaf9" stroke="#eccbc6" stroke-width="1.5"/>
+  <rect x="672" y="248" width="76" height="22" rx="11" fill="#fde9e6"/>
+  <text x="710" y="263" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#b43225">STEP 06</text>
+  <text x="758" y="264" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#5c2822">门禁与代价回归</text>
+  <text x="672" y="292" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 87 窗口算 Top-1 匹配与 KL 散度</text>
+  <text x="672" y="312" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 有害拒答 + XSTest + MMLU 门禁</text>
+  <text x="672" y="332" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#9e261b">• 视觉质量与长思考链仍有限制</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="32" y="366" width="896" height="38" rx="9" fill="#ffffff" stroke="#dde4cf" stroke-width="1.2"/>
+  <text x="480" y="390" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="650" fill="#292b26">一句话总结：<tspan fill="#3b5520" font-weight="750">零梯度改权重</tspan>（正交擦除拒答向量） + <tspan fill="#3b5520" font-weight="750">混合量化与 PLE 磁盘分片</tspan> = 当天就能跑在单卡上的无审查 Qwen4</text>
+</svg>

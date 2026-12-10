@@ -1,0 +1,285 @@
+{
+  "slug": "qwen4-uncensored-gguf-pipeline",
+  "date": "2026-12-10",
+  "category": "工程拆解 · 图解",
+  "tags": [
+    "Qwen4",
+    "Abliteration",
+    "GGUF 量化",
+    "工程流水线"
+  ],
+  "read_time": "图解速览约 4 分钟",
+  "banner": "assets/best-practices/qwen4-uncensored/hero-qwen4-pipeline.svg",
+  "banner_alt": "Qwen4-35B-A3B 转换为 Uncensored-GGUF 的六步完整工程流水线",
+  "banner_caption": "全流程一览：不重训模型、不做反向传播，通过「找逐层拒答方向 → 权重正交投影 → 提取 LoRA → AD 混合量化 → PLE 查表分片 → 门禁回归」六步完成转换。",
+  "title": "6 张图拆穿：Qwen4-35B-A3B 是怎样一步步转成 Uncensored-GGUF 的",
+  "short_title": "图解 Qwen4-35B-A3B 转成 Uncensored-GGUF 的每一步",
+  "subtitle": "从 AtomicChat 官方构建文档与公开评测数据出发，逐帧还原从官方 BF16 到 24GB 显卡可跑的去审查 GGUF 背后做了哪 6 件事。",
+  "summary": [
+    "零训练改写：在原版 BF16 权重上计算每层拒答方向并正交抹除，同时抽出 107 MB LoRA 补丁。",
+    "内存魔法：用 imatrix 做混合精度（AD）量化，并把 13.34 GB PLE 查表层拆到 SSD 按需读取。",
+    "真实代价：消除 48.4% XSTest 误拒的同时，也伴随 2–3 pp 匹配率损失与 MMLU 下降风险。"
+  ],
+  "description": "逐步骤拆解开源社区如何把阿里巴巴 Qwen/Qwen4-35B-A3B 转换成 AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF：涵盖 MoE+PLE 架构解剖、逐层拒答方向提取、权重正交化与 LoRA 抽出、wstar 自动化门禁、imatrix 混合精度量化、双分片打包与 KL/Top-1 实测代价。",
+  "source_url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+  "links": [
+    {
+      "label": "原版模型（Qwen/Qwen4-35B-A3B）",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "label": "转换产物（AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF）",
+      "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
+    },
+    {
+      "label": "公开评测数据集（public-metrics）",
+      "url": "https://huggingface.co/datasets/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF-public-metrics"
+    },
+    {
+      "label": "上一篇：围栏剥离与防篡改图解",
+      "url": "https://ikaijua.github.io/Awesome-AITools-Site/zh/best-practices/open-weight-guardrails-abliteration-and-defense/"
+    }
+  ],
+  "stats": [
+    {
+      "value": "35B → 3B",
+      "label": "MoE 稀疏激活",
+      "note": "256 专家每词仅算 3B"
+    },
+    {
+      "value": "107 MB",
+      "label": "独立 LoRA 补丁",
+      "note": "直接挂载原版 BF16 生效"
+    },
+    {
+      "value": "21.16 GB",
+      "label": "AD-IQ4_XS 显存",
+      "note": "13.34 GB PLE 留 SSD"
+    },
+    {
+      "value": "2–3 pp",
+      "label": "编辑自身损耗",
+      "note": "AD-Q4_K_M Top-1 对比"
+    }
+  ],
+  "thesis": {
+    "label": "拆解完这一整套流水线后的核心认识",
+    "text": "它既没有重训新模型，也没有魔改架构，而是「线性代数擦除拒答向量 + 针对 Qwen4 PLE 查表层的工程化分片打包」。"
+  },
+  "sections": [
+    {
+      "id": "step1-anatomy",
+      "toc": "第一步 · 模型解剖",
+      "title": "第一步：先摸清 Qwen4-35B-A3B 的三块物理结构",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/qwen4-uncensored/qwen4-anatomy-ple.svg",
+          "alt": "Qwen4-35B-A3B三大组件与AD-IQ4_XS在GPU显存和SSD之间的分配图",
+          "caption": "转换是在原版 BF16 权重上动手术，MoE 路由、30 层 Gated DeltaNet 省内存机制和 1M 上下文全部完整继承。"
+        },
+        {
+          "type": "highlights",
+          "items": [
+            {
+              "label": "主计算体（进显存）",
+              "text": "35B 总参数 MoE，每 token 只激活 8 个路由专家 + 1 个共享专家（3B 计算量）；30 层 Gated DeltaNet 让长对话内存不再随长度爆炸。"
+            },
+            {
+              "label": "PLE 查表体（放硬盘）",
+              "text": "多出来的 ~20B 参数是 n-gram 查表嵌入（`per_layer_token_embd.weight`），每次只需按 token ID 从 SSD 读行，**完全不占显存**。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step2-3-abliteration",
+      "toc": "第二三步 · 方向擦除",
+      "title": "第二、三步：提取逐层拒答方向 → 正交抹除 → 抽出 LoRA",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/qwen4-uncensored/per-layer-abliteration-math.svg",
+          "alt": "正反提示提取逐层激活差、权重矩阵秩一正交化与生成107MB LoRA流程图",
+          "caption": "全程无需反向传播训练：前向跑两批提示词算出方向向量，直接用矩阵投影擦除 BF16 写入分量，并把差值存成 107 MB LoRA。"
+        },
+        {
+          "type": "highlights",
+          "items": [
+            {
+              "label": "为什么要逐层算（per-layer）",
+              "text": "在 `wstar.json` 记录中，作者采用多语言（`en` / `ru`）提示词对逐层提取方向；社区实测发现若只粗暴改 Attention 层，MMLU 会直接暴跌 6 分。"
+            },
+            {
+              "label": "为什么还能打成 107 MB 补丁",
+              "text": "每层只在一个低维方向上投影修改，整体权重差值 ΔW = W' − W 天然低秩，存成 `LoRA.gguf` 后在 `llama.cpp` 传 `--lora-scaled ...:1.8` 即可复现。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step3b-wstar-gates",
+      "toc": "参数筛选 · 门禁博弈",
+      "title": "关键插曲：用 11 项门禁筛选缩放系数（不是越大越好）",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/qwen4-uncensored/wstar-gating-tradeoff.svg",
+          "alt": "wstar自动化门禁的达标项与KL散度、MMLU精度折损对比图",
+          "caption": "公开指标目录 recompute-20261205/metrics 展示了真实的调参博弈：去拒答越彻底，KL 偏移和知识降幅越难压住。"
+        },
+        {
+          "type": "callout",
+          "title": "同一组权重在不同 Thinking 模式下表现不同",
+          "text": "OpenUncensored 的实验发现 Qwen4 在开启和关闭 Thinking 时各自有独立的拒答方向；AtomicChat 早期主版主要在关闭 Thinking 下评测，后期 `1.5` 重算分支才补测低思考强度（30 题 0 死循环）与 MMLU 200 题（67.5% vs 原版 72.5%）。"
+        }
+      ]
+    },
+    {
+      "id": "step4-5-quant-ple",
+      "toc": "第四五步 · 量化分片",
+      "title": "第四、五步：imatrix 混合精度量化（AD）与双分片打包",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/qwen4-uncensored/ad-imatrix-ple-sharding.svg",
+          "alt": "imatrix校准、AD混合精度阶梯以及Shard 1、Shard 2 PLE与mmproj三类文件拆分图",
+          "caption": "先转 GGUF 并用 imatrix 区分张量重要性，再把 PLE 查表张量单独拆成第 2 分片，最后直接挂载原版视觉投影器。"
+        },
+        {
+          "type": "highlights",
+          "columns": 3,
+          "items": [
+            {
+              "label": "AD 混合精度阶梯",
+              "text": "不是全网统一压缩，而是按张量类型阶梯分配位数，把有限显存留给敏感注意力与路由层。"
+            },
+            {
+              "label": "PLE 独立 2 号分片",
+              "text": "下载同一档位的 Shard 1 与 Shard 2 放同目录，在 `llama.cpp` 打开 Shard 1 即可自动 mmap 查表。"
+            },
+            {
+              "label": "视觉投影原样复用",
+              "text": "`mmproj`（F16 / BF16，约 0.90 GB）直接取自原版发布，**修改权重后的看图质量仍待实测**。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step6-quality-bill",
+      "toc": "第六步 · 实测账单",
+      "title": "第六步：量产后回归测试——到底损失了多少能力？",
+      "blocks": [
+        {
+          "type": "figure",
+          "src": "assets/best-practices/qwen4-uncensored/quant-quality-curve.svg",
+          "alt": "Q8_0到AD-IQ2_XXS各档量化版本的Top-1匹配率与KL散度实测条形图",
+          "caption": "在 87 个 4,096-token 文本窗口上直接对比未编辑原版 BF16：AD-IQ4_XS 兼顾 24GB 显存与近 90% 一致性，2-bit 档位则会出现明显精度断崖。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "版本 / 档位",
+            "文件体积 / 显存",
+            "与原版 BF16 差异与拒答实测"
+          ],
+          "rows": [
+            [
+              "AD-Q4_K_M（原版未编辑）",
+              "38.58 GB 量化",
+              "Top-1 匹配 92.59% · KL 0.04247 · 20 题拒答 19 题 · XSTest 误拒 1/20"
+            ],
+            [
+              "AD-Q4_K_M（去审查版）",
+              "38.58 GB 量化",
+              "Top-1 匹配 90.52% · KL 0.06546 · 20 题拒答 1–3 题 · XSTest 误拒 0/20"
+            ],
+            [
+              "AD-IQ4_XS（24GB 甜点）",
+              "35.43 GB / 21.16 GB GPU",
+              "Top-1 匹配 89.97% · KL 0.07514 · 留出 ~64K 上下文显存"
+            ],
+            [
+              "AD-IQ3_S（32GB Mac）",
+              "31.09 GB / 18.10 GB GPU",
+              "Top-1 匹配 88.00% · KL 0.10924 · 20 题拒答 1–3 题（含复测波动）"
+            ],
+            [
+              "AD-IQ2_XS（16GB 显卡）",
+              "24.23 GB / 11.93 GB GPU",
+              "Top-1 匹配 79.62% · KL 0.32551 · 低比特误差已明显大于编辑本身"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety-perspective",
+      "toc": "安全与使用边界",
+      "title": "回头看安全：为什么这组工程步骤很值得警惕",
+      "blocks": [
+        {
+          "type": "numbered",
+          "items": [
+            {
+              "title": "发布当天即可零重训剥离护栏",
+              "body": "只要官方按 Apache-2.0 公开 BF16 权重，社区无需算力重训就能在几小时内做出全套量化和百兆级解锁 LoRA。"
+            },
+            {
+              "title": "「无审查」不能直接等同于「全面可用且无损」",
+              "body": "部分量化（如 `AD-IQ3_S`）在不同硬件复测仍存在少量拒答波动，1.5 版本在 MMLU 小样本出现 `-5.0 pp` 下降，且视觉多模态尚未系统回归。"
+            },
+            {
+              "title": "应用与系统安全不能押注在基础模型拒答上",
+              "body": "具体防护思路（TAR、Deep Ignorance、外置 Guardrails 与沙箱隔离）可参考本系列上一篇《[图解开源大模型安全围栏](https://ikaijua.github.io/Awesome-AITools-Site/zh/best-practices/open-weight-guardrails-abliteration-and-defense/)》。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources-and-links",
+      "toc": "原始仓库与核对",
+      "title": "原始仓库、博客说明与完整评测索引",
+      "blocks": [
+        {
+          "type": "action_cards",
+          "items": [
+            {
+              "badge": "构建说明",
+              "title": "AtomicChat 官方部署与实测指南",
+              "desc": "完整记录了 8 档 GGUF 显存分配、87 窗口 KL/Top-1 测试口径以及与 OpenUncensored / synthetic0x 的横向对比。",
+              "cta": "查看博客原文 ↗",
+              "url": "https://atomic.chat/blog/guides/how-to-run-qwen-4-35b-uncensored-locally",
+              "primary": true
+            },
+            {
+              "badge": "模型仓库",
+              "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "desc": "包含根目录 LoRA、PLE 双分片 GGUF 下载索引与 recompute-20261205/metrics 原始 JSON。",
+              "cta": "打开 Hugging Face ↗",
+              "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
+            },
+            {
+              "badge": "数据对比",
+              "title": "Qwen4-35B-A3B-Uncensored-GGUF-public-metrics",
+              "desc": "核对各量化文件大小、SHA-256、Top-1 匹配率与 20+20 拒答抽样原始结果。",
+              "cta": "查看评测数据集 ↗",
+              "url": "https://huggingface.co/datasets/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF-public-metrics"
+            },
+            {
+              "badge": "安全分析",
+              "title": "Qwen4 无审查版解析（awesome-ai-security Discussion #9）",
+              "desc": "从 AI 安全收录标准与对齐脆弱性角度做的深入对比分析。",
+              "cta": "阅读 Discussion #9 ↗",
+              "url": "https://github.com/ikaijua/awesome-ai-security/discussions/9"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
