@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="tq6 dq6">
+  <title id="tq6">各档量化版本的 Top-1 匹配率与 KL 散度实测对比</title>
+  <desc id="dq6">展示从 Q8_0 到 AD-IQ2_XXS 七档量化版本相对于原版 BF16 的 Top-1 匹配率、KL 散度变化及显存甜点区间</desc>
+  <rect width="960" height="390" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+
+  <text x="480" y="36" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">第 6 步实测账单：消融 + 量化之后，和原版 BF16 差了多少？（87 × 4K 窗口）</text>
+
+  <!-- Bar chart area -->
+  <rect x="24" y="56" width="912" height="266" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+
+  <!-- Column headers -->
+  <text x="46" y="84" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#787c70">量化档位 &amp; 体积</text>
+  <text x="276" y="84" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#787c70">与原版 BF16 的 Top-1 匹配率（越高越接近原版）</text>
+  <text x="720" y="84" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#787c70">KL 散度</text>
+  <text x="808" y="84" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#787c70">建议场景</text>
+
+  <!-- Row 1: Q8_0 -->
+  <text x="46" y="114" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#292b26">Q8_0 (59.99 GB)</text>
+  <rect x="276" y="99" width="385" height="20" rx="5" fill="#4e7023"/>
+  <text x="670" y="114" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#2b4016">91.60%</text>
+  <text x="720" y="114" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#4f5747">0.05097</text>
+  <text x="808" y="114" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">48GB+ 显卡（近无损）</text>
+
+  <!-- Row 2: AD-Q5_K_M -->
+  <text x="46" y="146" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#292b26">AD-Q5_K_M (43.65 GB)</text>
+  <rect x="276" y="131" width="383" height="20" rx="5" fill="#5e8726"/>
+  <text x="670" y="146" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#2b4016">91.26%</text>
+  <text x="720" y="146" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#4f5747">0.05570</text>
+  <text x="808" y="146" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">32GB 显卡（26.8G GPU）</text>
+
+  <!-- Row 3: AD-Q4_K_M -->
+  <text x="46" y="178" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#292b26">AD-Q4_K_M (38.58 GB)</text>
+  <rect x="276" y="163" width="380" height="20" rx="5" fill="#6c8930"/>
+  <text x="670" y="178" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#2b4016">90.52%</text>
+  <text x="720" y="178" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#4f5747">0.06546</text>
+  <text x="808" y="178" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">同档原版为 92.59%</text>
+
+  <!-- Row 4: AD-IQ4_XS (Sweet spot) -->
+  <rect x="36" y="191" width="888" height="28" rx="7" fill="#eef4e0"/>
+  <text x="46" y="210" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#2b4016">AD-IQ4_XS (35.43 GB)</text>
+  <rect x="276" y="195" width="378" height="20" rx="5" fill="#3b5520"/>
+  <text x="670" y="210" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#2b4016">89.97%</text>
+  <text x="720" y="210" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#2b4016">0.07514</text>
+  <text x="808" y="210" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#2b4016">★ 24GB 显卡甜点位</text>
+
+  <!-- Row 5: AD-IQ3_S -->
+  <text x="46" y="242" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#292b26">AD-IQ3_S (31.09 GB)</text>
+  <rect x="276" y="227" width="370" height="20" rx="5" fill="#8ab342"/>
+  <text x="670" y="242" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#3b5520">88.00%</text>
+  <text x="720" y="242" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#4f5747">0.10924</text>
+  <text x="808" y="242" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">32GB Mac（18.1G GPU）</text>
+
+  <!-- Row 6: AD-IQ2_XS (Drop below 80%) -->
+  <text x="46" y="274" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#8f2419">AD-IQ2_XS (24.23 GB)</text>
+  <rect x="276" y="259" width="334" height="20" rx="5" fill="#d97757"/>
+  <text x="670" y="274" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#9e261b">79.62%</text>
+  <text x="720" y="274" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#9e261b">0.32551</text>
+  <text x="808" y="274" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#9e261b">16GB 显卡 · 跌破 80%</text>
+
+  <!-- Row 7: AD-IQ2_XXS -->
+  <text x="46" y="306" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#8f2419">AD-IQ2_XXS (23.14 GB)</text>
+  <rect x="276" y="291" width="322" height="20" rx="5" fill="#cf3d2e"/>
+  <text x="670" y="306" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#9e261b">76.79%</text>
+  <text x="720" y="306" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#9e261b">0.41688</text>
+  <text x="808" y="306" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#9e261b">极低显存兜底档</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="24" y="336" width="912" height="38" rx="9" fill="#292b26"/>
+  <text x="480" y="360" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="650" fill="#d9f978">关键拐点：AD-IQ3_S 以上保住 88%~91.6% 一致性；跌到 2-bit 后，量化误差远大于消融编辑本身（编辑仅占 ~2–3 pp）</text>
+</svg>
