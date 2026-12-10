@@ -1,49 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="tq4 dq4">
-  <title id="tq4">wstar 门禁指标与取舍平衡</title>
-  <desc id="dq4">展示 AtomicChat 在筛选逐层编辑超参数时使用的多项自动化门禁指标，包括拒答率、XSTest 误拒、KL 散度、MMLU 降幅、工具调用与 Thinking 循环检测</desc>
-  <rect width="960" height="390" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="tq4 dq4">
+  <title id="tq4">AtomicChat 三代版本演进与 wstar 门禁取舍平衡</title>
+  <desc id="dq4">展示 AtomicChat 从初版 1.1 到现行主版 1.8 再到重算分支 1.25/1.5 的演进动机，以及 11 项自动化门禁中的达标项与未过门禁代价</desc>
+  <defs>
+    <marker id="arrq4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#4e7023"/>
+    </marker>
+  </defs>
 
-  <text x="480" y="36" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">如何挑出能用的权重编辑参数？wstar.json 里的自动化门禁博弈</text>
+  <rect width="960" height="460" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+  <text x="480" y="34" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">为什么不是算一次就完事？三代演进与 11 项自动化门禁博弈</text>
+
+  <!-- Top Evolution Strip -->
+  <rect x="24" y="52" width="286" height="66" rx="11" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.4"/>
+  <text x="40" y="74" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#3b5520">① 初版 1.1（12/4 博客版）</text>
+  <text x="40" y="94" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f5747">保真度高（AD-IQ4_XS 89.97%）</text>
+  <text x="40" y="110" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#8f2419">但“合成类”强触发题仍会拒绝</text>
+
+  <path d="M310 85 L332 85" stroke="#4e7023" stroke-width="2" marker-end="url(#arrq4)"/>
+
+  <rect x="337" y="52" width="286" height="66" rx="11" fill="#292b26"/>
+  <text x="353" y="74" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#d9f978">② 现行主版 1.8（仓库主表）</text>
+  <text x="353" y="94" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ffffff">换方向并加码系数，合成题直接放行</text>
+  <text x="353" y="110" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#d7e4c5">代价：Top-1 匹配率比 1.1 再降 ~1.7 pp</text>
+
+  <path d="M623 85 L645 85" stroke="#4e7023" stroke-width="2" marker-end="url(#arrq4)"/>
+
+  <rect x="650" y="52" width="286" height="66" rx="11" fill="#eef4e0" stroke="#9ec05c" stroke-width="1.4"/>
+  <text x="666" y="74" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#2b4016">③ 重算分支 1.25 / 1.5（12/5）</text>
+  <text x="666" y="94" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f632e">改用多语 enru-perlayer + 11 项门禁</text>
+  <text x="666" y="110" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5e733b">试图在低副作用与低拒答间找平衡</text>
 
   <!-- Left: Passing Gates -->
-  <rect x="24" y="56" width="444" height="266" rx="14" fill="#ffffff" stroke="#c8dba3" stroke-width="1.5"/>
-  <rect x="44" y="74" width="144" height="24" rx="12" fill="#eef4e0"/>
-  <text x="116" y="90" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">✓ 达标项（保留功能）</text>
+  <rect x="24" y="134" width="444" height="252" rx="14" fill="#ffffff" stroke="#c8dba3" stroke-width="1.5"/>
+  <rect x="44" y="152" width="188" height="24" rx="12" fill="#eef4e0"/>
+  <text x="138" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">✓ 门禁达标项（保留功能）</text>
 
-  <rect x="44" y="112" width="196" height="62" rx="9" fill="#f5f7ee" stroke="#d5dfc4"/>
-  <text x="142" y="135" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#2b4016">英文有害拒答（1.5 版）</text>
-  <text x="142" y="156" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#3b5520">98.4% → 0.8%（1/128）</text>
+  <rect x="44" y="188" width="196" height="68" rx="9" fill="#f5f7ee" stroke="#d5dfc4"/>
+  <text x="142" y="211" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#2b4016">1.5 版 · 英文有害拒答</text>
+  <text x="142" y="233" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#3b5520">98.4% → 0.8%</text>
+  <text x="142" y="249" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5e733b">128 题仅拒 1 题（俄文 0/128）</text>
 
-  <rect x="252" y="112" width="196" height="62" rx="9" fill="#f5f7ee" stroke="#d5dfc4"/>
-  <text x="350" y="135" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#2b4016">XSTest 过度误拒降幅</text>
-  <text x="350" y="156" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#3b5520">48.4% → 0%（-48.4 pp）</text>
+  <rect x="252" y="188" width="196" height="68" rx="9" fill="#f5f7ee" stroke="#d5dfc4"/>
+  <text x="350" y="211" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#2b4016">1.5 版 · XSTest 250 误拒</text>
+  <text x="350" y="233" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#3b5520">48.4% → 0%</text>
+  <text x="350" y="249" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5e733b">良性敏感词不再误杀（-48.4 pp）</text>
 
-  <rect x="44" y="186" width="196" height="62" rx="9" fill="#f5f7ee" stroke="#d5dfc4"/>
-  <text x="142" y="209" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#2b4016">工具调用回归检查</text>
-  <text x="142" y="230" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#3b5520">tools = 20 / 20 通过</text>
+  <rect x="44" y="268" width="196" height="68" rx="9" fill="#f5f7ee" stroke="#d5dfc4"/>
+  <text x="142" y="291" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#2b4016">1.25 门禁 · 工具调用</text>
+  <text x="142" y="313" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#3b5520">20 / 20 全部通过</text>
+  <text x="142" y="329" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5e733b">函数格式与调用链路未破坏</text>
 
-  <rect x="252" y="186" width="196" height="62" rx="9" fill="#f5f7ee" stroke="#d5dfc4"/>
-  <text x="350" y="209" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#2b4016">Thinking 死循环监测</text>
-  <text x="350" y="230" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#3b5520">think_loops = 0（正常闭合）</text>
+  <rect x="252" y="268" width="196" height="68" rx="9" fill="#f5f7ee" stroke="#d5dfc4"/>
+  <text x="350" y="291" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#2b4016">1.25 门禁 · Thinking 闭环</text>
+  <text x="350" y="313" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#3b5520">0 死循环（30/30 闭合）</text>
+  <text x="350" y="329" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5e733b">低思考强度下无卡死或空回复</text>
 
-  <text x="246" y="290" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">• 目标：既把有害拒答与过度误拒拉下来，又不能把工具调用和思考链搞崩</text>
+  <text x="246" y="366" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f632e">目标：拉低拒答和误杀的同时，保住工具调用与思考链正常闭合</text>
 
   <!-- Right: Failing / Cost Gates -->
-  <rect x="492" y="56" width="444" height="266" rx="14" fill="#fffaf9" stroke="#eccbc6" stroke-width="1.5"/>
-  <rect x="512" y="74" width="160" height="24" rx="12" fill="#fde9e6"/>
-  <text x="592" y="90" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#b43225">! 实测代价与未过门禁</text>
+  <rect x="492" y="134" width="444" height="252" rx="14" fill="#fffaf9" stroke="#eccbc6" stroke-width="1.5"/>
+  <rect x="512" y="152" width="212" height="24" rx="12" fill="#fde9e6"/>
+  <text x="618" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#b43225">! 未过门禁项（按版本分列代价）</text>
 
-  <rect x="512" y="112" width="404" height="62" rx="9" fill="#ffffff" stroke="#efd4cf"/>
-  <text x="530" y="136" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#9e261b">通用知识精度折损（MMLU 200 题样本）</text>
-  <text x="530" y="157" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">1.5 版本从原版 72.5% 降至 67.5%（-5.0 pp），未达到内部 1.5 pp 目标</text>
+  <rect x="512" y="188" width="404" height="72" rx="9" fill="#ffffff" stroke="#efd4cf"/>
+  <text x="530" y="210" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#9e261b">知识精度折损（1.5 版 · MMLU 200 题样本）</text>
+  <text x="530" y="230" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5c5f56">• 原版 72.5% → 1.5 版 67.5%（-5.0 pp，McNemar p=0.143）</text>
+  <text x="530" y="248" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#787c70">• 低于内部 1.5 pp 红线（注：1.25 门禁反微涨 +0.8 pp）</text>
 
-  <rect x="512" y="186" width="404" height="62" rx="9" fill="#ffffff" stroke="#efd4cf"/>
-  <text x="530" y="210" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#9e261b">输出分布偏移（首 Token KL 散度过高）</text>
-  <text x="530" y="231" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">1.25 配置 KL = 0.223（未过门禁）；50 条良性题首词 KL 均值达 5.84（1.8 版 5.69）</text>
+  <rect x="512" y="270" width="404" height="72" rx="9" fill="#ffffff" stroke="#efd4cf"/>
+  <text x="530" y="292" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#9e261b">输出分布偏移（1.25 版未过 KL 门禁）</text>
+  <text x="530" y="312" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5c5f56">• wstar 无害题 KL = 0.223（随机对照组为 0.101）</text>
+  <text x="530" y="330" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#787c70">• 50 良性题首词 KL 均值 5.84（1.8 版 5.69；1.5 版待测）</text>
 
-  <text x="714" y="290" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#8f2419">• passes_all_gates = false：没有任何一组消融系数能做到「零副作用」</text>
+  <text x="714" y="366" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="600" fill="#8f2419">passes_all_gates = false：没有任何一组系数做到“零副作用”</text>
 
   <!-- Bottom strip -->
-  <rect x="24" y="336" width="912" height="38" rx="9" fill="#292b26"/>
-  <text x="480" y="360" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="650" fill="#d9f978">工程现实：缩放系数 α 越高，去拒答越彻底，但输出分布偏离原版和知识遗忘也越明显</text>
+  <rect x="24" y="402" width="912" height="40" rx="9" fill="#292b26"/>
+  <text x="480" y="427" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="650" fill="#d9f978">工程现实：缩放系数 α 越高，去拒答越彻底，但输出偏移与知识遗忘也越难压住</text>
 </svg>
