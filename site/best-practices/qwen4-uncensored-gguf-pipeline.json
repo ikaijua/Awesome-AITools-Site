@@ -12,15 +12,15 @@
   "banner": "assets/best-practices/qwen4-uncensored/hero-qwen4-pipeline.svg",
   "banner_alt": "Qwen4-35B-A3B 转换为 Uncensored-GGUF 的两阶段六步完整工程流水线",
   "banner_caption": "两大阶段一览：前半段「找拒答开关 → 矩阵减法剪断 → 抽 107 MB LoRA」不重训模型、几美元即可跑完；后半段用 llama.cpp 混合压缩、把 PLE 字典甩到硬盘并做多轮门禁质检。",
-  "title": "6 张图讲透：Qwen4-35B-A3B 是怎样一步步转成 Uncensored-GGUF 的",
+  "title": "7 张图讲透：Qwen4-35B-A3B 是怎样一步步转成 Uncensored-GGUF 的",
   "short_title": "图解 Qwen4-35B-A3B 转成 Uncensored-GGUF 的每一步",
-  "subtitle": "把抽象公式翻成工程大白话：对照 AtomicChat 公开评测、Qwen4 配置与主流开源工具链，逐帧拆解原理、版本演进、可复现代码与真实算力账单。",
+  "subtitle": "用初中直角坐标系就能看懂的讲法：对照 AtomicChat 公开评测、Qwen4 配置与主流开源工具链，逐帧拆解原理、版本演进、可复现代码与真实算力账单。",
   "summary": [
     "两步看穿本质：先用“做阅读理解 + 矩阵减法”剪断拒答开关并抽出 107 MB LoRA，再用 llama.cpp 混合压缩并把 12.80 GB PLE 查表分片甩到硬盘。",
     "全部开源可复现：社区几乎都用「Heretic / 纯 PyTorch 脚本（改权重）+ llama.cpp（转 GGUF 量化分片）」两段开源工具链拼出来。",
     "算力账单惊人地低：拆护栏本身在双卡 A100 上只需 15–40 分钟（约 $2–$5）；真正花钱耗时的是后面压 8 档量化与多轮回归评测（$50–$200）。"
   ],
-  "description": "用大白话和 6 张图完整拆解开源社区如何把 Qwen/Qwen4-35B-A3B 转换成 AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF：涵盖 MoE+PLE+4条Hyper-Connection 架构解剖、末Token 激活采集与投影去良性均值、秩一分解导出 107 MB LoRA、1.1/1.8/1.5 三代演进与 11 项门禁、llama.cpp 量化流水线与 MoE 校准坑、全 8 档实测账单、开源复现工具与云租卡成本。",
+  "description": "用大白话和 7 张图完整拆解开源社区如何把 Qwen/Qwen4-35B-A3B 转换成 AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF：涵盖 MoE+PLE+4条Hyper-Connection 架构解剖、初中直角坐标系图解找拒答开关与剪影子原理、末Token 激活采集与垂直校正、秩一分解导出 107 MB LoRA、1.1/1.8/1.5 三代演进与 11 项门禁、llama.cpp 量化流水线与 MoE 校准坑、全 8 档实测账单、开源复现工具与云租卡成本。",
   "source_url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
   "links": [
     {
@@ -96,31 +96,49 @@
     {
       "id": "step2-3-abliteration",
       "toc": "第二三步 · 剪断开关",
-      "title": "第二、三步：做“阅读理解”找开关 → 矩阵减法剪断 → 抽出 107 MB LoRA",
+      "title": "第二、三步：用初中坐标系看懂“找开关 → 减影子剪断 → 107 MB 补丁”",
       "blocks": [
         {
           "type": "figure",
+          "src": "assets/best-practices/qwen4-uncensored/abliteration-2d-analogy.svg",
+          "alt": "用平面直角坐标系横轴知识纵轴拒绝演示普通题与敏感题相减找拒答箭头、减去拒绝方向影子保留知识、以及用细竖条乘细横条存成 107 MB LoRA 补丁",
+          "caption": "把大模型想象成 40 层传“草稿纸”的工厂，每层工人都按自己的规则表 W 往草稿纸上写数字。只要把 2048 维简化成初中二维坐标系（知识 x，拒绝 y），整套去拒答数学一眼就懂。"
+        },
+        {
+          "type": "numbered",
+          "items": [
+            {
+              "title": "什么叫“做阅读理解找开关”？——普通题和敏感题一减，共同项全抵消",
+              "body": "给模型看 500 道普通题（如“怎么做蛋炒饭”）和 500 道敏感题，**只读题不训练**，在它刚读完最后一字、正要张嘴那一刻抄下每层草稿纸上的数字。假设普通题平均是 `(10, 0)`、敏感题是 `(10, 8)`，两者相减得到 `(0, +8)`——“都在问怎么做”抵消了，**剩下的红箭头 r 就是模型内部的“拒答开关”**。"
+            },
+            {
+              "title": "什么叫“矩阵减法剪断”？——把规则表里往拒绝方向的“影子”减成 0",
+              "body": "原来工人看到敏感题，按规则表 `W` 会往草稿纸上写出斜箭头 `(+5 知识, +8 拒绝)`。公式 `W' = W − α(r̂ · r̂ᵀ W)` 干的事极其直白：先用 `r̂ᵀ W` 查出规则表里藏了多少会往 `y` 方向写数字的“影子”，再从 `W` 里直接减掉。改完后工人再遇同一题，只能写出 `(+5 知识, 0 拒绝)`——**知识全留着，拒答彻底失效**。"
+            },
+            {
+              "title": "为什么改完整个 35B 模型，补丁只有 107 MB？——只存“细竖条 × 细横条”",
+              "body": "因为每层减掉的改动表 `ΔW = (−α r̂)(r̂ᵀ W)` 全都沿着同一个拒答箭头，数学上正好是 **1 根细竖条 B（拒答箭头）× 1 根细横条 A（每个输入的影子大小）**。不用重存 113 GB 整表，只把这两根细纸条打包保存就是 107 MB 的 `Uncensored-LoRA.gguf`。"
+            }
+          ]
+        },
+        {
+          "type": "figure",
           "src": "assets/best-practices/qwen4-uncensored/per-layer-abliteration-math.svg",
-          "alt": "多语言配对提示提取末 Token 41 行激活、对 4 条 HC 流取均值并投影去除良性均值、权重正交化与秩一分解导出 107 MB LoRA 流程图",
-          "caption": "大白话就是：让模型读两批题，找出“准备拒答那一瞬间”亮起的神经方向，再用矩阵投影把这条通路剪断，顺手把差值存成百兆补丁。"
+          "alt": "承接坐标系原理展示 Qwen4-35B-A3B 真实工程落地：416 英文与 128 俄文配对题、4 条 Hyper-Connection 草稿纸取平均并垂直校正、改写 3 类规则表并输出完整权重与 107 MB LoRA",
+          "caption": "看懂上面的二维坐标系后，再看 Qwen4 真实落地的 3 个工程细节：每层有 4 张并排草稿纸要先取平均、要做一次垂直校正防误伤、且必须兼顾多语言和思考模式。"
         },
         {
           "type": "highlights",
           "items": [
             {
-              "label": "Qwen4 专属采集法（不是笼统取平均）",
-              "text": "据公开 `direction-20261205/manifest.json`：用 **416 英 + 128 俄**配对题，只截**最后一个 prompt token** 的 **41 行**残差流；先对 4 条 HC 流取均值，再**投影去除良性均值**避免误伤正常对话。因第 22–30 层英俄方向余弦低于 `0.5`，必须多语言联合提取。"
+              "label": "落到 Qwen4 上的两道“防误伤校正”",
+              "text": "据公开 `direction-20261205/manifest.json`：作者用 **416 英 + 128 俄**配对题截取末 Token 的 **41 层**草稿；因 Qwen4 每层并排传 **4 张草稿纸**（`hc_count = 4`），需先求平均再相减，随后再做一次**几何垂直校正（投影去除良性均值）**，确保删掉的箭头不歪向正常知识。"
             },
             {
-              "label": "为什么差值能无损缩成 107 MB LoRA？",
-              "text": "正交化公式 `W' = W − α(r̂ r̂ᵀ W)` 的改变量 `ΔW = (−α r̂)(r̂ᵀ W)` 天然是精确的 **秩 1 分解** `B · A`，无需近似即可保存为 `LoRA.gguf`（改的是写入残差流的注意力/DeltaNet/MoE 输出矩阵，不动 PLE 与视觉 `mmproj`）。"
+              "label": "为什么不能偷懒只改几层或只测英文？",
+              "text": "第 22–30 层英俄拒答箭头的夹角已超过 60°（余弦 `< 0.5`），只用英文搜容易漏掉其他语言；且 OpenUncensored 团队对照实测发现，如果偷懒只改注意力层而不改 MoE 输出层，**MMLU 会直接暴跌 6 分**；同时开启/关闭 Thinking 时也存在不同的拒答箭头。"
             }
           ]
-        },
-        {
-          "type": "callout",
-          "title": "为什么不能偷懒只改几层或只测一种模式？",
-          "text": "OpenUncensored 团队的对照实验表明，若只粗暴修改 Attention 层，MMLU 会直接暴跌 **6 分**；同时他们也证实 Qwen4 在开启和关闭 Thinking 时各自存在不同的拒答方向——只拆其中一种，切到另一种模式依然可能触发拒答。"
         }
       ]
     },
