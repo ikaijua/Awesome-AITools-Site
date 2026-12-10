@@ -1,64 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-labelledby="tq5 dq5">
-  <title id="tq5">第 4–5 步：AD 混合精度量化与双分片 PLE 打包</title>
-  <desc id="dq5">展示如何通过 llama.cpp 与 imatrix 校准矩阵执行 Atomic Dynamic 混合精度量化，并拆分为主权重 Shard 1、PLE 查表 Shard 2 与独立视觉文件</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="tq5 dq5">
+  <title id="tq5">第 4–5 步：llama.cpp 开源混合量化流水线与双分片 PLE 打包</title>
+  <desc id="dq5">展示从 convert_hf_to_gguf.py、llama-imatrix 校准与 MoE 稀疏坑、llama-quantize 混合精度切 8 档，到交付 Shard 1 主权重、Shard 2 独立 PLE 查表与原版视觉 mmproj 的完整流程</desc>
   <defs>
     <marker id="arrq5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1 1 L9 5 L1 9 z" fill="#4e7023"/>
     </marker>
   </defs>
 
-  <rect width="960" height="410" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
-  <text x="480" y="36" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">第 4–5 步怎么打包？imatrix 混合精度量化（AD） + 双分片拆分</text>
+  <rect width="960" height="430" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+  <text x="480" y="34" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">第 4–5 步怎么打包？llama.cpp 开源量化流水线 + PLE 双分片拆分</text>
 
   <!-- Top flow -->
-  <rect x="24" y="56" width="212" height="100" rx="12" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
-  <text x="130" y="84" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#292b26">编辑后 BF16 权重</text>
-  <text x="130" y="106" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">已执行消融的完整权重</text>
-  <text x="130" y="126" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#787c70">arch: qwen4exp</text>
+  <rect x="24" y="54" width="222" height="110" rx="12" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <text x="135" y="79" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="#292b26">① convert_hf_to_gguf</text>
+  <text x="135" y="102" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">编辑后 BF16 转原生 GGUF</text>
+  <text x="135" y="123" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#3b5520">arch: qwen4exp</text>
+  <text x="135" y="144" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#787c70">需 llama.cpp b12969+</text>
 
-  <path d="M236 106 L274 106" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrq5)"/>
+  <path d="M246 109 L274 109" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrq5)"/>
 
-  <rect x="280" y="56" width="276" height="100" rx="12" fill="#eef4e0" stroke="#9ec05c" stroke-width="1.5"/>
-  <text x="418" y="82" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#2b4016">llama.cpp + imatrix.gguf 校准</text>
-  <text x="418" y="104" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">先跑校准集统计各张量激活敏感度</text>
-  <text x="418" y="124" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">AD = 按张量重要性阶梯分配混合精度</text>
-  <text x="418" y="142" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#3b5520">注意力/路由高精度 · 专家下探 IQ2/IQ3/IQ4</text>
+  <rect x="280" y="54" width="302" height="110" rx="12" fill="#eef4e0" stroke="#9ec05c" stroke-width="1.5"/>
+  <text x="431" y="79" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="#2b4016">② llama-imatrix 校准重要度</text>
+  <text x="431" y="102" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">跑校准文本，统计每层张量对精度的敏感度</text>
+  <text x="431" y="123" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#3b5520">AD 配方 = 注意力/路由高精度 · 专家按需压缩</text>
+  <text x="431" y="146" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="650" fill="#9e261b">MoE 实坑：2 专家 0 观测，31 个 down_proj 未收敛</text>
 
-  <path d="M556 106 L594 106" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrq5)"/>
+  <path d="M582 109 L610 109" stroke="#4e7023" stroke-width="2.2" marker-end="url(#arrq5)"/>
 
-  <rect x="600" y="56" width="336" height="100" rx="12" fill="#292b26"/>
-  <text x="768" y="82" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#d9f978">按硬件显存切出 8 档量化产物</text>
-  <text x="768" y="106" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#ffffff">AD-IQ2_XXS (23.14 GB) → Q8_0 (59.99 GB)</text>
-  <text x="768" y="128" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#d7e4c5">保留 1 层 MTP 投机解码层于每个 GGUF 中</text>
-  <text x="768" y="144" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#a9b49d">同配置下仅需同目录打开 Shard 1 即可运行</text>
+  <rect x="616" y="54" width="320" height="110" rx="12" fill="#292b26"/>
+  <text x="776" y="79" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="#d9f978">③ llama-quantize 切出 8 档</text>
+  <text x="776" y="103" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#ffffff">AD-IQ2_XXS (23.14G) → Q8_0 (59.99G)</text>
+  <text x="776" y="125" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#d7e4c5">每档均保留 1 层 MTP 投机解码层</text>
+  <text x="776" y="146" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#a9b49d">再拆出 Shard 2（PLE）以便 SSD 流式读</text>
 
   <!-- Bottom 3 File Artifacts -->
-  <text x="480" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#292b26">最终仓库交付的三类文件分片（以每档量化为例）</text>
+  <text x="480" y="196" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#292b26">最终仓库交付的三类文件（把 Shard 1 与 Shard 2 放同目录，只打开 Shard 1 即可）</text>
 
-  <rect x="24" y="210" width="292" height="140" rx="12" fill="#ffffff" stroke="#c8dba3" stroke-width="1.5"/>
-  <rect x="42" y="226" width="112" height="22" rx="11" fill="#292b26"/>
-  <text x="98" y="241" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#d9f978">00001-of-00002</text>
-  <text x="42" y="272" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#292b26">Shard 1 · 主计算权重</text>
-  <text x="42" y="294" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 含注意力、256 专家与 MTP 层</text>
-  <text x="42" y="314" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 启动时主要加载进 GPU 显存</text>
-  <text x="42" y="334" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#3b5520">• AD-IQ4_XS 显存约 21.16 GB</text>
+  <rect x="24" y="212" width="292" height="150" rx="12" fill="#ffffff" stroke="#c8dba3" stroke-width="1.5"/>
+  <rect x="42" y="228" width="132" height="22" rx="11" fill="#292b26"/>
+  <text x="108" y="243" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="#d9f978">00001-of-00002</text>
+  <text x="42" y="274" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#292b26">Shard 1 · 主计算权重</text>
+  <text x="42" y="296" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 含注意力、256 专家、词嵌入与 MTP</text>
+  <text x="42" y="317" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 启动时主力权重加载进 GPU 显存</text>
+  <text x="42" y="339" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#3b5520">• AD-IQ4_XS 盘占 22.63G / 显存 21.16G</text>
 
-  <rect x="334" y="210" width="292" height="140" rx="12" fill="#ffffff" stroke="#c8dba3" stroke-width="1.5"/>
-  <rect x="352" y="226" width="136" height="22" rx="11" fill="#eef4e0"/>
-  <text x="420" y="241" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#3b5520">00002 · PLE</text>
-  <text x="352" y="272" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#292b26">Shard 2 · 独立 PLE 查表分片</text>
-  <text x="352" y="294" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 仅含 per_layer_token_embd</text>
-  <text x="352" y="314" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• llama.cpp 留其在 SSD 按需读取</text>
-  <text x="352" y="334" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#3b5520">• 实现 8~24 GB 设备跑 35B MoE</text>
+  <rect x="334" y="212" width="292" height="150" rx="12" fill="#ffffff" stroke="#c8dba3" stroke-width="1.5"/>
+  <rect x="352" y="228" width="164" height="22" rx="11" fill="#eef4e0"/>
+  <text x="434" y="243" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="#3b5520">00002-of-00002 · PLE</text>
+  <text x="352" y="274" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#292b26">Shard 2 · 独立 PLE 查表分片</text>
+  <text x="352" y="296" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 仅含 per_layer_token_embd.weight</text>
+  <text x="352" y="317" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#3b5520">--load-mode mmap --lazy-mode on</text>
+  <text x="352" y="339" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f5747">• AD-IQ4_XS 占 12.80 GB，留 SSD 读</text>
 
-  <rect x="644" y="210" width="292" height="140" rx="12" fill="#fffaf9" stroke="#eccbc6" stroke-width="1.5"/>
-  <rect x="662" y="226" width="132" height="22" rx="11" fill="#fde9e6"/>
-  <text x="728" y="241" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#b43225">mmproj (F16/BF16)</text>
-  <text x="662" y="272" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#5c2822">视觉投影器（直接沿用原版）</text>
-  <text x="662" y="294" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 约 0.90 GB，需传 --mmproj 加载</text>
-  <text x="662" y="314" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 取自原版发布，本身未做重新训练</text>
-  <text x="662" y="334" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#9e261b">• 官方注明看图质量仍需进一步实测</text>
+  <rect x="644" y="212" width="292" height="150" rx="12" fill="#fffaf9" stroke="#eccbc6" stroke-width="1.5"/>
+  <rect x="662" y="228" width="148" height="22" rx="11" fill="#fde9e6"/>
+  <text x="736" y="243" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="#b43225">mmproj (F16 / BF16)</text>
+  <text x="662" y="274" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#5c2822">视觉投影器（直接沿用原版）</text>
+  <text x="662" y="296" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 约 0.90 GB，看图时传 --mmproj 加载</text>
+  <text x="662" y="317" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 取自原版发布，本身未做重新训练</text>
+  <text x="662" y="339" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#9e261b">• 改权重后的看图质量仍待官方实测</text>
 
   <!-- Bottom note -->
-  <text x="480" y="384" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#787c70">注：2026 年 12 月 8 日因组织公共存储配额触顶，旧版部分 1.8 GGUF 与预设曾被清理，根目录保留 1.8 LoRA 供挂载至原版 BF16</text>
+  <text x="480" y="394" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">仓库实况：根目录现为全套 8 档双分片 1.8 GGUF + 1.8 LoRA；recompute-20261205 受配额限制仅上架部分 1.5 低比特档与 LoRA</text>
 </svg>

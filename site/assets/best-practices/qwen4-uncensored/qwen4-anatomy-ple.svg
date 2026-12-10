@@ -1,50 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="tq2 dq2">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-labelledby="tq2 dq2">
   <title id="tq2">Qwen4-35B-A3B 架构解剖与 24GB 显卡内存布局</title>
-  <desc id="dq2">展示 35.43 GB 的 AD-IQ4_XS 如何将 21.16 GB 主计算权重放入 GPU 显存，而把 13.34 GB n-gram PLE 查表层留在 SSD 按需读取</desc>
-  <rect width="960" height="390" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+  <desc id="dq2">展示原版 Qwen4-35B-A3B 三大组件，以及 35.43 GB 的 AD-IQ4_XS 如何将 21.16 GB 放入 GPU 显存、12.80 GB Shard 2 PLE 查表与 0.54 GB 词嵌入合计 13.34 GB 留盘读取</desc>
+  <rect width="960" height="410" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
 
-  <text x="480" y="36" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">第 1 步先看底牌：为什么 35.43 GB 的 AD-IQ4_XS 能塞进 24 GB 显卡？</text>
+  <text x="480" y="34" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">第 1 步先看底牌：为什么 35.43 GB 的 AD-IQ4_XS 能塞进 24 GB 显卡？</text>
 
   <!-- Left panel: Base Architecture -->
-  <rect x="24" y="56" width="440" height="310" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
-  <rect x="44" y="74" width="142" height="24" rx="12" fill="#292b26"/>
-  <text x="115" y="90" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">原版 Qwen4-35B-A3B</text>
-  <text x="198" y="91" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">三大组件各自独立</text>
+  <rect x="24" y="54" width="440" height="332" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="44" y="72" width="142" height="24" rx="12" fill="#292b26"/>
+  <text x="115" y="88" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">原版 Qwen4-35B-A3B</text>
+  <text x="198" y="89" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">BF16 约 113.65 GB · 三大块</text>
 
-  <rect x="44" y="112" width="400" height="80" rx="10" fill="#eef4e0" stroke="#9ec05c" stroke-width="1.3"/>
-  <text x="62" y="136" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#2b4016">1. 35B MoE 主干 + 40 层混合注意力</text>
-  <text x="62" y="158" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">• 256 个专家，每 token 仅激活 8 路由 + 1 共享（共 3B 激活）</text>
-  <text x="62" y="177" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">• 30 层 Gated DeltaNet（恒定内存）+ 10 层稀疏注意力</text>
+  <rect x="44" y="108" width="400" height="86" rx="10" fill="#eef4e0" stroke="#9ec05c" stroke-width="1.3"/>
+  <text x="62" y="130" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#2b4016">1. 35B MoE 主干 + 40 层混合注意力</text>
+  <text x="62" y="151" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">• 256 专家，每词仅激活 8 路由 + 1 共享（3B 计算量）</text>
+  <text x="62" y="170" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">• 30 层 Gated DeltaNet + 10 层稀疏注意力，4 条 HC 流</text>
+  <text x="62" y="187" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5e733b">（3 × 线性注意力 + 1 × 稀疏注意力重复 10 组，支持 1M 上下文）</text>
 
-  <rect x="44" y="204" width="400" height="72" rx="10" fill="#f5f7ee" stroke="#c8d9a8" stroke-width="1.3"/>
-  <text x="62" y="228" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#3b5520">2. ~20B PLE 查表层（per_layer_token_embd）</text>
-  <text x="62" y="249" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 存常见 2-gram / 3-gram 预计算嵌入向量</text>
-  <text x="62" y="266" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 每次只按 token ID 查行读取，极适合放磁盘</text>
+  <rect x="44" y="204" width="400" height="78" rx="10" fill="#f5f7ee" stroke="#c8d9a8" stroke-width="1.3"/>
+  <text x="62" y="226" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#3b5520">2. ~20B PLE 词组速查字典（挂在第 2 层）</text>
+  <text x="62" y="247" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 存常见 2-gram / 3-gram 向量（per_layer_token_embd）</text>
+  <text x="62" y="266" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f5747">• 每次只按 token ID 查几行，放 SSD 几乎不拖慢速度</text>
 
-  <rect x="44" y="288" width="400" height="60" rx="10" fill="#fafaf5" stroke="#d9dfd0"/>
-  <text x="62" y="312" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#292b26">3. 2B MTP 投机解码层 + 独立视觉投影器</text>
-  <text x="62" y="333" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">• MTP 加速生成；视觉 mmproj（~0.9 GB）单独文件按需加载</text>
+  <rect x="44" y="292" width="400" height="76" rx="10" fill="#fafaf5" stroke="#d9dfd0"/>
+  <text x="62" y="314" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#292b26">3. 2B MTP 加速层 + 独立视觉投影器</text>
+  <text x="62" y="335" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">• MTP 层内置在每个 GGUF 里，开投机解码时才加载</text>
+  <text x="62" y="354" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">• 视觉 mmproj（~0.90 GB）单独文件，看图时才挂</text>
 
   <!-- Right panel: Hardware Memory Split -->
-  <rect x="496" y="56" width="440" height="310" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
-  <rect x="516" y="74" width="150" height="24" rx="12" fill="#292b26"/>
-  <text x="591" y="90" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">AD-IQ4_XS 内存去向</text>
-  <text x="678" y="91" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">总计 35.43 GB 的物理拆分</text>
+  <rect x="496" y="54" width="440" height="332" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="516" y="72" width="150" height="24" rx="12" fill="#292b26"/>
+  <text x="591" y="88" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">AD-IQ4_XS 内存去向</text>
+  <text x="678" y="89" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">总计 35.43 GB 的真实去处</text>
 
   <!-- GPU VRAM Box -->
-  <rect x="516" y="112" width="400" height="114" rx="12" fill="#292b26"/>
-  <text x="536" y="138" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#d9f978">进 GPU 显存（24 GB 显卡直接装下）</text>
-  <rect x="536" y="152" width="234" height="56" rx="8" fill="#354229" stroke="#8ab342"/>
-  <text x="653" y="176" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#ffffff">21.16 GB</text>
-  <text x="653" y="196" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#d7e4c5">专家 + 注意力权重（Shard 1）</text>
-  <rect x="782" y="152" width="114" height="56" rx="8" fill="#3a3d35" stroke="#858a7c"/>
-  <text x="839" y="176" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#d9f978">~2.8 GB 余量</text>
-  <text x="839" y="196" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#cfd6c6">支持 ~64K 上下文</text>
+  <rect x="516" y="108" width="400" height="114" rx="12" fill="#292b26"/>
+  <text x="536" y="133" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#d9f978">进 GPU 显存（24 GB 显卡直接装下）</text>
+  <rect x="536" y="147" width="234" height="58" rx="8" fill="#354229" stroke="#8ab342"/>
+  <text x="653" y="171" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#ffffff">21.16 GB</text>
+  <text x="653" y="191" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#d7e4c5">专家 + 注意力（来自 Shard 1）</text>
+  <rect x="782" y="147" width="114" height="58" rx="8" fill="#3a3d35" stroke="#858a7c"/>
+  <text x="839" y="171" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#d9f978">~2.8 GB 余量</text>
+  <text x="839" y="191" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#cfd6c6">支持 ~64K 上下文</text>
 
   <!-- SSD Disk Box -->
-  <rect x="516" y="238" width="400" height="72" rx="12" fill="#eef4e0" stroke="#9ec05c" stroke-width="1.5"/>
-  <text x="536" y="264" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#2b4016">留 SSD 磁盘按需 mmap 读取（0 显存占用）</text>
-  <text x="536" y="288" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#4f632e"><tspan font-weight="700">13.34 GB</tspan> · Shard 2（PLE n-gram 表 + 词嵌入）由 llama.cpp 按行流式读</text>
+  <rect x="516" y="234" width="400" height="94" rx="12" fill="#eef4e0" stroke="#9ec05c" stroke-width="1.5"/>
+  <text x="536" y="259" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#2b4016">留 SSD 按需 mmap 读取（0 显存占用）</text>
+  <text x="536" y="283" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">• <tspan font-weight="700">12.80 GB</tspan>：Shard 2（仅含 PLE n-gram 查表张量）</text>
+  <text x="536" y="303" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">• <tspan font-weight="700">~0.54 GB</tspan>：普通词嵌入（合计 <tspan font-weight="700">13.34 GB</tspan> 留盘按行读）</text>
+  <text x="536" y="320" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5e733b">注：Shard 1 占 22.63G = 21.16G 主权重 + 0.54G 词嵌入 + 0.9G MTP</text>
 
-  <text x="716" y="340" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="650" fill="#3b5520">纯文本对话时，MTP（~0.9 GB）与视觉 mmproj（0.90 GB）也无需常驻显存</text>
+  <text x="716" y="362" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="650" fill="#3b5520">纯文本对话时，MTP（~0.9 GB）与视觉 mmproj（0.90 GB）都不占显存</text>
 </svg>
