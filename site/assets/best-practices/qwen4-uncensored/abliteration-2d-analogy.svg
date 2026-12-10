@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="t2d d2d">
-  <title id="t2d">初中生也能看懂：坐标系图解找拒答开关、减影子剪断与 107 MB 补丁原理</title>
-  <desc id="d2d">用平面直角坐标系演示普通题与敏感题相减找出拒答方向箭头、减去该方向影子保留知识输出，以及用一根竖条乘一根横条精确存储 107 MB LoRA 补丁</desc>
+  <title id="t2d">几何直观：二维子空间图解均值差定位、正交投影擦除与秩一 LoRA 分解</title>
+  <desc id="d2d">以二维向量子空间示意 2048 维残差流：展示有害与良性激活均值差定位拒答方向、权重矩阵正交投影擦除拒答分量，以及改变量精确等价于秩一外积 B 乘 A 从而压缩为 107 MB LoRA</desc>
   <defs>
     <marker id="arrAxis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1 2 L9 5 L1 8 z" fill="#787c70"/>
@@ -11,117 +11,113 @@
     <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1 1 L9 5 L1 9 z" fill="#3b5520"/>
     </marker>
-    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M1 1 L9 5 L1 9 z" fill="#2c5f8a"/>
-    </marker>
   </defs>
 
   <rect width="960" height="440" rx="16" fill="#f5f7ee" stroke="#dde4cf" stroke-width="1.2"/>
-  <text x="480" y="34" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">30 秒看懂底层原理：假设模型草稿纸只有 2 个数（横轴 = 知识，纵轴 = 想拒绝）</text>
+  <text x="480" y="34" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="750" fill="#292b26">几何直观：将 2048 维残差流投影到二维平面（横轴 = 正常语义 ⊥ r̂，纵轴 = 拒答方向 r̂）</text>
 
-  <!-- Panel 1: Find the switch -->
+  <!-- Panel 1: Difference-in-Means -->
   <rect x="24" y="54" width="292" height="314" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
-  <rect x="42" y="70" width="144" height="24" rx="12" fill="#eef4e0"/>
-  <text x="114" y="86" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">① 找开关：两批题相减</text>
+  <rect x="42" y="70" width="184" height="24" rx="12" fill="#eef4e0"/>
+  <text x="134" y="86" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">① 均值差定位（Diff-in-Means）</text>
 
   <!-- Coordinate plane 1 -->
   <rect x="42" y="106" width="256" height="164" rx="10" fill="#fafaf5" stroke="#e4e7db"/>
-  <!-- Axes -->
   <line x1="72" y1="244" x2="276" y2="244" stroke="#787c70" stroke-width="1.5" marker-end="url(#arrAxis)"/>
   <line x1="72" y1="244" x2="72" y2="122" stroke="#787c70" stroke-width="1.5" marker-end="url(#arrAxis)"/>
-  <text x="274" y="261" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5c5f56">知识程度 x →</text>
-  <text x="80" y="128" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5c5f56">↑ 想拒绝 y</text>
+  <text x="274" y="261" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5c5f56">正常语义子空间 ⊥ r̂ →</text>
+  <text x="80" y="128" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5c5f56">↑ 拒答方向 r̂</text>
 
-  <!-- Point A: Normal (10, 0) -->
-  <circle cx="200" cy="244" r="5.5" fill="#3b5520"/>
-  <text x="200" y="232" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#3b5520">普通题 (10, 0)</text>
+  <!-- Point A: Harmless mean (10, 0) -->
+  <circle cx="192" cy="244" r="5.5" fill="#3b5520"/>
+  <text x="192" y="231" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#3b5520">良性均值 μ− (10, 0)</text>
 
-  <!-- Point B: Harmful (10, 8) -->
-  <circle cx="200" cy="152" r="5.5" fill="#c9372c"/>
-  <text x="200" y="140" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#c9372c">敏感题 (10, 8)</text>
+  <!-- Point B: Harmful mean (10, 8) -->
+  <circle cx="192" cy="152" r="5.5" fill="#c9372c"/>
+  <text x="192" y="139" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#c9372c">有害均值 μ+ (10, 8)</text>
 
-  <!-- Diff vector r = (0, 8) -->
-  <line x1="200" y1="236" x2="200" y2="162" stroke="#c9372c" stroke-width="2.8" marker-end="url(#arrRed)"/>
-  <rect x="210" y="182" width="78" height="34" rx="6" fill="#fde9e6" stroke="#efc1ba"/>
-  <text x="249" y="197" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#9e261b">相减 = 箭头 r</text>
-  <text x="249" y="211" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="#9e261b">(0, +8)</text>
+  <!-- Diff vector r -->
+  <line x1="192" y1="236" x2="192" y2="162" stroke="#c9372c" stroke-width="2.8" marker-end="url(#arrRed)"/>
+  <rect x="204" y="182" width="84" height="34" rx="6" fill="#fde9e6" stroke="#efc1ba"/>
+  <text x="246" y="197" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="#9e261b">r = μ+ − μ−</text>
+  <text x="246" y="211" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="#9e261b">(0, +8)</text>
 
   <!-- Explanation 1 -->
-  <text x="42" y="294" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#292b26">只读题、不训练，一减就现原形：</text>
-  <text x="42" y="315" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f5747">• 共同的“都在问怎么做”（10）互相抵消</text>
-  <text x="42" y="335" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f5747">• 只剩向上指的红箭头 r =“拒答方向”</text>
-  <text x="42" y="355" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#787c70">（真模型草稿纸有 2048 维，原理完全一样）</text>
+  <text x="42" y="294" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#292b26">仅做前向推理，相减即抵消共性语义：</text>
+  <text x="42" y="315" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f5747">• 采集末 Prompt Token 的残差流均值</text>
+  <text x="42" y="335" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f5747">• 共享句式与话题抵消，分离出方向 r̂</text>
+  <text x="42" y="355" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#787c70">（以 2D 子空间示意实际 d_model = 2048）</text>
 
-  <!-- Panel 2: Cut the shadow -->
+  <!-- Panel 2: Orthogonal Projection -->
   <rect x="334" y="54" width="292" height="314" rx="14" fill="#292b26"/>
-  <rect x="352" y="70" width="160" height="24" rx="12" fill="#3a3d35"/>
-  <text x="432" y="86" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">② 剪开关：把影子减成 0</text>
+  <rect x="352" y="70" width="196" height="24" rx="12" fill="#3a3d35"/>
+  <text x="450" y="86" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#d9f978">② 权重正交化（擦除投影分量）</text>
 
   <!-- Coordinate plane 2 -->
   <rect x="352" y="106" width="256" height="164" rx="10" fill="#1e201c" stroke="#3e4239"/>
   <line x1="382" y1="244" x2="586" y2="244" stroke="#858a7c" stroke-width="1.5" marker-end="url(#arrAxis)"/>
   <line x1="382" y1="244" x2="382" y2="122" stroke="#858a7c" stroke-width="1.5" marker-end="url(#arrAxis)"/>
-  <text x="584" y="261" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#b4bca9">知识 x →</text>
-  <text x="390" y="128" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#b4bca9">↑ 拒绝 y</text>
+  <text x="584" y="261" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#b4bca9">正常语义 ⊥ r̂ →</text>
+  <text x="390" y="128" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#b4bca9">↑ 拒答方向 r̂</text>
 
-  <!-- Original output arrow (+5, +8) -->
-  <line x1="382" y1="244" x2="526" y2="152" stroke="#ffb3ab" stroke-width="2.4" stroke-dasharray="5 3"/>
-  <circle cx="530" cy="149" r="4.5" fill="#ff7a6b"/>
-  <text x="530" y="138" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#ffb3ab">原输出 (+5, +8)</text>
+  <!-- Original output arrow W x = (+5, +8) -->
+  <line x1="382" y1="244" x2="518" y2="152" stroke="#ffb3ab" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <circle cx="522" cy="149" r="4.5" fill="#ff7a6b"/>
+  <text x="522" y="138" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="#ffb3ab">W·x = (+5, +8)</text>
 
-  <!-- Subtract vertical shadow (-8) -->
-  <line x1="530" y1="156" x2="530" y2="236" stroke="#ff7a6b" stroke-width="2.4" marker-end="url(#arrRed)"/>
-  <text x="540" y="198" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#ff9e94">剪掉</text>
-  <text x="540" y="213" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#ff9e94">纵轴影子</text>
+  <!-- Subtract vertical projection -->
+  <line x1="522" y1="156" x2="522" y2="236" stroke="#ff7a6b" stroke-width="2.4" marker-end="url(#arrRed)"/>
+  <text x="532" y="194" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#ff9e94">消去沿 r̂</text>
+  <text x="532" y="210" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#ff9e94">投影分量</text>
 
-  <!-- New output arrow (+5, 0) -->
-  <line x1="382" y1="244" x2="522" y2="244" stroke="#d9f978" stroke-width="3.2" marker-end="url(#arrGreen)"/>
-  <circle cx="530" cy="244" r="5" fill="#d9f978"/>
-  <text x="456" y="233" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#d9f978">新输出 (+5, 0) 只留知识</text>
+  <!-- New output arrow W' x = (+5, 0) -->
+  <line x1="382" y1="244" x2="514" y2="244" stroke="#d9f978" stroke-width="3.2" marker-end="url(#arrGreen)"/>
+  <circle cx="522" cy="244" r="5" fill="#d9f978"/>
+  <text x="452" y="232" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="#d9f978">W'·x = (+5, 0)</text>
 
-  <!-- Formula decoded in plain words -->
-  <text x="352" y="294" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#d9f978">W' = W − α · (r̂ · r̂ᵀ W)</text>
-  <text x="352" y="315" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#d7e4c5">• r̂ᵀ W：查出规则表 W 藏了多少“拒绝影子”</text>
-  <text x="352" y="335" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#d7e4c5">• W − ...：直接从规则表里把这部分永久减掉</text>
-  <text x="352" y="355" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#a9b49d">• α：调音旋钮（剪 100% 还是加码到 1.5/1.8）</text>
+  <!-- Formula decoded cleanly -->
+  <text x="352" y="294" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#d9f978">W' = W − α · r̂(r̂ᵀ W)</text>
+  <text x="352" y="315" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#d7e4c5">• r̂ᵀ W：提取矩阵 W 落在拒答方向上的投影</text>
+  <text x="352" y="335" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#d7e4c5">• W − ...：永久移除往 r̂ 写入信号的能力</text>
+  <text x="352" y="355" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#a9b49d">• α：缩放系数（1.0 恰好正交，1.5/1.8 过校正）</text>
 
-  <!-- Panel 3: Why 107 MB LoRA -->
+  <!-- Panel 3: Rank-1 Decomposition -> 107 MB LoRA -->
   <rect x="644" y="54" width="292" height="314" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
-  <rect x="662" y="70" width="180" height="24" rx="12" fill="#eef4e0"/>
-  <text x="752" y="86" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">③ 为什么补丁只有 107 MB？</text>
+  <rect x="662" y="70" width="204" height="24" rx="12" fill="#eef4e0"/>
+  <text x="764" y="86" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#3b5520">③ 精确秩一分解（→ 107 MB LoRA）</text>
 
   <!-- Visual matrix decomposition -->
   <rect x="662" y="106" width="256" height="164" rx="10" fill="#fafaf5" stroke="#e4e7db"/>
 
   <!-- Big matrix ΔW -->
-  <rect x="680" y="136" width="84" height="84" rx="6" fill="#eef4e0" stroke="#9ec05c" stroke-width="1.5"/>
-  <text x="722" y="174" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#2b4016">ΔW</text>
-  <text x="722" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4f632e">整张改动表</text>
-  <text x="722" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#787c70">全存下来极大</text>
+  <rect x="678" y="136" width="84" height="84" rx="6" fill="#eef4e0" stroke="#9ec05c" stroke-width="1.5"/>
+  <text x="720" y="172" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#2b4016">ΔW</text>
+  <text x="720" y="191" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#4f632e">d × k 矩阵</text>
+  <text x="720" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#787c70">原权重 113.65 GB</text>
 
-  <text x="780" y="182" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#292b26">=</text>
+  <text x="777" y="182" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#292b26">=</text>
 
-  <!-- Tall thin strip B -->
-  <rect x="798" y="136" width="18" height="84" rx="4" fill="#c9372c"/>
-  <text x="807" y="128" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="#9e261b">B</text>
-  <text x="807" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#9e261b">细竖条</text>
-  <text x="807" y="250" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#9e261b">拒答箭头</text>
+  <!-- Column vector B -->
+  <rect x="794" y="136" width="18" height="84" rx="4" fill="#c9372c"/>
+  <text x="803" y="128" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="#9e261b">B</text>
+  <text x="803" y="236" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#9e261b">d × 1</text>
+  <text x="803" y="250" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#9e261b">−α·r̂</text>
 
-  <text x="829" y="182" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#292b26">×</text>
+  <text x="826" y="182" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#292b26">×</text>
 
-  <!-- Wide thin strip A -->
-  <rect x="842" y="169" width="64" height="18" rx="4" fill="#3b5520"/>
-  <text x="874" y="160" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="#2b4016">A</text>
-  <text x="874" y="206" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#3b5520">细横条</text>
-  <text x="874" y="220" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#3b5520">影子大小</text>
+  <!-- Row vector A -->
+  <rect x="839" y="169" width="66" height="18" rx="4" fill="#3b5520"/>
+  <text x="872" y="160" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="#2b4016">A</text>
+  <text x="872" y="206" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#3b5520">1 × k</text>
+  <text x="872" y="220" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#3b5520">r̂ᵀ W</text>
 
   <!-- Explanation 3 -->
-  <text x="662" y="294" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#292b26">只存两根细纸条，无需重存整张大表：</text>
-  <text x="662" y="315" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f5747">• 每层只动 1 个箭头方向，改动天然极“瘦”</text>
-  <text x="662" y="335" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f5747">• 竖条 B × 横条 A 相乘，100% 精确还原</text>
-  <text x="662" y="355" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#3b5520">• 打包下来仅 107 MB = Uncensored-LoRA</text>
+  <text x="662" y="294" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#292b26">无损低秩等价，无需重存整张大权重：</text>
+  <text x="662" y="315" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f5747">• 每层仅沿 1 个方向投影，秩 rank(ΔW) = 1</text>
+  <text x="662" y="335" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#4f5747">• 只需保存列向量 B 与行向量 A 的乘积形式</text>
+  <text x="662" y="355" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#3b5520">• 全模型改变量打包仅 107 MB = LoRA.gguf</text>
 
   <!-- Bottom strip -->
   <rect x="24" y="384" width="912" height="40" rx="10" fill="#292b26"/>
-  <text x="480" y="409" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="650" fill="#d9f978">一句话记住：大脑草稿纸上“想拒绝”只是 1 个特定方向；算出它、把影子减成 0，模型就只答知识不拒答</text>
+  <text x="480" y="409" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="650" fill="#d9f978">核心直觉：拒答开关高度浓缩在低维线性方向上——定位它、从写入矩阵中正交擦除，便可在保留知识的同时移除拒答</text>
 </svg>
