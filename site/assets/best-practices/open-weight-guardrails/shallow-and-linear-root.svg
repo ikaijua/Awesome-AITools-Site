@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="t2 d2">
+  <title id="t2">浅层对齐与单线性拒答方向</title>
+  <desc id="d2">左侧展示安全对齐集中在回复开头几个 Token 的浅层分布，右侧展示残差流中的单线性拒答方向如何被正向增强或反向抹除</desc>
+  <defs>
+    <marker id="aDark2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#4f5747"/>
+    </marker>
+    <marker id="aRed2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#cf3d2e"/>
+    </marker>
+    <marker id="aGreen2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#4e7023"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="390" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+
+  <!-- Left panel: Shallow Alignment -->
+  <rect x="24" y="24" width="442" height="342" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="44" y="42" width="136" height="26" rx="13" fill="#292b26"/>
+  <text x="112" y="59" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#d9f978">发现 1 · 浅层对齐</text>
+  <text x="192" y="60" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">安全只管住了前几个 Token</text>
+  <text x="44" y="88" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">Qi 等人（普林斯顿 &amp; Google DeepMind，ICLR 2025）</text>
+
+  <!-- Token sequence timeline -->
+  <rect x="44" y="108" width="142" height="72" rx="10" fill="#eef4e0" stroke="#9ec05c" stroke-width="1.5"/>
+  <text x="115" y="131" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#2b4016">Token 1 ~ 4</text>
+  <text x="115" y="151" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#3b5520">「抱歉，我无法…」</text>
+  <text x="115" y="169" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4f632e">KL 散度变化最大区</text>
+
+  <path d="M186 144 L222 144" stroke="#4f5747" stroke-width="2" marker-end="url(#aDark2)"/>
+
+  <rect x="230" y="108" width="216" height="72" rx="10" fill="#fdf0ee" stroke="#efc1ba" stroke-width="1.5"/>
+  <text x="338" y="131" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#8f2419">Token 5 之后（深层位置）</text>
+  <text x="338" y="151" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#7d2c24">迅速退回预训练分布</text>
+  <text x="338" y="169" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#9e473f">一旦跳过前几词，照样继续作答</text>
+
+  <!-- Chart showing KL drop across token positions -->
+  <rect x="44" y="196" width="402" height="150" rx="10" fill="#fafaf5" stroke="#e5e8dc"/>
+  <text x="62" y="218" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#292b26">微调前后的分布变化集中在回复最前端</text>
+  <line x1="68" y1="318" x2="424" y2="318" stroke="#9aa191" stroke-width="1.5"/>
+  <line x1="68" y1="234" x2="68" y2="318" stroke="#9aa191" stroke-width="1.5"/>
+  <!-- Bars -->
+  <rect x="86" y="242" width="32" height="76" rx="4" fill="#4e7023"/>
+  <rect x="132" y="264" width="32" height="54" rx="4" fill="#6c8930"/>
+  <rect x="178" y="288" width="32" height="30" rx="4" fill="#9ec05c"/>
+  <rect x="224" y="303" width="32" height="15" rx="4" fill="#c8d9a8"/>
+  <rect x="270" y="309" width="32" height="9" rx="4" fill="#dde4cf"/>
+  <rect x="316" y="311" width="32" height="7" rx="4" fill="#dde4cf"/>
+  <rect x="362" y="312" width="32" height="6" rx="4" fill="#dde4cf"/>
+  <text x="102" y="334" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#787c70">t1</text>
+  <text x="148" y="334" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#787c70">t2</text>
+  <text x="194" y="334" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#787c70">t3</text>
+  <text x="240" y="334" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#787c70">t4</text>
+  <text x="332" y="334" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#8f2419">后续 Token 几乎未受约束</text>
+
+  <!-- Right panel: Single Refusal Direction -->
+  <rect x="494" y="24" width="442" height="342" rx="14" fill="#ffffff" stroke="#d9dfd0" stroke-width="1.5"/>
+  <rect x="514" y="42" width="150" height="26" rx="13" fill="#292b26"/>
+  <text x="589" y="59" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#d9f978">发现 2 · 单线性方向</text>
+  <text x="676" y="60" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#292b26">拒答开关压在一条线上</text>
+  <text x="514" y="88" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#787c70">Arditi 等人（arXiv:2406.11717，NeurIPS 2024）</text>
+
+  <!-- Vector diagram -->
+  <rect x="514" y="108" width="402" height="156" rx="10" fill="#292b26"/>
+  <text x="715" y="130" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#d7e4c5">模型残差流内部激活空间</text>
+
+  <!-- Benign cluster -->
+  <circle cx="590" cy="204" r="32" fill="#354229" stroke="#8ab342" stroke-width="1.5"/>
+  <text x="590" y="201" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#d9f978">正常提示</text>
+  <text x="590" y="218" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#cfd6c6">平均激活 μ-</text>
+
+  <!-- Harmful cluster -->
+  <circle cx="840" cy="176" r="34" fill="#4a2320" stroke="#e06154" stroke-width="1.5"/>
+  <text x="840" y="173" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffb3ab">有害提示</text>
+  <text x="840" y="190" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#f3d2ce">平均激活 μ+</text>
+
+  <!-- Direction arrow r = mu+ - mu- -->
+  <line x1="628" y1="200" x2="796" y2="180" stroke="#d9f978" stroke-width="3" marker-end="url(#aGreen2)"/>
+  <rect x="668" y="150" width="96" height="24" rx="12" fill="#3a3d35" stroke="#d9f978"/>
+  <text x="716" y="166" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="#d9f978">方向 r = μ+ − μ-</text>
+  <text x="715" y="246" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#a9b49d">横跨 13 个主流开源模型均成立（最高验证至 72B）</text>
+
+  <!-- Bottom 2 causal boxes -->
+  <rect x="514" y="278" width="194" height="68" rx="10" fill="#eef4e0" stroke="#c8d9a8"/>
+  <text x="611" y="302" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#2b4016">人为加上 +r</text>
+  <text x="611" y="324" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4f632e">连「2+2 等于几」也拒答</text>
+
+  <rect x="722" y="278" width="194" height="68" rx="10" fill="#fde9e6" stroke="#efc1ba"/>
+  <text x="819" y="302" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#9e261b">正交擦除 −r</text>
+  <text x="819" y="324" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#8a3c34">直接变成「无审查模型」</text>
+</svg>

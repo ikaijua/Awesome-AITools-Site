@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="t6 d6">
+  <title id="t6">从模型层到系统外层的四层纵深防御栈</title>
+  <desc id="d6">展示高危能力分级托管、微调平台回归门禁、独立外置 Guardrails 与沙箱最小权限四层工程防御架构</desc>
+  <rect width="960" height="440" rx="16" fill="#fafaf5" stroke="#e4e7db" stroke-width="1.2"/>
+
+  <text x="480" y="36" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="750" fill="#292b26">工程怎么真正防住？把决定后果的真护栏建在权重外层</text>
+
+  <!-- 4 stacked layers from outside (bottom/solid) to inside (top) -->
+  <!-- Layer 4 (Outermost / Foundation) -->
+  <rect x="44" y="330" width="872" height="84" rx="14" fill="#292b26"/>
+  <rect x="64" y="348" width="136" height="24" rx="12" fill="#3a3d35"/>
+  <text x="132" y="364" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#d9f978">第 4 层 · 终极兜底</text>
+  <text x="218" y="365" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="750" fill="#ffffff">沙箱隔离 · 工具最小权限 · 高危操作人工审批</text>
+  <text x="64" y="394" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#cfd6c6">就算底层模型被替换成“无审查版”或被越狱，容器隔离与权限边界依然能锁死网络、文件与敏感接口</text>
+
+  <!-- Layer 3 -->
+  <rect x="76" y="242" width="808" height="74" rx="13" fill="#e1ecc8" stroke="#9ec05c" stroke-width="1.5"/>
+  <rect x="96" y="258" width="136" height="24" rx="12" fill="#3b5520"/>
+  <text x="164" y="274" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#d9f978">第 3 层 · 独立审核</text>
+  <text x="248" y="275" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14.5" font-weight="750" fill="#1d2614">外置 Guardrails 与安全分类器（不依赖模型自觉）</text>
+  <text x="96" y="301" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#3b5520">独立部署 Llama Guard · Qwen3Guard · NeMo Guardrails · LLM Guard，在输入与输出两端分别拦截</text>
+
+  <!-- Layer 2 -->
+  <rect x="112" y="154" width="736" height="74" rx="13" fill="#f0f5e5" stroke="#c2d69b" stroke-width="1.5"/>
+  <rect x="132" y="170" width="136" height="24" rx="12" fill="#4e7023"/>
+  <text x="200" y="186" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">第 2 层 · 微调门禁</text>
+  <text x="284" y="187" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14.5" font-weight="750" fill="#222a1b">Fine-tuning API 清洗与上线前双基准回归</text>
+  <text x="132" y="213" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#4f632e">训练前过滤高危样本 + 混入安全锚定数据，产出后必跑 HarmBench（防漏拒）与 XSTest（防误拒）</text>
+
+  <!-- Layer 1 -->
+  <rect x="148" y="66" width="664" height="74" rx="13" fill="#ffffff" stroke="#d5dfc4" stroke-width="1.5"/>
+  <rect x="168" y="82" width="136" height="24" rx="12" fill="#eef4e0"/>
+  <text x="236" y="98" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#3b5520">第 1 层 · 分级发布</text>
+  <text x="320" y="99" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14.5" font-weight="750" fill="#292b26">高危前沿能力不发明文权重，改走受控 API / 硬件 TEE</text>
+  <text x="168" y="125" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#787c70">涉及不可逆高危能力时保留托管访问与审计，本地私有化场景可借助 TEE 限制权重明文导出</text>
+</svg>
