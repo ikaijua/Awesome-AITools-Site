@@ -81,7 +81,7 @@ nav #language{border:1px solid var(--line);border-radius:7px;padding:6px 12px;wh
 .weekly-article-meta a{color:#3b5520;text-decoration:underline;text-underline-offset:3px}
 .weekly-banner{margin:0 0 28px;border-radius:12px;overflow:hidden;border:1px solid #efece6;background:#faf9f6}
 .weekly-banner img{display:block;width:100%;height:auto}
-.weekly-toc{margin:0 0 42px;padding:22px 24px;background:#faf9f6;border:1px solid #efece6;border-radius:12px}
+.weekly-toc{display:block;margin:0 0 42px;padding:22px 24px;background:#faf9f6;border:1px solid #efece6;border-radius:12px}
 .weekly-toc-title{font-size:12px;font-weight:700;letter-spacing:1.2px;color:#787c70;margin:0 0 14px}
 .weekly-toc ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
 .weekly-toc li{padding-left:28px;text-indent:-28px;font-size:15px;line-height:1.58;color:#121212}
