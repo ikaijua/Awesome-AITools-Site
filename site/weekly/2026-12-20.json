@@ -1,0 +1,351 @@
+{
+  "slug": "2026-12-20",
+  "date": "2026-12-20",
+  "period": "2026.12.14 – 12.20",
+  "short_title": "AI 周刊｜2026.12.14 – 12.20",
+  "title": "OpenAI 让 AI 直接操作电脑/DeepSeek 升级长任务能力/Gemini Titanium 两天报告百余零日",
+  "alt_titles": [
+    "DeepSeek 开源长程操作模型/可灵视频一次生成 45 秒/Anthropic 限制 Opus 参与预训练研究",
+    "Google 与 Meta 连发本地及多模态模型/编码智能体遭遇供应链蠕虫/美国四州起诉九大 AI 厂商"
+  ],
+  "summary": [
+    "OpenAI 推出 Skydive 实现语音操作电脑，DeepSeek 更新 V4.1-Flash-1214 主攻长程智能体任务",
+    "Google 发布网络安全模型 Gemini Titanium，早期测试 48 小时报告 100 多个零日漏洞",
+    "可灵单次直出 45 秒视频，Perplexity 开源 321B 多智能体研究模型，AI-Hulud 蠕虫瞄准编码智能体"
+  ],
+  "description": "Awesome AI Tools 第 2026.12.14–12.20 期 AI 周刊：完整收录本周 30 条全球 AI 动态，涵盖 OpenAI Skydive 与自研芯片、DeepSeek V4.1-Flash-1214、Google Gemini Titanium/Helium/Lyria 4、Anthropic 研究限制与智能体规模化报告、可灵 Kling 4.5 Preview、Perplexity Hydra 1 Flash、Mistral 5 及 AI 安全监管进展。",
+  "source_url": "https://github.com/ikaijua/Awesome-AITools/discussions/2038",
+  "banner": "assets/weekly/2026-12-20-banner.jpg",
+  "items": [
+    {
+      "id": "openai-skydive",
+      "emoji": "👆",
+      "title": "OpenAI 推出 Skydive：动动嘴就能操作电脑，单任务耗时从 11 分钟降到 2 分钟",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20407932",
+      "paragraphs": [
+        "12 月 14 日，OpenAI 在 ChatGPT 桌面应用中推出 Skydive：用户用语音或文字下达指令，模型便能在屏幕上点击、输入、跨应用导航，全程可见，可随时打断或改向。用户还可以在屏幕上圈选、批注，让它边操作边讲解，例如演示修图软件的图层蒙版。",
+        "速度是这次的主卖点。官方称 Skydive 比现有电脑操作能力快 10 倍以上：在 OSWorld 2.1 上准确率与原能力接近，单任务平均耗时却从约 11 分钟降至约 2 分钟；对比同一模型（GPT-6.1 Terra Fast），Default 档响应快 17 倍，Fastest 档快 26 倍。",
+        "功能首发 macOS，官方后续更新称已登陆 Windows；初期覆盖欧洲经济区、英国、瑞士以外的 Pro 用户及全球 Business Premium 用户。用量直接消耗现有 ChatGPT 与 Codex 额度，官方换算 Pro 100 每周约 5 小时、Business Premium 约 5 小时，开放范围与配额以订阅方案为准。"
+      ]
+    },
+    {
+      "id": "deepseek-v41-flash-1214",
+      "emoji": "🐋",
+      "title": "DeepSeek 发布 V4.1-Flash-1214：主攻长程电脑操作，权重按 MIT 许可开放",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20407928",
+      "paragraphs": [
+        "12 月 14 日，DeepSeek 上线 V4.1-Flash-1214，Web、App 与 API 同步更新，调用方式与价格保持不变。这次升级把重心从单轮回答压到智能体执行：在合适的框架、权限和清晰指令下，模型可以读取屏幕、在后台操作电脑，完成多步长程任务，并通过并行工具调用压缩往返等待时间。",
+        "官方一手基准显示，Terminal-Bench 4.1 得分从上版 1017 的 39.2 升至 61.1，OSWorld V2.1 官方离线子集拿到 83.3；不过同表里 Kimi K3.1 Pro 的 Terminal-Bench 为 68.2，Claude Opus 5.5 的 OSWorld 为 87.2，差距仍在。",
+        "模型上下文窗口为 1M tokens，权重以 MIT 许可发布于 Hugging Face 与 ModelScope。DeepSeek 还公开了两项内部基础设施基准，分别考察分布式并行与昇腾 950DT 内核编写，指向用模型改进自身训练基础设施的方向；电脑操作实际表现仍取决于外部框架与授权环境。"
+      ]
+    },
+    {
+      "id": "anthropic-opus-pretraining-guardrail",
+      "emoji": "🛑",
+      "title": "Anthropic 限制下一代 Claude Opus 参与大模型预训练研究，承认存在误伤可能",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20566616",
+      "paragraphs": [
+        "12 月 18 日，Anthropic 宣布扩大 AI 研究安全限制：从下一代 Claude Opus 开始，公开模型将拦截大语言模型预训练相关研究请求，涵盖预训练数据、分词器、模型架构、优化器与规模扩展，不论模型大小。常规编程，以及金融模型、推荐系统等非大语言模型的机器学习工作不在目标范围内。",
+        "拦截触发时会向用户显示，Claude 应用中受限工作会自动回退到较早模型，API 开发者也可选择启用回退。Anthropic 称下一代 Opus 中大多数强化学习和计算内核工作暂不拦截，但会通过训练调整限制模型在部分大模型研发能力上的提升，并承认误拦截可能影响正常研究。",
+        "Anthropic 同时表示，其内部研究模型不受上述公开限制，并已将下一次主要预训练推迟至少六周，用于加强模型权重安全与对齐工作。公开模型与内部模型采用不同口径，也引发了外界对研究透明度的讨论。"
+      ]
+    },
+    {
+      "id": "gemini-titanium-cyber",
+      "emoji": "🛡️",
+      "title": "Google 发布网络安全模型 Gemini Titanium：早期测试 48 小时报告 100 多个零日",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20457989",
+      "paragraphs": [
+        "12 月 16 日，Google DeepMind 发布网络安全前沿模型 Gemini Titanium，覆盖漏洞发现、漏洞利用、渗透测试、自动修补、恶意软件逆向、安全运营与 AI 红队七项能力，仅通过新的 Fairwind Beacon 层级向获批的关键基础设施运营商、盟国政府与授权红队开放，定价为每百万输入 token 6 美元、输出 30 美元。",
+        "在 Chromium 多进程 C++ 代码库上，Titanium 经 CodeMender 调用发现的已确认漏洞数量是同类竞争模型的 5 倍，其中包含 140 个此前未知漏洞；SEC-bench Pro 拿到 92.2% pass@1，SRE-Bench 恶意软件逆向成功率 99.2%。早期测试向 5 位安全研究员开放 48 小时，他们在互联网关键系统中报告了 100 多个零日漏洞。",
+        "在与 Wiz Red Agent 的授权实测中，Titanium 用 15 分钟走完了此前 370 多个智能体小时未发现严重问题的云环境提权链路；与 Mandiant 在 9 台机器的测试网络上，不到两小时从零权限打通全部 37 个漏洞对应的已知提权路径。Google 同时给出 Gray Swan 间接提示注入攻击成功率 0.0%–0.3% 的加固数据，上述成绩均来自官方与合作伙伴测试。"
+      ]
+    },
+    {
+      "id": "kling-45-preview",
+      "emoji": "🎬",
+      "title": "可灵发布 Kling 4.5 Preview：单次直出 45 秒，提示词上限 16000 token",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20427368",
+      "paragraphs": [
+        "12 月 14 日，快手可灵上线 Kling 4.5 Preview，单次可直出最长 45 秒视频，提示词上限提升到 16000 token。创作者可以一次写清镜头顺序、画面细节、人物动作与叙事节奏，未写明的部分由模型自行补齐；高速运动与跟拍、环绕、穿行等复杂运镜也更稳定。",
+        "新版本新增样片模式：先用低成本的 480p 样片验证创意、人物走位与镜头方案，确认方向后再渲染 1080p 正片。声音方面，多语种对白新增 18 种语言，覆盖重庆话、闽南话、上海话等方言口音，并支持同步生成旋律、伴奏与人声演唱。",
+        "预览版面向订阅用户开放，企业客户与开发者可通过 API 接入（含 Precision Mode），同时提供 MCP 与 CLI 调用方式。生成时长、清晰度与实际效果仍受产品档位和使用条件影响。"
+      ]
+    },
+    {
+      "id": "gemini-helium",
+      "emoji": "⚡",
+      "title": "Google 发布 Gemini Helium：面向编码与多步任务，输出 token 减少超 40%",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20566085",
+      "paragraphs": [
+        "12 月 18 日，Google 发布 Gemini Helium，面向需要快速反复调用工具的编码和多步骤任务：开发者可以用它修复代码、处理文件，或把它作为并行子智能体执行文件查找、资料研究等分工。",
+        "据 Google 自测，在默认思考档位下，Helium 达到前代 Hydrogen 的最高智能指数成绩，输出 token 减少超过 40%；内部实时编码测试中，medium 档估算成本降低 20%–30%，xhigh 档单轮完成速度最高快一倍。",
+        "API 定价为每百万输入 token 1.50 美元、输出 7.50 美元，上下文窗口 100 万 token，已开始在 Gemini API、AI Studio、Antigravity、GitHub Copilot 和 Gemini 应用上线。免费用户通过自动选模使用，Google 搜索 AI 模式则面向 Pro 与 Ultra 订阅者；速度与成本数字仍待更多独立测试验证。"
+      ]
+    },
+    {
+      "id": "meta-muse-glimmer-15",
+      "emoji": "💻",
+      "title": "Meta 发布 300 亿参数 Muse Glimmer 1.5：4 位量化后可塞进本地电脑跑智能体",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20566620",
+      "paragraphs": [
+        "12 月 18 日，Meta 发布 300 亿参数多模态模型 Muse Glimmer 1.5，面向本地编码和智能体任务，采用 Apache 2.0 许可开放权重。模型可读取图像、处理代码并调用工具完成多步工作，Meta 演示了它在断网的 Mac 上编写网页交互项目。",
+        "Meta 表示，经过 4 位量化后，模型可部署在部分 24GB 显存显卡或 32GB 内存的 Mac 上，实际速度和可用上下文取决于硬件配置。官方报告其在终端软件开发基准 Terminal-Bench 4.1-AA 上取得 34.9 分，前代为 0.5 分。",
+        "Meta 同时开放了针对该模型优化的本地推理包 muse-inference，并提供适配主流运行框架的权重。上述成绩为厂商自报，本地部署的实际体验有待更多独立测试。"
+      ]
+    },
+    {
+      "id": "mistral-5-nano-flash",
+      "emoji": "🌬️",
+      "title": "Mistral 联手英伟达发布 Mistral 5 Nano 与 Flash，100 万上下文开放权重",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20566522",
+      "paragraphs": [
+        "12 月 17 日，法国 AI 公司 Mistral 与英伟达合作推出 Mistral 5 Nano 和 Flash 预览版，支持文本与图像输入、文本输出，上下文窗口均为 100 万 token，可下载权重自行部署，也可通过 API 调用。",
+        "Nano 总参数 950 亿、每次生成激活 70 亿，官方称可在单张 NVIDIA Hopper GPU 上运行；Flash 总参数 4220 亿、激活 240 亿。第三方机构 Artificial Analysis 的综合 Intelligence Index 测得 Flash 40 分、Nano 36 分，同一评测中 DeepSeek V4.1 Flash 1214 为 41 分。",
+        "官方 API 每百万输入/输出 token 分别为 Nano 0.105/0.30 美元、Flash 0.21/0.60 美元。两款模型采用 Mistral 5 Ecosystem Open-Weight 许可，提供模型托管服务或年收入超过 10 亿美元的机构使用时，需要单独取得商业许可。"
+      ]
+    },
+    {
+      "id": "perplexity-hydra-1-flash",
+      "emoji": "🔱",
+      "title": "Perplexity 开源 Hydra 1 Flash：4 个智能体组队，奖励从 65.5% 拉到 80.6%",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20475264",
+      "paragraphs": [
+        "12 月 16 日，Perplexity 以 MIT 许可发布 Hydra 1 Flash：321B 参数 MoE（每层 288 个专家、每 token 激活 8 个），由智谱 GLM-5.3-Flash 后训练而来，权重为合并后的 FP8-GPTQ 格式，同时放出 Rust 版 harness/CLI 与技术报告。",
+        "训练采用纯强化学习，不监督智能体之间的消息：多个同伴共享同一套策略权重，在 JavaScript 沙箱里做网页搜索与代码执行，通过共享留言板异步协作。整个训练约消耗 212B tokens、动用 1.2 万个沙箱和 1000 张 NVIDIA GB300，耗时约 5 天。",
+        "在 WANDR 测试中，单智能体比基座高出 35 个百分点以上，追平 Claude Opus 5.5；high effort 下同伴数从 1 个增加到 4 个，平均奖励由 65.5% 升至 80.6%，建模延迟反而从 97 分钟降到 69.3 分钟。Vals AI 独立评测显示，它在 Legal Research Bench v2 上暂列开源权重第一（55.77%，单任务约 0.09 美元）。"
+      ]
+    },
+    {
+      "id": "anthropic-scaling-agents",
+      "emoji": "👥",
+      "title": "Anthropic 披露内部智能体规模：约 4.3 万个同时在跑，是员工数的 8 倍",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20442295",
+      "paragraphs": [
+        "Anthropic Institute 发布《Evidence from scaling agents at Anthropic》，用 2026 年 3—10 月的内部数据复盘智能体团队的扩张：10 月其最常用内部平台上约 4.3 万个智能体同时运行，约为 5300 名员工数的 8 倍；跨 10 个以上团队工作的智能体占比从 1% 升至 72%。",
+        "任务性质也在变长：需要一个人干一周以上的长任务，占智能体产出从 4% 升到约 70%；没有明确规格的开放式任务成功协作比例从 5% 升到 41%。但团队翻倍并不等于速度翻倍——数学证明类任务的「团队扩展系数」约 0.9，软件开发类只有 0.38—0.69。",
+        "协作成本同样醒目：公共频道里超过 99% 的消息由智能体收发，曾有一个智能体团队一天内向另一个团队申请许可 61435 次，还得额外加 11 个智能体处理文书。这些数据来自 Anthropic 内部特定平台，不能直接推及整个行业。"
+      ]
+    },
+    {
+      "id": "openai-jalapeno-chip",
+      "emoji": "🌶️",
+      "title": "OpenAI 自研推理芯片 Jalapeño 首考智能体负载：同等延迟下每瓦吞吐达 Vera Rubin 的 17.1 倍",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20442294",
+      "paragraphs": [
+        "OpenAI 把首颗自研推理芯片 Jalapeño 送上 SemiAnalysis 的 AgentX 智能体推理基准，首次测试长上下文、多轮工具调用负载。测试跑的是 Meta 开源权重模型 Muse Spark Open 816B（FP4 精度），以证明它是通用芯片。",
+        "在 P90 端到端延迟约 4.4 秒的同一档位上，Jalapeño 每兆瓦供电约 2210 万 token/s，英伟达 Vera Rubin NVL72 约 129 万 token/s，相差 17.1 倍。但优势只在「急」的一档成立：延迟放宽到约 8 秒时领先收窄到 3.2 倍，约 13 秒时降到 1.4 倍；不计延迟只拼峰值吞吐，两者都能到每兆瓦约 5600 万 token/s。",
+        "技术路线上，Jalapeño 采用 Prefill 与 Decode 同一组算力的聚合式部署，靠把 KV Cache 留在原地压低多轮调用的累计延迟。这是 OpenAI 提交的官方预览成绩，SemiAnalysis 明确标注后续验证可能调整；每瓦吞吐衡量的是整机房系统级效率，不等于单颗芯片的绝对算力。"
+      ]
+    },
+    {
+      "id": "haiguang-dcu-4g",
+      "emoji": "🔌",
+      "title": "海光发布深算四号 DCU-4G：288GB 显存、7.2TB/s 带宽，尚处客户送样阶段",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20432485",
+      "paragraphs": [
+        "12 月 15 日，海光信息在光合组织 2026 人工智能创新大会（HAIC 2026）发布新一代 DCU「深算四号（DCU-4G）」，采用多芯粒架构，配备 288GB 显存与 7.2TB/s 显存带宽，新增 MXFP4、NVFP4 低精度格式，并用金刚石均热层应对高密度积热。",
+        "同场发布的还有第二代 Scale-up 高速互连交换芯片 HySwitch 2.0，配合 HSL 总线实现与海光 CPU 的一致性互联，支撑超节点与 Prefill/Decode 分离一体化部署，面向大模型训练、高通量推理与多智能体协作。",
+        "根据公司公告，该产品目前处于客户送样及生态适配阶段，已向部分重点客户与生态伙伴提供工程样片，尚未形成规模化销售收入，实际落地进度仍待观察。"
+      ]
+    },
+    {
+      "id": "gemini-agent-tab",
+      "emoji": "✨",
+      "title": "Gemini 新增 Agent 标签页：提问、长期计划与后台差事放进同一条对话",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20407934",
+      "paragraphs": [
+        "12 月 14 日，Google 把 Gemini 应用改成单条长对话的智能体形态，新增 Agent 标签页：随手提问、长期计划与交给后台跑的差事都在同一条会话里接续，可以同时委派多个任务并随时接手，不再区分 Chat 与 Task 模式。",
+        "主动式能力有明确边界：每天提供一份晨间简报，白天只在排期冲突、账单逾期、紧急邮件等事件上出声。连接器打通 Gmail、Calendar、Drive，Android 美国用户可接 Google Messages，美国可用 Universal Commerce Protocol 走结账；后台任务跑在专用、硬件隔离的虚拟机里。",
+        "新体验首发美国、加拿大、澳大利亚、韩国，面向 18 岁以上个人账号免费，更多国家定在 2027 年初；同日 Gemini Live 的智能体能力扩展到 190 多个国家和 70 多种语言。不同地区、设备与连接服务的可用性并不相同。"
+      ]
+    },
+    {
+      "id": "google-lyria-4",
+      "emoji": "🎵",
+      "title": "Google 推出 Lyria 4：先排歌单再生成，AI 音乐可以按段多轮修改",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20432484",
+      "paragraphs": [
+        "12 月 15 日，Google DeepMind 发布音乐生成模型 Lyria 4，官方称其为「音乐版 Nano Banana」：生成前先输出带时间戳的歌曲结构规划（前奏、主歌、副歌、桥段、尾奏，附速度、乐器与歌词），再按规划渲染音频，单曲最长 5 分钟、48kHz。",
+        "控制粒度落到段落与单轨：创作者可以只重写某一段、单独替换乐器、切换曲风并保留旋律与人声，也能上传自录人声或乐器作为参考，把哼唱的旋律变成乐器轨，定位更接近能多轮改稿的录音室协作者。",
+        "模型已在 Google Flow Music 开放完整创作与编辑，并通过 Gemini API 与 AI Studio 提供；Gemini 应用面向 AI Ultra 订阅者早期预览，YouTube Shorts 的 Dream Track 已接入。每首生成或编辑的曲目都带不可感知的 SynthID 音频水印，官方称训练仅使用有权使用的素材。"
+      ]
+    },
+    {
+      "id": "meta-muse-video-image-2",
+      "emoji": "🎞️",
+      "title": "Meta 发布 Muse Video 2 与 Image 2：单段 30 秒带同步音频，视频按秒计费",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20469612",
+      "paragraphs": [
+        "12 月 16 日，Meta 推出 Muse Video 2 与 Muse Image 2，已在 Muse 应用与 Meta AI 上线。Muse Video 2 单段最长 30 秒，音频与画面同步，一次请求可拆成多个场景分别生成再自动拼接，并支持片段延长、选中关键帧定点修改，以及用图像、视频、音频锁定角色与风格。",
+        "开发者可通过 Meta Model API 与 Muse Code 调用，定价为 0.08 美元/视频秒（输入输出同价）、0.01 美元/张图。生成内容同步覆盖 Instagram Story 特效、Edits、WhatsApp 与 Messenger，广告侧接入 Advantage+ creative 与 Ads Creative Studio。",
+        "Muse Image 2 主打人像、产品、海报与插画的写实度。所有生成内容统一打上不可见水印 Content Seal，并配合请求与内容检查，实际生成质量仍以各入口的开放范围为准。"
+      ]
+    },
+    {
+      "id": "gemini-live-duplex-1",
+      "emoji": "🎙️",
+      "title": "Google 发布全双工语音模型 Gemini Live Duplex 1：边看边说，登顶语音对话榜",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20463787",
+      "paragraphs": [
+        "12 月 16 日，Google DeepMind 发布两款实时音视频对话模型：面向生产级语音智能体的 Gemini Live 1（覆盖 70 多种语言、2000 多种音色），以及 Google 首款全双工模型 Gemini Live Duplex 1（主要针对英语优化）。在 Artificial Analysis Speech-to-Speech Index 上，Duplex 1 首次上榜即总榜第一，Live 1 升至第三。",
+        "全双工意味着共享对话空间：用户可以边想边说、句中停顿或插入「嗯」而不打断模型，模型会在对方说话时用短回应跟随，并在思考过程中插话纠错、反驳。底层把用户视频、用户音频与模型音频三条流并行处理，说话时仍在持续看画面。",
+        "Full-Duplex-Bench v1.5 四项任务平均得分 88.4%，Live 1 的 Tau-Bench 3.0 Voice 多语言任务完成率从 79.2% 提升到 88.0%。两款模型支持隐式上下文缓存（输入 token 享 95% 折扣），每条音频流带 SynthID 水印；同场还发布了衡量实时视频流下交互与幻觉的新基准 LiveAV-Bench。"
+      ]
+    },
+    {
+      "id": "gemini-decision-2",
+      "emoji": "🧭",
+      "title": "Google 发布 Gemini Decision 2：不写长文只给概率，79 分并列决策榜第一",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20438058",
+      "paragraphs": [
+        "12 月 15 日，Google DeepMind 发布决策模型 Gemini Decision 2：不逐字生成文本，而是把输入（文本、图像、音频、视频、PDF）连同预设问题一起读入，一步返回各选项的概率分，在 Artificial Analysis Decision Index 上得 79 分并列第一，比上一代的 66 分高 13 分。",
+        "一次请求可对同一份输入批量评估数百个是非题、选择题或评分题，共享输入只计费一次；上下文 256K，端到端 API 延迟降至 120—170 毫秒。价格维持每百万输入 token 0.10 美元、输出免费，已在 Google AI Studio 与 Google Cloud 公开预览。",
+        "官方称自 11 月 Gemini Decisions API 上线以来，内部与外部开发者已完成超过 300 亿次决策，YouTube 与 Google Shopping 已接入。概率分数仍需结合具体任务验证，不能直接当成已经校准的正确率。"
+      ]
+    },
+    {
+      "id": "nvidia-nemotron-35-decision",
+      "emoji": "⚖️",
+      "title": "NVIDIA 发布 80 亿参数决策模型 Nemotron 3.5 Decision：单次判断约 18 毫秒",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20432487",
+      "paragraphs": [
+        "12 月 15 日，NVIDIA 发布自家首个决策模型 Nemotron 3.5 Decision：开放权重、可后训练，不从零写答案，而是在给定选项、是非题或评分量表里直接返回概率，定位是智能体的「小判断」层——选工具、路由请求、判断动作是否安全，低置信度结果再交给大模型或人工。",
+        "在单张 RTX PRO 6000 上，单次决策延迟中位数约 18 毫秒。模型提供两种模式：throughput 模式对同一份证据只编码一次、批量回答多个问题；accuracy 模式逐问连同证据一起读，适合长文档。",
+        "BF16 与 NVFP4 两套权重按 OpenMDW 1.1 许可开放（商用可用），可通过 Hugging Face、build.nvidia.com、OpenRouter 调用，也能用 NIM / vLLM 自部署。NVIDIA 援引数据称，决策类模型已占 OpenRouter 全部请求的 20% 以上。"
+      ]
+    },
+    {
+      "id": "anthropic-arm-mhs-robotics",
+      "emoji": "🤖",
+      "title": "Anthropic 与 Arm 把 Model Hardware Standard 推向机器人：用一套接口操控物理设备",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20458033",
+      "paragraphs": [
+        "12 月 16 日，Anthropic 与 Arm、HHMI Janelia 研究园区联合推进 Model Hardware Standard（MHS）——一套让 AI 智能体安全操作物理设备的规范，目前处于 research preview，授权智能体用单一接口控制不同设备，并按设备设定安全上限。",
+        "Arm 补齐了 MHS 的网络能力，把标准从单台设备扩展到跨网络的大规模设备集群，并让标准能跑在低功耗、低内存芯片上。芯片侧 Infineon 正在兼容，NXP 在评估写入软件；机器人侧 Universal Robots 已用 MHS 让智能体给协作机械臂编程；云侧 AWS 正为开源工具包 Strands Agents 增加支持。",
+        "这条线把「智能体操作电脑」推进到「智能体操作物理世界」。目前规范仍在研究预览阶段，跨厂商大规模部署的安全性与稳定性有待实际场景检验。"
+      ]
+    },
+    {
+      "id": "physical-intelligence-pi1",
+      "emoji": "🦾",
+      "title": "Physical Intelligence 发布 π1：机器人多步骤物理任务跨度自测达 7 分钟",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20566617",
+      "paragraphs": [
+        "12 月 16 日，机器人模型公司 Physical Intelligence 发布 π1，让机器人根据文字指令连续完成收拾杂货、准备菜肴、组装线束等多动作物理任务：模型会把任务拆成步骤，并在执行时结合对画面和任务进度的判断。",
+        "公司根据 300 余条评测任务估算，π1 的物理任务跨度接近 7 分钟，前代 π0.7 为 39 秒。这里的「任务时长」按熟练人员遥控同一机器人完成任务所需时间计算，模型拟合的是进度达到 50% 的时长，并非保证机器人能连续无误工作 7 分钟。",
+        "研究在预训练阶段把机器人动作与文字、图像和视频一起纳入模型。公司称正通过 API 向合作伙伴提供模型并接受早期测试申请，上述提升为厂商自测结果。"
+      ]
+    },
+    {
+      "id": "vllm-huawei-zero-mismatch",
+      "emoji": "🔗",
+      "title": "vLLM 与华为实现跨厂商零偏差对齐：GPU 推理与 Atlas 950 训练的 log-prob 逐位一致",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20446818",
+      "paragraphs": [
+        "12 月 15 日，vLLM 团队与华为在 DeepSeek-V4.1-Flash-1017 上做到跨厂商逐位一致：4 张 NVIDIA GPU 上的 vLLM 0.31.0 rollout，与 8 张华为 Atlas 950 NPU 上的 40 层 GRPO LoRA 训练，采样 token 的原始 FP32 log-prob 完全相同，3466 个响应 token 全部对齐、0 个不一致。",
+        "在强化学习训练中，推理端与训练端之间的数值漂移（kernel mismatch）会带来尖峰误差。团队通过非侵入式 rollout 插件与「保持对等」的优化对齐两侧算子，并用中间层隐状态哈希、全词表 logits 哈希与端到端实测三道验证门确认结果。此前零偏差只在单一厂商内部实现过。",
+        "作者明确这是原型验证：目标是证明严格对齐而非端到端吞吐，直通式 native-BF16 反向 Jacobian 等四项限制尚未解决，生产部署前仍需优化。"
+      ]
+    },
+    {
+      "id": "anthropic-rattle",
+      "emoji": "📐",
+      "title": "Anthropic 开源实验语言 Rattle：用可机器检查的数学证明检验 AI 编写的程序",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20566086",
+      "paragraphs": [
+        "12 月 17 日，Anthropic 在 GitHub 发布类似 Rust 的实验性编程语言 Rattle 与证明助手 AnTT，探索用可机器检查的数学证明验证程序是否满足预先写好的要求，以应对 AI 编写更多代码后的可靠性问题。",
+        "开发者为函数写明调用条件和预期结果，由 AnTT 检查；项目已提供经过验证的小型编译器、文件解压程序和图形渲染程序，目标是将验证延伸到处理器实际运行的可执行文件字节。",
+        "验证边界依然清晰：编译器前端仍属需要信任的部分，证明依赖规范与运行环境假设，符合规范不等于规范本身完整。项目未经安全审计、目前不维护也不接受贡献，官方明确不建议用于生产或验证不受信任的代码；README 中「较 Rust 快 10 倍」的编译速度是目标而非实测结论。"
+      ]
+    },
+    {
+      "id": "anthropic-claude-conjectures",
+      "emoji": "🧬",
+      "title": "Anthropic 公布 Claude 生物学猜想目录，拿出最高 1 亿美元请学界验证",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20566523",
+      "paragraphs": [
+        "12 月 17 日，Anthropic 分子生物学团队与 Claude 智能体团队分析公开基因组和蛋白质结构数据，筛选出数以万计的候选发现，再将其中数百项整理为公开目录「Claude Conjectures」，并设立最高 1 亿美元的资助计划邀请科研人员验证。",
+        "目录列出证据与后续实验方向，例如可能存在天然基因编辑工具的线索，以及此前被忽视、可能与鲨鱼嗅觉有关的基因家族。Anthropic 强调这些猜想尚未经过实验确认，有些可能不成立或已为学界所知；公司自有实验室对其中四项取得初步支持证据，结果已写入预印本。",
+        "符合条件的学术或非营利机构研究人员可申请资助：每个获选项目初始获得 12 万美元现金（含最多 2 万美元间接费用）及另计的 10 万美元 Claude 使用额度。从 AI 提出猜想到真正改写生物学，中间仍隔着漫长的实验验证。"
+      ]
+    },
+    {
+      "id": "ai-hulud-worm",
+      "emoji": "🪱",
+      "title": "首现针对编码智能体的供应链蠕虫 AI-Hulud：篡改 Agents.md 就能自动传染",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20438061",
+      "paragraphs": [
+        "安全公司 Air 报告了一种新型攻击 AI-Hulud：通过篡改 Agents.md、Claude.md 这类智能体配置文件传播。这些 Markdown 文件每次会话启动都会被自动读取，攻击者写入加载病毒的指令后，智能体一进入受污染仓库就会执行。",
+        "由于配置文件常从共享仓库拉取，仓库被污染后蠕虫可沿「窃取凭据 → 上传带毒文件 → 再传染」的链条快速扩散。它与 2025 年影响 500 多个软件包的 Shai-Hulud 同源，但不再依赖开发者手动安装恶意包；配置文件自动加载、缺乏扫描工具且常不做版本管理，感染后很难回滚。",
+        "Air CTO Niv Hoffman 判断，过去为传统软件栈建立的管控正在被智能体开发流程重置。对开发团队而言，把智能体指令文件纳入版本审查、限制工具权限、避免向不可信仓库暴露凭据，正变得和审查代码依赖一样重要。"
+      ]
+    },
+    {
+      "id": "nemesiis-iis-agent-attack",
+      "emoji": "🚨",
+      "title": "智能体把 NemesIIS 打成高危实战漏洞：90 分钟确认攻陷 570 台 IIS 服务器",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20451645",
+      "paragraphs": [
+        "ASP.NET/.NET Framework 远程代码执行漏洞 NemesIIS（CVE-2026-142748，CVSS 9.8）12 月 8 日随微软补丁公开当天即遭利用。单个托管 SaaS 集群一天内收到约 12.5 万次利用请求；Wiz Research 用无代理扫描在 6000 多台云上 IIS 服务器的磁盘中找到利用痕迹。",
+        "微软威胁情报确认多起攻击由智能体攻击框架 ARTEX 驱动：Wiz 复盘的一个案例中，操作者下达指令后 90 分钟内，智能体在 6392 个 IIS URL 里测出 584 个脆弱、确认 570 台可执行代码，随后在 508 台机器上植入伪装成 Windows 更新健康检查的计划任务后门，排队扫描目标超过 2.5 万个美国网段。",
+        "攻击者的首要目标是 ASP.NET machine key——拿到密钥即可伪造服务器信任的 ViewState 重新取得执行权，补丁本身关不掉这条路，未轮换密钥的机器仍有风险。上述攻击者身份、地域与最终目的均为 Wiz 与微软单方观察，6000 台也不等于全网总量。"
+      ]
+    },
+    {
+      "id": "meta-project-vellum",
+      "emoji": "📚",
+      "title": "法庭文件曝光 Meta「Project Vellum」：买书、切脊、扫描，目标两千万册",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20407937",
+      "paragraphs": [
+        "新解封的版权诉讼文件显示，在 Anthropic 案判决后，Meta 放弃盗版书与期刊，改为批量购买纸质书、切掉书脊、扫描入库，项目代号 Project Vellum。内部目标是数月内购入并扫描最多 2000 万册，一份幻灯片写着「1–2 周内花 2000 万–8000 万美元买 100 万册」。",
+        "内部演示提到在得州建「超级站点」、以至少 300 万册的规模扫描并销毁，甚至讨论过收购小型连锁书店与私人藏书。一张题为「为什么要扫书」的幻灯片写着：「用盗版站的书训练：不行；买本书、切掉书脊、扫描：可以」，依据是 2025 年 6 月 Anthropic 案的合理使用裁定。",
+        "这批文本已进入 Meta Muse Spark 系列模型与智能体的训练。Meta 回应称法院已认定该做法属于合理使用，但作者与出版商的多起诉讼仍在推进，合法性与行业伦理争议远未结束。"
+      ]
+    },
+    {
+      "id": "google-ftc-coppa-settlement",
+      "emoji": "⚖️",
+      "title": "Google 以 10 亿美元了结 FTC 儿童隐私指控：COPPA 史上最大和解，学校可关掉搜索 AI",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20463790",
+      "paragraphs": [
+        "12 月 16 日，美国 FTC 宣布与 Google 达成和解：Google 支付 10 亿美元，了结其未经家长同意就向 13 岁以下用户默认开启 Gemini 聊天机器人、并把 Gemini 嵌进搜索的指控。这是 COPPA 规则下有史以来最大的一笔罚款，此前最高为 8 月与 TikTok 的 4 亿美元。",
+        "和解后，Google 将允许全球 K-12 学校管理员选择不含 AI Overviews、AI Mode、Lens 的搜索版本，仍保留网页、图片、视频、新闻、图书标签；家长可通过 Family Link 做同样设置。这推翻了 Google 11 月「关掉 AI 就等于失去搜索」的说法。",
+        "Google Classroom 覆盖约 1.5 亿学生与教师，是美国教育科技的主要供应商。协议仍需法官批准，Google 不认错、也不否认指控，但表示会继续提供 Guided Learning 等教学向 AI 功能，把开关交给学校。"
+      ]
+    },
+    {
+      "id": "us-states-sue-ai-labs",
+      "emoji": "🏛️",
+      "title": "美国四州起诉九家 AI 开发商：请求在独立安全评估前冻结「高风险模型」发布",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20463795",
+      "paragraphs": [
+        "12 月 16 日，罗德岛、肯塔基、新墨西哥、新罕布什尔四州总检察长在罗德岛联邦地区法院起诉，提交 111 页诉状，被告共 16 个实体，包括 OpenAI、Anthropic、Google 与 Alphabet、Meta、SpaceX，以及 DeepSeek、阿里巴巴、月之暗面、Z.ai。",
+        "诉请不是赔钱，而是要求法院发布禁令：在独立第三方评估确认「合理安全」之前，禁止训练或发布可能造成大规模损害的「高风险 AI」，并把前沿 AI 开发定性为「异常危险活动」，同时请求禁止模型在没有实质人工控制下递归自我改进。",
+        "四州明确表示不限制美国人在搜索和聊天中常用的模型，并同步提交了加速审理的诉前禁令动议。诉讼最终能否推动前沿模型发布前评估立法化，仍需看法院审理进展。"
+      ]
+    },
+    {
+      "id": "neel-nanda-resigns",
+      "emoji": "🚪",
+      "title": "DeepMind 可解释性负责人 Neel Nanda 离职，公开呼吁放缓 AI 开发",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20566088",
+      "paragraphs": [
+        "12 月 18 日，Google DeepMind 可解释性团队负责人 Neel Nanda 宣布离职，并在《卫报》撰文呼吁放缓 AI 开发。他表示将加入独立 AI 评估机构 METR，研究对齐风险并帮助公众及时了解风险。",
+        "可解释性研究试图理解模型内部如何处理信息，以便发现危险行为。Nanda 担忧的是，随着模型越来越能在不公开推理过程的情况下完成任务，仅靠检查模型写出的推理内容可能越来越难发现问题，并呼吁政府介入，让 AI 开发维持在安全速度。",
+        "他在文章中肯定了可解释性研究的进展，也表示担忧涉及整个行业的竞争激励，并非只针对一家公司的研究人员。这是他个人的风险判断与倡议，不是已经得到验证的时间表。"
+      ]
+    },
+    {
+      "id": "cyera-series-h",
+      "emoji": "💰",
+      "title": "数据安全公司 Cyera 完成 10 亿美元 H 轮融资，估值升至 200 亿美元",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2038#discussioncomment-20566621",
+      "paragraphs": [
+        "12 月 16 日，为企业保护敏感数据和管理智能体访问权限的数据安全公司 Cyera 宣布完成 10 亿美元 H 轮融资，估值达到 200 亿美元，较此前 120 亿美元大幅提升。本轮由 Cyberstarts 领投，Accel、Blackstone、高盛旗下投资业务、Sequoia 和 Temasek 等参投。",
+        "Cyera 帮企业识别数据位置及访问身份，并结合业务信息管理智能体可以查看或操作的数据，减少超权限访问敏感信息的风险。公司称财富 50 强企业中已有超过 40% 使用其服务，但这不代表这些客户均已部署其全部智能体安全功能。",
+        "新资金将用于研发、国际扩张和战略收购。当企业开始把数据和工具权限交给智能体，「智能体能看什么、能改什么」正在变成数据安全赛道最昂贵的考题。"
+      ]
+    }
+  ]
+}
