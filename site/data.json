@@ -11,7 +11,7 @@
     "overrides": [
       {
         "name": "HotAPI",
-        "sourceCommit": "a0a91029c66d39050dce57aa4594e5215871d92d"
+        "sourceCommit": "75f8c8afc6b25bde0c2819d6013f95e09260dc89"
       }
     ]
   },
@@ -3202,7 +3202,7 @@
     },
     {
       "name": "HotAPI",
-      "description": "多模型 AI 视频与图像 API 网关，提供 OpenAI 兼容接口和按量付费。",
+      "description": "面向全球开发者的无审查（Uncensored）多模型 AI 视频与图像 API 网关，覆盖 Seedance 2.6、Wan 3.0、MiniMax H3、Seedream 5.5 等 96+ 模型，提供 OpenAI 兼容接口，支持 USDT 或国际银行卡按量付费、无需国内实名，失败任务 100% 自动退款。通过赞助链接注册，首充满 $20 额外赠送 $3 额度。",
       "category": "AI 视频创作",
       "fee": "付费（按量）",
       "links": [
@@ -3584,7 +3584,7 @@
     },
     {
       "name": "HotAPI",
-      "description": "多模型 AI 视频与图像 API 网关，提供 OpenAI 兼容接口和按量付费。",
+      "description": "面向全球开发者的无审查（Uncensored）多模型 AI 视频与图像 API 网关，覆盖 Seedance 2.6、Wan 3.0、MiniMax H3、Seedream 5.5 等 96+ 模型，提供 OpenAI 兼容接口，支持 USDT 或国际银行卡按量付费、无需国内实名，失败任务 100% 自动退款。通过赞助链接注册，首充满 $20 额外赠送 $3 额度。",
       "category": "AI基础设施平台",
       "fee": "付费（按量）",
       "links": [
@@ -8008,7 +8008,7 @@
     },
     {
       "name": "HotAPI",
-      "description": "Multi-model AI video and image API gateway with OpenAI-compatible endpoints and pay-as-you-go billing.",
+      "description": "Uncensored multi-model AI video and image API gateway with 96+ models, including Seedance 2.6, Wan 3.0, MiniMax H3, and Seedream 5.5. Offers OpenAI-compatible endpoints, pay-as-you-go billing by USDT or card, and automatic refunds for failed tasks. Sign up through the sponsor link for $3 bonus credits on a first top-up of $20 or more.",
       "category": "Video Creation",
       "fee": "Paid (pay as you go)",
       "links": [
@@ -8348,7 +8348,7 @@
     },
     {
       "name": "HotAPI",
-      "description": "Multi-model AI video and image API gateway with OpenAI-compatible endpoints and pay-as-you-go billing.",
+      "description": "Uncensored multi-model AI video and image API gateway with 96+ models, including Seedance 2.6, Wan 3.0, MiniMax H3, and Seedream 5.5. Offers OpenAI-compatible endpoints, pay-as-you-go billing by USDT or card, and automatic refunds for failed tasks. Sign up through the sponsor link for $3 bonus credits on a first top-up of $20 or more.",
       "category": "AI Infrastructure Platform",
       "fee": "Paid (pay as you go)",
       "links": [
