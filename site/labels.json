@@ -67,14 +67,6 @@
     "项目赞助商",
     "PROJECT SPONSORS"
   ],
-  "zapplyDescription": [
-    "<a href=\"https://app.zapply.jobs/onboarding/?ref=github-cta-ikaijua\" target=\"_blank\" rel=\"noopener\"><b>Zapply</b></a> — 求职申请平台，提供可快速自动填写职位申请的 Chrome 扩展、专属职位列表、多份简历个人档案，以及求职申请进度跟踪与坚持奖励。",
-    "<a href=\"https://app.zapply.jobs/onboarding/?ref=github-cta-ikaijua\" target=\"_blank\" rel=\"noopener\"><b>Zapply</b></a> — a job-application platform with an autofill Chrome extension, a dedicated job board, multiple resume profiles, and application tracking with streaks and commitment awards."
-  ],
-  "zapplyCta": [
-    "立即体验 Zapply ↗",
-    "Get Started ↗"
-  ],
   "becomeSponsor": [
     "成为赞助商 ↗",
     "Become a sponsor ↗"
@@ -106,5 +98,9 @@
   "hotSubs": [
     "开通 ChatGPT/Claude 订阅经验",
     "Tips on getting ChatGPT/Claude subscriptions"
+  ],
+  "kasaroDescription": [
+    "<a href=\"https://kasaro.com/zh-hans/?ref=ikaijua\" target=\"_blank\" rel=\"noopener\"><b>Kasaro</b></a>：为 AI Agent 和公开网页数据采集提供住宅代理，每 GB 0.30 美元，按量付费，已购买的额度不过期，覆盖 150 多个国家，支持 HTTP、HTTPS 和 SOCKS5。通过<a href=\"https://kasaro.com/?ref=ikaijua\" target=\"_blank\" rel=\"noopener\">此链接</a>注册可得 10 GB，30 天内有效。（推广链接，购买后本项目可获得佣金）",
+    "<a href=\"https://kasaro.com/?ref=ikaijua\" target=\"_blank\" rel=\"noopener\"><b>Kasaro</b></a> provides residential proxies for AI agents and public web data collection at $0.30 per GB, with pay-as-you-go pricing and purchased credits that never expire. Covers 150+ countries and supports HTTP, HTTPS, and SOCKS5. Register through <a href=\"https://kasaro.com/?ref=ikaijua\" target=\"_blank\" rel=\"noopener\">this link</a> to receive 10 GB, valid for 30 days. (Affiliate link: this project may earn a commission if you make a purchase.)"
   ]
 }
