@@ -7,7 +7,13 @@
     "files": {
       "zh": "README-CN.md",
       "en": "README.md"
-    }
+    },
+    "overrides": [
+      {
+        "name": "HotAPI",
+        "sourceCommit": "75f8c8afc6b25bde0c2819d6013f95e09260dc89"
+      }
+    ]
   },
   "zh": [
     {
@@ -3195,6 +3201,20 @@
       "featured": true
     },
     {
+      "name": "HotAPI",
+      "description": "面向全球开发者的无审查（Uncensored）多模型 AI 视频与图像 API 网关，覆盖 Seedance 2.6、Wan 3.0、MiniMax H3、Seedream 5.5 等 96+ 模型，提供 OpenAI 兼容接口，支持 USDT 或国际银行卡按量付费、无需国内实名，失败任务 100% 自动退款。通过赞助链接注册，首充满 $20 额外赠送 $3 额度。",
+      "category": "AI 视频创作",
+      "fee": "付费（按量）",
+      "links": [
+        {
+          "label": "官网",
+          "url": "https://hotapi.ai/?ref=IKAIJUA&utm_source=github&utm_medium=sponsorship&utm_campaign=awesome-aitools"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
       "name": "Higgsfield",
       "description": "多模型 AI 视频创作平台：一个订阅接入 15+ 第三方前沿模型（Seedance、Kling、Veo、Sora、Nano Banana 等），统一积分钱包。差异化在于 70+ 确定性电影运镜预设、Soul ID 跨镜头角色一致性（5 张以上参考照片训练）、自有 Soul 图像模型，面向营销和社媒内容团队。由前 Snap 生成式 AI 负责人 Alex Mashrabov 创立。 更多介绍",
       "category": "AI 视频创作",
@@ -3557,6 +3577,20 @@
         {
           "label": "GitHub",
           "url": "https://github.com/mrbizarro/Phosphene"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "HotAPI",
+      "description": "面向全球开发者的无审查（Uncensored）多模型 AI 视频与图像 API 网关，覆盖 Seedance 2.6、Wan 3.0、MiniMax H3、Seedream 5.5 等 96+ 模型，提供 OpenAI 兼容接口，支持 USDT 或国际银行卡按量付费、无需国内实名，失败任务 100% 自动退款。通过赞助链接注册，首充满 $20 额外赠送 $3 额度。",
+      "category": "AI基础设施平台",
+      "fee": "付费（按量）",
+      "links": [
+        {
+          "label": "官网",
+          "url": "https://hotapi.ai/?ref=IKAIJUA&utm_source=github&utm_medium=sponsorship&utm_campaign=awesome-aitools"
         }
       ],
       "more": "",
@@ -7973,6 +8007,20 @@
       "featured": true
     },
     {
+      "name": "HotAPI",
+      "description": "Uncensored multi-model AI video and image API gateway with 96+ models, including Seedance 2.6, Wan 3.0, MiniMax H3, and Seedream 5.5. Offers OpenAI-compatible endpoints, pay-as-you-go billing by USDT or card, and automatic refunds for failed tasks. Sign up through the sponsor link for $3 bonus credits on a first top-up of $20 or more.",
+      "category": "Video Creation",
+      "fee": "Paid (pay as you go)",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://hotapi.ai/?ref=IKAIJUA&utm_source=github&utm_medium=sponsorship&utm_campaign=awesome-aitools"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
       "name": "Higgsfield",
       "description": "Multi-model AI video studio: one subscription fronts 15+ third-party frontier models (Seedance, Kling, Veo, Sora, Nano Banana, etc.) behind a unified credit wallet. Differentiated by 70+ deterministic cinematic camera-move presets, Soul ID cross-shot character consistency (trainable from 5+ photos), and an own Soul image model; aimed at marketers and social-content teams. More Info",
       "category": "Video Creation",
@@ -8293,6 +8341,20 @@
         {
           "label": "GitHub",
           "url": "https://github.com/mrbizarro/Phosphene"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "HotAPI",
+      "description": "Uncensored multi-model AI video and image API gateway with 96+ models, including Seedance 2.6, Wan 3.0, MiniMax H3, and Seedream 5.5. Offers OpenAI-compatible endpoints, pay-as-you-go billing by USDT or card, and automatic refunds for failed tasks. Sign up through the sponsor link for $3 bonus credits on a first top-up of $20 or more.",
+      "category": "AI Infrastructure Platform",
+      "fee": "Paid (pay as you go)",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://hotapi.ai/?ref=IKAIJUA&utm_source=github&utm_medium=sponsorship&utm_campaign=awesome-aitools"
         }
       ],
       "more": "",
