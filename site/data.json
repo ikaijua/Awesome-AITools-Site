@@ -7,7 +7,13 @@
     "files": {
       "zh": "README-CN.md",
       "en": "README.md"
-    }
+    },
+    "overrides": [
+      {
+        "name": "HotAPI",
+        "sourceCommit": "8a90fa9143d0d112168cd0c8fe983b66805d8034"
+      }
+    ]
   },
   "zh": [
     {
@@ -3557,6 +3563,20 @@
         {
           "label": "GitHub",
           "url": "https://github.com/mrbizarro/Phosphene"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "HotAPI",
+      "description": "多模型 AI 视频与图像 API 网关，提供 OpenAI 兼容接口和按量付费。",
+      "category": "AI基础设施平台",
+      "fee": "付费（按量）",
+      "links": [
+        {
+          "label": "官网",
+          "url": "https://hotapi.ai/?ref=IKAIJUA&utm_source=github&utm_medium=sponsorship&utm_campaign=awesome-aitools"
         }
       ],
       "more": "",
@@ -8293,6 +8313,20 @@
         {
           "label": "GitHub",
           "url": "https://github.com/mrbizarro/Phosphene"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "HotAPI",
+      "description": "Multi-model AI video and image API gateway with OpenAI-compatible endpoints and pay-as-you-go billing.",
+      "category": "AI Infrastructure Platform",
+      "fee": "Paid (pay as you go)",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://hotapi.ai/?ref=IKAIJUA&utm_source=github&utm_medium=sponsorship&utm_campaign=awesome-aitools"
         }
       ],
       "more": "",
