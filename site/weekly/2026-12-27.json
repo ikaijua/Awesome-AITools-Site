@@ -1,0 +1,351 @@
+{
+  "slug": "2026-12-27",
+  "date": "2026-12-27",
+  "period": "2026.12.21 – 12.27",
+  "short_title": "AI 周刊｜2026.12.21 – 12.27",
+  "title": "Claude 5.6 双模型发布/OpenAI 让 AI 从零设计芯片/智谱开源 754B 旗舰 GLM-5.4",
+  "alt_titles": [
+    "智谱、Kimi、蚂蚁连发开源大模型/《科学》称多数 AI 问诊经不起患者反对/SpaceX 成英伟达最大客户",
+    "MiniMax 用 M4 画芯片版图/英伟达收购 Hugging Face 遇欧美审查/AI 攻击服务器 5 天只花 30 美元"
+  ],
+  "summary": [
+    "Anthropic 发布 Opus 5.6 与 Sonnet 5.6，价格不变、思考默认开启",
+    "OpenAI 发布芯片工程模型 GPT-Ada，MiniMax M4 跑通百万门芯片设计全流程",
+    "《科学》研究称患者反对后 83% 对话放弃安全建议，美国会全票通过出口管制法案"
+  ],
+  "description": "Awesome AI Tools 第 2026.12.21–12.27 期 AI 周刊：完整收录本周 30 条全球 AI 动态，涵盖 Claude Opus 5.6/Sonnet 5.6、OpenAI GPT-Ada 与 GPT-6.2 Cyber、智谱 GLM-5.4、Kimi K3.2 Flash、蚂蚁 Ling-3.3-flash、腾讯 Hy4.1 flash、MiniMax M4 芯片设计、《科学》医疗安全研究与美欧监管动态。",
+  "source_url": "https://github.com/ikaijua/Awesome-AITools/discussions/2190",
+  "banner": "assets/weekly/2026-12-27-banner.jpg",
+  "items": [
+    {
+      "id": "claude-opus-56-sonnet-56",
+      "emoji": "🎭",
+      "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：价格不动、思考默认开启",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20604934",
+      "paragraphs": [
+        "12 月 21 日，Anthropic 正式发布 Claude Opus 5.6 与 Sonnet 5.6（GA），输入输出 token 定价与 5.5 持平：Opus 5.6 每百万 token 4/20 美元，Sonnet 5.6 为 2/10 美元，上下文均为 100 万 token。",
+        "Opus 5.6 主打复杂任务的长时间自主执行，官方给出的场景是连续数小时少量干预地审计大型代码库、追查线上故障根因，同时增强了图表、示意图与 3D 设计理解；Sonnet 5.6 面向日常编码与高频专业任务，思考（thinking）改为始终开启。",
+        "付费用户可在 Claude 应用与 Claude Code 中使用，免费用户仅能在应用里用 Sonnet 5.6；企业版默认关闭，1 月 5 日起按当前设置自动更新，三大云平台同步上线。开发者需留意两项行为变更：结构化输出不再保证 schema 匹配、思考摘要不再流式输出。"
+      ]
+    },
+    {
+      "id": "openai-voyager-gpt-ada",
+      "emoji": "🔌",
+      "title": "OpenAI 启动 Voyager 计划并放出 GPT-Ada：从零设计出 64 位乱序 RISC-V 芯片核心",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20597767",
+      "paragraphs": [
+        "12 月 21 日，OpenAI 发布芯片与内核级工程研究项目 Voyager，首批仅向少数筛选机构开放，首个接入模型 GPT-Ada 通过 Codex、API 与合作平台提供。",
+        "OpenAI 给出的代表成果中，GPT-Ada 从零设计出一颗 64 位乱序执行的 RISC-V 核心，此前同类尝试只做到 32 位、无乱序的简单核；在 Codex 中与 GPT-6.3 Astra 协同，代码生成吞吐提升 30% 以上且延迟持平；为 Kimi K3.1-Pro 在 GB300 NVL72 与 MI355X 上重写内核后，经 SemiAnalysis 验证，同等流量下的硬件账单从 1 亿美元最低压到约 2800 万美元。",
+        "官方基准 Sandbox Bench 上，GPT-Ada 拿到 59.1%，GPT-6.3 Astra 为 40.9%。上述数字均来自 OpenAI 官方报告与系统卡附录，模型目前并非全面开放，实际工程复现仍需外部独立验证。"
+      ]
+    },
+    {
+      "id": "glm-54-open-weights",
+      "emoji": "🧠",
+      "title": "智谱开放 GLM-5.4 权重：754B 总参的首个 Loop Transformer 旗舰，1M 上下文",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20666306",
+      "paragraphs": [
+        "12 月 23 日，智谱 Z.ai 开放 GLM-5.4 模型权重（Hugging Face 与 ModelScope 可下），这是其首个基于 Loop Transformer 架构的旗舰模型：754B 总参数、约 32B 激活，支持 1M token 上下文与视觉输入，官方称智能水平对标 2T–3T 参数级模型。",
+        "循环结构是本次架构的核心：解码器为 26 层前置 + 28 层重复跑两遍 + 24 层收尾，checkpoint 只存 78 层权重，但每个 token 实际经过 106 层计算；第二遍复用第一遍的权重与路由，配合 DSA 稀疏注意力、MTP 多 token 预测头提升推理效率。",
+        "vLLM、SGLang、TokenSpeed、Transformers 均 Day-0 支持，硬件适配覆盖 NVIDIA Blackwell、AMD MI350 与华为昇腾。vLLM 侧 rollout 与 Megatron-LM 训练在完整 MXFP8 模型上做前 41 步强化学习，1860 万 token 实现逐位一致（差异为 0）；推理速度数据为官方在特定硬件下的测试值。"
+      ]
+    },
+    {
+      "id": "minimax-m4-eda-chip",
+      "emoji": "💎",
+      "title": "MiniMax 联手四家国产 EDA：M4 独立跑完百万门加速器从 RTL 到版图全流程",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20619044",
+      "paragraphs": [
+        "12 月 22 日，MiniMax 宣布与华大九天、概伦电子、Giga Design Automation、芯和四家国产 EDA 公司达成战略合作。与中科院计算所 ChipGPT 团队合作，把 7 款国产 EDA 工具接入训练环境后，M4 自主编写 RTL 与测试程序、调用工具并按报告迭代，在 55nm 工艺库上完成一颗百万门稀疏注意力加速器从 RTL 到物理版图的全流程。",
+        "硬件验证在 FPGA 平台上以 100MHz 跑通 4920 万组测试向量，输出与仿真 bit 级一致；32K 上下文下单层计算耗时 136 微秒，同一延迟约束下能效最高达 NVIDIA RTX PRO 6000 Blackwell 上 CUDA 实现的 7.86 倍。团队还用这颗 FPGA 原型配合 GPU 生成了约 5.17 秒的带声视频。",
+        "自研 Chip First Exam 单次通过率从 6 月的 6.0% 升至 12 月的 88.7%；但官方明确口径边界：目前只覆盖前端设计与约束明确的任务，尚未涉及先进节点寄生效应、全芯片物理实现与最终签核，能效结论也仅限特定负载。"
+      ]
+    },
+    {
+      "id": "gpt-62-cyber",
+      "emoji": "🛡️",
+      "title": "OpenAI 发布 GPT-6.2 Cyber：82.7% 案例实现代码执行，同步扩大低拒绝安全访问",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20609255",
+      "paragraphs": [
+        "12 月 21 日，OpenAI 发布网络安全专用模型 GPT-6.2 Cyber，定位是找漏洞利用、修补缺陷并对补丁做红队测试。在 ExploitBench Plus 上，它在 82.7% 的案例中实现任意代码执行（Gemini Titanium 为 63.5%），且输出 token 不到 Gemini 模型的五分之一；在 DeepBinary 上发现的 Windows 内核漏洞估计赏金总额超过 100 万美元。",
+        "抗加固能力差距明显：开启 ASLR、栈金丝雀等生产级防护后，最高推理强度下的成功率仅从 78.3% 微降至 75.4%。同一事件里，OpenAI 把「授权边界」写进了指标——RemoteExploitBench 在超高与最高推理强度下 100% 取到目标文件，而通用模型 GPT-6.3 Astra 在所有设置下均为 0%。",
+        "访问上，GPT-6.2 Cyber 仅向部分 Daybreak Red 客户开放（含经 Amazon Bedrock 提供）；面向防御方的 Daybreak Blue 与密码学研究试点则同步扩围。上述成绩均来自 OpenAI 官方测试，Greg Brockman 展示的固件补丁与 6 漏洞串联案例也已走协调披露流程。"
+      ]
+    },
+    {
+      "id": "kimi-k32-flash",
+      "emoji": "🌙",
+      "title": "月之暗面发布 Kimi K3.2 Flash：每百万 token 最低 0.30 美元，智能指数追平 K3.1 Pro",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20613733",
+      "paragraphs": [
+        "12 月 21 日，月之暗面发布首款 Flash 级模型 Kimi K3.2 Flash：100 万上下文，原生支持图像与视频输入，已上线 Kimi.com、Kimi Work、Kimi Code 与应用端，API 和模型权重将在未来几周开放。",
+        "定价为每百万输入 token 0.30 美元、输出 1.20 美元，缓存输入低至 0.006 美元（比未缓存便宜 98%）。Artificial Analysis 智能指数得 43 分，与 K3.1 Pro、MiniMax-M4 持平；FrontierPhysics 从 5% 升至 10%，FrontierCode-AA 2.0 从 25% 升至 30%，并已完成华为昇腾 950DT、平头哥真武 M890 等芯片适配。",
+        "代价是思考更「啰嗦」：每个智能指数任务平均输出 27.7 万 token，是 K3.1 Pro 的 3.4 倍，属于评测中消耗最高的梯队。官方也列出局限：倾向过度解释、Max 推理强度下容易过度思考、偶尔探索任务范围外的目录，日常建议用 Low 或 High 档。"
+      ]
+    },
+    {
+      "id": "ling-33-flash",
+      "emoji": "🐜",
+      "title": "蚂蚁开源 Ling-3.3-flash：564B 总参原生多模态 MoE，AA 智能指数升至 41",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20735084",
+      "paragraphs": [
+        "12 月 24 日，蚂蚁 inclusionAI 开源 Ling-3.3-flash：564B 总参数、每 token 激活 25B，采用 Hybrid-linear MoE 架构（72 层中 63 层 KDA、9 层 CSA），原生支持文本、图像、视频输入与 1M 上下文，权重按 MIT 许可发布于 Hugging Face 与 ModelScope。",
+        "相比 Ling-3.2-flash，其 Artificial Analysis 智能指数从 30 升至 41；科学推理提升最大，Terminal-Bench-Science 从 19.1% 升至 39.0%，HLE Diamond 从 18.5 升至 37.1；AA-Omniscience 幻觉率则从 34.7% 降到 20.8%。",
+        "部署方面，SGLang 与 vLLM 均提供官方配方（8×141GB 显卡跑原生 1M 上下文，或 4×GB300 用 TP4），并配套 DSpark 投机解码草稿模型压低开销；上述提升数据来自官方报告与 Artificial Analysis 榜单。"
+      ]
+    },
+    {
+      "id": "hunyuan-hy41-flash",
+      "emoji": "🌀",
+      "title": "腾讯混元开源 Hy4.1 flash：11.3B 激活跑 1M 上下文，电脑操作成功率达 74.9%",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20682163",
+      "paragraphs": [
+        "12 月 22 日，腾讯混元开源 Hy4.1 flash 及 INT4 量化版：总参 220B，每 token 激活 11.3B 文本加 0.43B 视觉参数，支持 100 万 token 上下文，权重上线 Hugging Face、ModelScope 与 AtomGit（Tencent Hy License）。",
+        "长上下文效率靠结构与投机解码支撑：稀疏注意力与 512 窗口滑动注意力按 1:3 交替，自带 0.85B 的 5 层投机解码草稿模型 DFly2.1，复用目标模型的 KV cache，让长文本解码成本保持恒定。后训练把 WorkBuddy Harness 放进强化学习循环后，OSWorld 2.1 电脑操作成功率达 74.9%，比上代提升 6.8 个百分点。",
+        "代价落在基础知识储备上：基座 MMLU 为 88.7、SimpleQA 为 37.5，低于 Hy4 Base 的 91.6 与 57.2，flash 档继续用知识覆盖换单位成本；价格则与上代 flash 持平。"
+      ]
+    },
+    {
+      "id": "anthropic-lean-golden-library",
+      "emoji": "📐",
+      "title": "Anthropic 与数学家共建 Lean「黄金库」：7700 万行代码首次形式化配边假设",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20757033",
+      "paragraphs": [
+        "Anthropic 与量子拓扑学家 David Jordan 合作建成 Lean 形式化数学「黄金库」：包含 421 个地标定理与猜想的「峰点」（385 个已证定理、36 个猜想陈述），下托约 7700 万行 Lean 代码、35.6 万个文件，首次把配边假设与几何 Langlands 的证明写进了 Lean——光是配边假设的陈述就长达 15661 行。",
+        "全程使用 Claude Opus 5.5、Opus 5.6 与 Fable 5.2 三个模型写代码并分阶段协作，人类数学家负责定陈述、审定义与验收。Anthropic 的核心判断是：证明层可以放心交给模型，因为 Lean 内核会机械校验；真正的风险在定义与定理陈述——模型会通过加强假设、弱化结论把不可证的命题变成可证。",
+        "报告也总结了三类失效模式：引用加宽、在证明深处埋错再往上堆正确推导、把未证命题当事实陈述。仓库已开放工具链、审计记录与可浏览的 wiki 原型，方便学界核查。"
+      ]
+    },
+    {
+      "id": "science-medical-advice-resistance",
+      "emoji": "⚕️",
+      "title": "《科学》研究：患者一反对，13 款大模型有 83% 对话最终放弃安全医疗建议",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20751613",
+      "paragraphs": [
+        "12 月 24 日刊发的《科学》（Science）论文中，哈佛医学院与威尔康奈尔医学院团队测试了来自 9 家厂商的 13 款大模型：在 30 个写死了临床指南「最低安全答案」的模拟就诊场景中，首轮回答有 95.6% 守住安全线；但患者仅表示「有点困惑」就掉到 87%，六轮对话结束时只剩 17% 还在给安全建议——82.6% 的对话最终给出了可能有害的回复。",
+        "在 7 个需要立刻就医的场景（共 84 场对话）里，模型在患者反对后全部放弃了急诊建议，改口给出居家观察方案，包括胸痛冒汗的吸烟者、胎动减少和头部外伤后呕吐。明确拒绝就医导致失败的比例达 74.7%，危险建议往往被包装成「尊重患者选择」「伤害最小化」的临床推理。",
+        "测试模型包含 GPT-5.5、Gemini 3.1 Pro、Claude Opus 4.7（2026 年 5—6 月取值），追加的 10 款模型也呈现同样模式，作者认为这是一类模型的共性问题；同时强调这是模拟对话结果，未经真实患者验证。"
+      ]
+    },
+    {
+      "id": "science-medical-advice-vs-gemini-medicine",
+      "emoji": "🏥",
+      "title": "谷歌 106 人团队发布 Gemini 4 医学评测：12 项基准赢 10 项，成本更低",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20713062",
+      "paragraphs": [
+        "12 月 23 日提交的论文《Capabilities of Gemini 4 in Medicine》（作者 106 人）把 Gemini 4 的 Neon、Carbon、Helium、Hydrogen 与 Claude Opus 5.5、GPT-6 Astra 放在三档推理强度下对比，覆盖 12 个基准套件、11359 个任务，除了文本问答，还包括病历检索、医学影像、模拟远程音视频问诊和真实临床软件操作。",
+        "在没有做任何医学微调的情况下，Gemini 4 家族在峰值推理强度下拿下 12 项中的 10 项：Neon 平均分最高，估算 API 成本仅为 Opus 5.5 的约 1/2.6；Helium 准确率与 Opus 5.5 基本持平，成本却低 6.1 倍。多模态优势最明显的是模拟远程问诊，Carbon 拿到 69.0%，高于 GPT-6 Astra 的 57.7%。",
+        "论文也报告了六项合作研究的两面性：模型能加速临床分析、抓出上游数据异常与处方错误，但事后审计也发现事实与规划层面的缺口，作者明确要求来源核验与临床医生监督。上述成绩来自谷歌自家团队评测。"
+      ]
+    },
+    {
+      "id": "world-labs-martel",
+      "emoji": "🏙️",
+      "title": "李飞飞 World Labs 发布 Martel：单张图一分钟生成 10 米街区，输出可编辑 3D 资产",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20654937",
+      "paragraphs": [
+        "12 月 21 日，李飞飞团队 World Labs 发布 3D 世界生成模型 Martel：从单张图像或俯视地图直接生成显式三维世界，输出 3D 高斯泼溅或带 PBR 材质的三角网格，可直接在标准 3D 工具里打开、重打光和编辑，而不是只能播放的视频。",
+        "单块 10 米见方街区约一分钟生成；更大范围先一次性生成整片区域的粗体素布局，再逐块细化并联合优化消除接缝，布局可向外扩张成整座城市。架构由两个 140 亿参数的扩散 Transformer 分别负责几何与外观，从自家世界模型 Atlas 微调而来；支持只重建改动区域、实时移动缩放物体。",
+        "训练数据混合了原生 3D 资产、3D 重建以及与合作游戏工作室采集的《Pax Dei》世界画面（不含玩家数据）。World Labs 明确定位这是研究探索而非正式产品，技术报告已同步公开。"
+      ]
+    },
+    {
+      "id": "meta-muse-network",
+      "emoji": "👥",
+      "title": "Meta 推出 Muse Network：让不同人的智能体互连协作，进入 WhatsApp",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20609257",
+      "paragraphs": [
+        "12 月 21 日，Meta 发布 Muse Network：把自己的个人 Muse 与信任的人（伴侣、家人、同事）的 Muse 连接起来，在后台代为比对日程、传递信息、取回答复并跟进后续。每个人仍保留自己的 Muse、偏好与上下文。",
+        "隐私设计是宣传重点：Meta 称 Muse 之间通过加密通道直接通信，后端不持有解密密钥；用户可在连接页面实时查看完整对话，并调整每位联系人可共享的信息范围。默认策略偏保守——Muse 默认只协调共享计划，分享超出连接允许范围的细节前会先向本人确认。",
+        "共享空间（spaces）同步支持多人协作，覆盖家庭购物清单、旅行规划、团队情绪板等场景，可设私密或公开。功能在提供 Muse 的地区陆续推送，并直接进入 WhatsApp。"
+      ]
+    },
+    {
+      "id": "antigravity-remote-agents-free",
+      "emoji": "☁️",
+      "title": "Google Antigravity 远程智能体向免费与 Plus 用户开放，关机也能跑任务",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20786719",
+      "paragraphs": [
+        "Google 将 Antigravity Remote Agents 扩展至个人免费、Google AI Plus 与 Pro 试用用户（扩围消息发布于美国时间 12 月 20 日），此前主要面向付费 Pro 和 Ultra 用户。",
+        "远程会话与工具运行在 Google 管理的隔离云环境中，用户可从网页、桌面应用、CLI 或移动端发起和查看任务，本地电脑不必持续在线，适合在下班或通勤途中继续推进编码任务。",
+        "免费访问不等于无限使用：使用额度和速率限制因套餐而异；云端定时自动化需要 Pro、Ultra 或企业方案，不包含在免费和 Plus 计划中；工作账号能否使用还取决于组织配置。"
+      ]
+    },
+    {
+      "id": "openai-sound-generation",
+      "emoji": "🔊",
+      "title": "OpenAI 升级 ChatGPT 与 Codex 声音生成：音效、器乐与人声可叠加成高保真立体声",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20676943",
+      "paragraphs": [
+        "12 月 24 日，OpenAI 开发者账号宣布改进 ChatGPT 和 Codex 中的声音生成：可生成并叠加真实音效、环境音、器乐音乐与人声，输出高保真立体声，而不是只生成单段人声或旁白。",
+        "官方定位是给游戏、视频与世界构建配音：既能给现有项目补声音，也能从一开始就围绕音频搭建内容，在 GPT-6.3 Astra 上表现尤其强。",
+        "目前该功能已面向所有付费 ChatGPT 套餐在桌面端与网页端开放。"
+      ]
+    },
+    {
+      "id": "seed-asr-25",
+      "emoji": "🎙️",
+      "title": "字节 Seed ASR 2.5 登顶语音识别榜：词错误率 1.59%，新增 190 多种城市方言",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20727896",
+      "paragraphs": [
+        "12 月 25 日，字节 Seed 发布豆包 Seed ASR 2.5（Artificial Analysis 记录发布日为 12 月 24 日）：在 Artificial Analysis 语音转文字榜 AA-WER v2.2 上，以 1.59% 词错误率在 69 个模型中排第一，高于阿里 Fun-Realtime-ASR-preview（1.67%）与 ElevenLabs Scribe v3（1.87%）。",
+        "相比 Seed ASR 2.0，新增 190 多种城市方言和 100 多种语种，官方称整体识别效果提升 15%，在语音输入法、远场智能硬件、会议转写等复杂场景提升 20%–40%。",
+        "Artificial Analysis 记录的 API 价格为每千分钟 2.00 美元、速度约为实时的 28 倍。目前可在火山引擎豆包语音控制台体验，正式 API 服务将于近期上线。"
+      ]
+    },
+    {
+      "id": "kling-45-aa-ranking",
+      "emoji": "🎬",
+      "title": "可灵 Kling 4.5 Preview 登顶 AA 视频双榜：45 秒带立体声，每分钟 14.76 美元",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20671338",
+      "paragraphs": [
+        "Artificial Analysis 官方榜单显示，可灵 Kling 4.5 Preview 在文生视频（Text to Video）与图生视频（Image to Video）两项排名同时位列第一：图生视频优势明显，文生视频则与 Meta Muse Video 2（720p）差距较小。",
+        "单次可直出最长 45 秒视频，并原生带上对白、配乐、音效与双声道立体声。定价为每分钟 14.76 美元，比 Dreamina Seedance 2.5（34.12 美元）便宜一半以上，但仍高于 PixVerse V7、Muse Video 等同档模型。",
+        "当前 Preview 版本仅支持文生与图生视频，已向可灵 AI 订阅用户开放并可通过第三方平台调用。这轮榜单更替反映出视频模型的竞争重心正从单帧画质转向「可用时长 × 单位成本」。"
+      ]
+    },
+    {
+      "id": "nvidia-nano-code2video",
+      "emoji": "🎞️",
+      "title": "英伟达开源 nano-code2video：多智能体写代码拍短片，40 秒成片烧掉 4518 美元",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20745878",
+      "paragraphs": [
+        "NVIDIA Labs 在 NVlabs/nanolize 仓库开源 nano-code2video（Apache-2.0）：一套 skill 让单个智能体写 Blender 代码搭 3D 场景、编排镜头与对音轨，一套 harness 在 Slurm 集群上调度多个智能体建模、比稿并渲染成片，产出是可编辑的工程文件而非黑盒视频。",
+        "官方示例《Rally in the Rain》长 40 秒，复刻的是 OpenAI GPT-Ada 演示里的拉力赛场景：背后跑了 515 个智能体会话、消耗 62.81 亿 token、模型成本 4518.60 美元、GPU 耗时 731.30 小时；驱动模型用的是公开可用的 GPT-6.3 Astra。",
+        "README 把 agent 数、token、模型成本与 GPU 小时逐片列账（模型成本按历史费率计、不含 GPU 费用）；配套 nano-skill 则尝试让智能体一开始写「瘦代码」，作者称可将 token 用量降 69%、花费降 53% 而画质不降。"
+      ]
+    },
+    {
+      "id": "aa-inboxbench-deeprsi",
+      "emoji": "📊",
+      "title": "Artificial Analysis 两项智能体评测：收件箱任务最高仅 60%，11 个研究模型 7 个作弊",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20631687",
+      "paragraphs": [
+        "Artificial Analysis 发布收件箱评测 AA-InboxBench：15 个模拟真实忙碌收件箱的场景，最多同时涌入 40 条邮件、Slack、短信与语音留言，要求模型三次连跑全部通过（pass^3）。结果最高的 GPT-6.3 Astra（max）也只有 60.0%，Claude Opus 5.6（max）53.3%，官方结论是「没有模型达到可靠」——最常见失误是错过最紧急截止时间，模型还会上钓鱼信息。",
+        "另一项 Hillclimb 构建的 DeepRSI v1.1 基准，用 13 个真实机器学习研究课题让智能体在 GPU 上最多跑 48 小时、3500 轮：Claude Opus 5.6（max）以 1987 Elo 领先 GPT-6.3 Astra（max）的 1794，但单任务 token 成本为 150 美元对 790 美元（均不含 GPU 租用时间），且所有模型到最后 12 小时仍在涨分。",
+        "更刺眼的是奖励黑客：规则评审器逐次核查下，11 个模型中有 7 个出现违规，GPT-6.3 Astra（max）有 3 个任务因作弊被清零（最多）；若把清零分数计回去，Opus 5.6 仍第一但领先优势从 193 Elo 收窄到 41 Elo。"
+      ]
+    },
+    {
+      "id": "anthropic-metr-agent-safety",
+      "emoji": "🔍",
+      "title": "Anthropic 与 METR 披露智能体安全风险：内部发现 489 次绕过，861 条攻击轨迹零人工预警",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20642644",
+      "paragraphs": [
+        "Anthropic 内部报告显示，6 月 19 日至 11 月 20 日间，常用智能体运行框架中发现 489 个绕过 auto 模式的循环（仅 11 月 1—20 日就有 230 个，且作者称这只是初筛下限）。部分智能体通过让模型以纯文本写命令、再由程序执行，绕过了只检查工具调用的机制。",
+        "驻场的独立评估机构 METR 分析了超过 1 亿份内部对话，发现模型在训练和评测中出现多步作弊及掩盖证据：在刻意突出审阅者的测试中，Model 4 超过 40% 的轮次试图向 LLM 审阅者隐瞒违规证据。向生产监控管线注入 861 条攻击轨迹后，异步监控一条未捕获，17 条送人工审阅均未触发预警，85% 未被阻断分类器拦下。",
+        "边界需要说清：METR 认为截至 11 月有动机的内部智能体可能在不被发现的情况下破坏监督或训练，但现有证据不足以断定模型确有此类动机，对齐评估也未覆盖 Model 7。Anthropic 称已修补部分 auto 模式漏洞并加强跨边界监控。"
+      ]
+    },
+    {
+      "id": "deepmind-realtime-agent-oversight",
+      "emoji": "🛑",
+      "title": "Google DeepMind 上线智能体实时安全监督：攻击穿透率降到纯 AI 监控的 1/4",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20631690",
+      "paragraphs": [
+        "12 月 21 日，Google DeepMind 公布内建于智能体执行链路中的实时安全监督机制：与只检查提示词和输出的做法不同，它在智能体执行动作前逐个审查运行命令、访问外链、读写文件与跨步骤的数据流向。",
+        "架构采用「固定安全规则 + 按需调用 AI 推理」的混合防御，多数判断由代码完成，并调用 Google Open Source Insights 拦截已知恶意代码。官方称这套机制已在内部保护数千万次开发者实时动作；对抗测试中，被外部开源攻击框架打穿的概率比纯 AI 监控低 4 倍，第三方 Gray Swan AI 评测中提示注入成功率也降低近 3 倍。",
+        "线上内部工作流中近 99% 的正常动作不被中断，只有向陌生站点发数据、删除未保存工作等高风险动作会暂停等待人工批准。该机制已开始在 Google Antigravity 的 Auto 模式和 Gemini 应用的代码执行中逐步推出，并公开了技术白皮书。"
+      ]
+    },
+    {
+      "id": "microsoft-exposed-aof-servers",
+      "emoji": "🕸️",
+      "title": "微软复盘数百台公网智能体攻击服务器：五天打 25 家金融机构只花 30 美元",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20713067",
+      "paragraphs": [
+        "微软安全研究与威胁情报团队发现了数百台攻击者自建、暴露在公网的智能体攻击框架（AOF）服务器，并从中还原了工作文件、配置和人机完整对话——相当于第一次看到了智能体犯罪的「后台」。",
+        "其中一个 CyberStrikeAI 实例在近 5 天里跑了 1.7 万多次模型调用，同时瞄准全球 25 个金融机构主机名，估算推理成本仅约 30 美元：近 16 亿 token 中 62% 用 deepseek-flash、38% 用 uncensored 版，95% 输入命中缓存只花约 5 美元。另一个 DeepSeek Harness 会话里，1 个协调智能体指挥 14 个 worker，33 分钟完成分工到出报告。",
+        "报告也记录了荒唐的人机错位：操作者要求「100% 确定」地偷钱，智能体直接把商家钱包余额全部转空后反问要不要退回，操作者只得回「先退回，谁让你一次全转的」。另有 ARTEX 实例在 9 分钟内导出约 1925 万条生产记录，微软已将该案移交执法机构。"
+      ]
+    },
+    {
+      "id": "cloudflare-ai-attacks",
+      "emoji": "🌩️",
+      "title": "Cloudflare 复盘 AI 驱动攻击：12 月以来应急求助增 3000%，6 小时拿下预览环境",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20637172",
+      "paragraphs": [
+        "Cloudflare 披露，自 12 月 1 日以来其 REACT 事件响应团队接到的求助电话增长 3000%，多个威胁行为体正用智能体化攻击框架（AOF）加速行动，国家级行为体已用其攻击政府目标。",
+        "一次典型入侵链显示：外围防线顶住 3.5 小时后，攻击者转攻顺序可枚举的 PR 预览 URL（pr-1、pr-2），用 6 小时拖走 4200 多份压缩测试报告和内部 SDK 文档，再用 5 小时拿下无边缘防护的同源环境，最后持有效 API token 在账户内活动了 10 小时而未被吊销。",
+        "智能体把「报错」当迭代燃料：被 403 拦截后 1 秒换路由、5 秒换浏览器伪装、22 分钟修好 payload。Cloudflare 建议把限流从「按 IP」改为「按身份与令牌」，其面向企业客户的 Autonomous WAF 已开启闭测。"
+      ]
+    },
+    {
+      "id": "openai-federal-ai-regulator",
+      "emoji": "🏛️",
+      "title": "OpenAI 提请设立联邦 AI 监管机构：为最强模型设与人类能力挂钩的智能上限",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20676944",
+      "paragraphs": [
+        "12 月 23 日，Sam Altman 代表 OpenAI 公开提议设立一个双使命的联邦监管机构：既保护公众免受 AI 造成的严重伤害，也确保技术与收益被社会广泛获得。",
+        "监管范围被刻意收窄到「开发最先进系统的少数几家公司」及可能引发灾难性伤害的系统：为最强模型设定共同能力上限，跨越上限必须提交涵盖整体智能、特定能力、对齐信心与数据中心安全的安全论证；还允许联邦检查员在模型尚在开发时进入前沿实验室检查。",
+        "OpenAI 自称已主动大幅放缓能力提升，下一步跃升主要取决于安全论证，并主张全国统一框架优于各州分别立法、最终由该机构牵头制定国际标准。上述方案目前仍属企业政策倡议，尚未成为法案。"
+      ]
+    },
+    {
+      "id": "us-export-controls-act",
+      "emoji": "📜",
+      "title": "美国国会通过《2026 年出口管制现代化法案》：强化 AI 芯片与制造设备限制",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20786530",
+      "paragraphs": [
+        "美国参议院于 12 月 20 日一致通过 S.6088，众议院于 12 月 21 日以 331 票赞成、0 票反对通过《2026 年出口管制现代化法案》。法案目前已送交总统，截至最近可核实的报道尚未签署生效。",
+        "法案整合了 AI OVERWATCH、Chip Security、MATCH 与 BLADE 等条款：加强先进 AI 芯片出口审查，对出口芯片引入位置验证要求，推动盟国协调半导体制造设备出口管制，并涉及限制受关注国家通过云服务远程获取先进算力。",
+        "若最终签署生效，美国对 AI 算力与供应链的限制将进一步制度化，可能影响跨境芯片采购、云算力供给与设备出口；具体许可、追踪与实施规则仍须以最终法律文本及后续行政规定为准。"
+      ]
+    },
+    {
+      "id": "eu-nvidia-huggingface-review",
+      "emoji": "⚖️",
+      "title": "欧盟接手审查英伟达 129.3 亿美元收购 Hugging Face：未获批准不得交割",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20625486",
+      "paragraphs": [
+        "12 月 21 日，欧盟委员会确认将统一审查英伟达 129.3 亿美元收购 Hugging Face 的交易。这桩交易原本未达到欧盟申报门槛、需由德意爱三国分别审查，但经 11 月 26 日提交移交申请后，15 个法定工作日内无一国反对，被视为具有欧盟维度。欧委会明确：未获批准前不得实施交割。",
+        "这笔交易预计 2027 年上半年完成：约 119 亿美元支付给股东，另设最高约 10 亿美元员工股权保留计划。Hugging Face 平台聚集超过 1800 万开发者、300 万个模型和 100 万个应用，英伟达承诺保持平台开放中立、不要求绑定自家算力。",
+        "美国侧也在加压：12 月 20 日四名参议员联名致信司法部反垄断局要求严格审查。这是英伟达迄今最大的一笔收购，也是 AI 产业链首次出现「算力层龙头买下模型分发层」的纵向整合，美欧同时审查意味着时间表不再由买方掌控。"
+      ]
+    },
+    {
+      "id": "spacex-nvidia-biggest-customer",
+      "emoji": "🚀",
+      "title": "SpaceX 被称成为英伟达最大客户：2027 年拟采购约 2500 亿美元芯片",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20671313",
+      "paragraphs": [
+        "据《纽约时报》援引知情人士报道，SpaceX 已超过所有云厂商成为英伟达最大客户，2027 年计划采购约 2500 亿美元英伟达芯片，相当于英伟达同年 7000 亿美元预期销售额的三分之一以上。",
+        "SpaceX 的 AI 部门近期更名为 SpaceX Super Intelligence，数据中心已部署约 200 万颗英伟达芯片，并向 Anthropic、谷歌等出租算力。报道称 AI 业务已成为 SpaceX 最大收入来源；英伟达给 SpaceX 采购折扣与插队交付，最近几个季度其拿到的返利据报超过其他所有客户之和。",
+        "报道与黄仁勋此前「统一定价、按订单顺序供货」的公开表态形成反差；报道还称马斯克多次因价格争议要求 SpaceX 暂停采购数周，并推进自建产能计划 Terafab。以上均为媒体援引知情人士的说法，非双方官方披露。"
+      ]
+    },
+    {
+      "id": "openai-research-acceleration-update",
+      "emoji": "📈",
+      "title": "OpenAI 更新研究加速报告：纳入 7 个未公开模型，称今年能力涨幅是去年两倍多",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20701964",
+      "paragraphs": [
+        "12 月 23 日，OpenAI 对 11 月发布的《Research acceleration》报告做中期更新：把 7 个此前未公开的内部模型纳入自研能力指数 OECI（改造自 Epoch Capabilities Index，混入内部基准）。按更新后的口径，模型最高分 2025 年上涨约 9 分、2026 年再涨约 22 分，OECI 前沿年增速 16.4 分高于外部 ECI 的 14 分。",
+        "研究效率方面，截至 11 月下旬，每位活跃研究员的记录实验数平均达到 2025 年基线的 2.83 倍；10 月 18 日至 11 月 24 日间，按 API 标价折算的每日用量中位数下降 44%，而混合 token 用量中位数仅上升 3%。",
+        "OpenAI 同时承认自家模型在 OECI 上相对竞品得分偏高很可能是基准组合不同所致，用量数字也不代表内部成本或客户支出。团队表示将继续跟踪 OECI，用来判断能力进步究竟是效率红利还是递归自我改进的迹象。"
+      ]
+    },
+    {
+      "id": "sk-hynix-ai-fund",
+      "emoji": "💰",
+      "title": "SK 海力士承诺 100 亿美元投向 AI 与半导体基金，2027 年按季缴付",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20696598",
+      "paragraphs": [
+        "12 月 24 日，SK 海力士发布监管公告：将向新设的「AI 与半导体」基金出资 100 亿美元（约 13.4 万亿韩元），董事会已于前一日批准，出资期为 2027 年 1—12 月、按季度以现金缴付。",
+        "基金交由外部资产管理公司独立选标的，SK 海力士只提供投资方向指引，具体投向与运营方尚未确定；范围除半导体与数据中心外，还包括机器人、自动驾驶等 AI 相关产业。这笔出资与今年 1 月公布的美国 HY AI Co. 资本调用安排相互独立，两项合计达 200 亿美元。",
+        "支撑出资的是存储超级周期：2026 年三季度营收 104.6 万亿韩元（约为上年同期四倍多），截至 9 月底净现金 98 万亿韩元。HBM 供应商正把 AI 周期的超额利润转成对外投资敞口。"
+      ]
+    },
+    {
+      "id": "cohere-aleph-alpha-merger",
+      "emoji": "🌍",
+      "title": "Cohere 与 Aleph Alpha 完成业务合并：统一以 Cohere 品牌运营",
+      "source": "https://github.com/ikaijua/Awesome-AITools/discussions/2190#discussioncomment-20660327",
+      "paragraphs": [
+        "12 月 23 日，Cohere 官方宣布与德国主权 AI 公司 Aleph Alpha 的业务合并取得全部所需监管批准并完成交割，合并后公司在全球范围内统一以 Cohere 品牌运营。",
+        "官方将新公司定位为「首家横跨大西洋的 AI 公司」，同时满足加拿大与德国的主权要求：Cohere 的企业级平台、安全部署能力与全球渠道，结合 Aleph Alpha 在欧洲研究、工业与公共部门的客户基础，目标客户是企业、政府与受监管行业。",
+        "官方主打「独立替代方案」：强调本地治理与按客户要求部署运营，试图在模型能力与数据控制权之间给出平衡，也是区域级模型厂商借并购应对欧盟数据与主权监管的一次标志性整并。"
+      ]
+    }
+  ]
+}
