@@ -1,9 +1,9 @@
 {
   "meta": {
     "repository": "https://github.com/ikaijua/Awesome-AITools",
-    "commit": "da0ad5b7951b26004554e9d359059fccca2d70c9",
-    "committedAt": "2026-12-19T08:34:30Z",
-    "updatedAt": "2026-12-19",
+    "commit": "1e4872169538de87b18a42bec808dc659eb5b12b",
+    "committedAt": "2026-12-27T09:08:45Z",
+    "updatedAt": "2026-12-27",
     "files": {
       "zh": "README-CN.md",
       "en": "README.md"
@@ -34,17 +34,13 @@
     },
     {
       "name": "豆包",
-      "description": "字节跳动的 AI 助手，当前旗舰：Doubao-Seed-2.1 Pro（Pro 最新快照 260915）；滚动迭代的最强版本为 Doubao-Seed-Evolving（用户无感迁移）。核心差异： 字节生态入口 + 多模态交互 —— 集成搜索、语音、音乐等能力； 2026-08 推出办公 Agent「豆包工作」：虚拟桌面操作电脑、飞书上下文打通、200+ 技能与连接器、多 Agents 并行协作，可做文字转语音（TTS）：讲稿、文档能直接转成配音，做 PPT / 视频时自动合成旁白。在桌面端下载并登录豆包工作，即可免费领取 30 天订阅权益。更多介绍",
+      "description": "字节跳动的 AI 助手，支持对话、写作、联网搜索和多模态交互。办公 Agent 豆包工作可制作文档、表格和演示文稿，操作虚拟桌面和浏览器（Computer Use），并支持飞书协作及选择豆包、Kimi、GLM、DeepSeek 等供应商的模型；可用模型与额度以产品界面为准。更多介绍",
       "category": "AI 助手与专有模型",
-      "fee": "免费",
+      "fee": "免费/付费",
       "links": [
         {
           "label": "URL",
           "url": "https://www.doubao.com/"
-        },
-        {
-          "label": "API",
-          "url": "https://www.volcengine.com/product/ark"
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/944",
@@ -52,7 +48,7 @@
     },
     {
       "name": "Claude",
-      "description": "Anthropic 的 AI 助手，当前公开旗舰：Claude Fable 5.2，用来处理高难编程与知识工作；Opus 5.5 作为日常主力，Sonnet、Haiku 兼顾速度与成本。 核心优势： 1. 旗舰模型当前位列 Artificial Analysis 智能指数第一（Fable 5.2，max 档），复杂编程与专业知识工作表现突出。 2. Claude Code 面向整个代码库完成修改、测试和排错，适合需要多步推进的开发任务。 3. Cowork 可结合本地文件与已连接应用，交付带公式的表格、报告和演示文稿。 4. Skills、连接器与子代理可组合成可复用的专业工作流，适合持续处理团队任务。 更多介绍",
+      "description": "Anthropic 的 AI 助手，擅长编程与知识工作。Fable 5.2 面向高难技术任务，Opus 5.6 适合日常复杂工作，Sonnet 5.6 和 Haiku 兼顾速度与成本。Claude Code 可修改、测试和排查代码；Cowork 可结合本地文件与已连接应用制作文档、表格和演示文稿。Skills、连接器和子代理支持可复用工作流。Claude 订阅与 API 用量分别计费。 更多介绍",
       "category": "AI 助手与专有模型",
       "fee": "免费/付费",
       "links": [
@@ -70,7 +66,7 @@
     },
     {
       "name": "Gemini",
-      "description": "Google 的 AI 助手，当前最强模型：Gemini 4 Carbon，负责最深度的长程推理；Gemini 4 Neon 以更高效率处理复杂编程与知识工作，Gemini 4 Hydrogen 侧重快速响应与日常智能体任务。 核心优势： 1. 原生多模态理解，可结合文本、图像、音频和视频分析问题。 2. 与 Google 生态深度整合，可在授权后结合 Gmail、Drive 与 Calendar 处理邮件、资料和日程。 3. 长上下文适合集中分析长文档、代码和视频资料（最高 100 万 token），客户端额度依套餐而定。 4. 结合 Google 搜索与 Deep Research，适合从多源检索、资料整理推进到研究报告。 更多介绍",
+      "description": "Google 的多模态 AI 助手，可处理文本、图像、音频和视频。Carbon 面向高难长程任务，Neon 侧重高效编程与知识工作，Helium 适合快速日常及智能体任务。授权后可连接 Gmail、Drive 和 Calendar；Deep Research 汇总多源资料生成报告，Gemini agent 可在支持的地区处理多步骤任务。符合条件的套餐上下文窗口最高 100 万 token；功能和额度因模式、账号及地区而异。 更多介绍",
       "category": "AI 助手与专有模型",
       "fee": "免费/付费",
       "links": [
@@ -87,44 +83,8 @@
       "featured": true
     },
     {
-      "name": "通义千问",
-      "description": "阿里云的 AI 助手，当前旗舰 Qwen4-Max 面向复杂编程、知识工作与智能体任务。核心优势： 结合文本、图片和视频理解处理资料，并通过联网搜索与工具调用推进任务；模型支持最高 100 万 token 上下文。API 接入与额度以阿里云百炼文档为准；托管旗舰与开放权重模型（如 Qwen4-35B-A3B）需分别看待。 更多介绍",
-      "category": "AI 助手与专有模型",
-      "fee": "免费/付费",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://chat.qwen.ai/"
-        },
-        {
-          "label": "API",
-          "url": "https://bailian.console.aliyun.com/"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1656",
-      "featured": false
-    },
-    {
-      "name": "腾讯元宝",
-      "description": "腾讯的 AI 助手，当前最强模型：混元 Hy4（正式版已开源，770B 参数，1M 上下文，原生视觉理解与电脑操作）。核心差异： 混元 + DeepSeek 双模型可切换；依托腾讯生态，适合中文搜索和内容创作。",
-      "category": "AI 助手与专有模型",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "腾讯元宝智能助手",
-          "url": "https://hunyuan.tencent.com/bot"
-        },
-        {
-          "label": "混元 AI Studio",
-          "url": "https://hunyuan.tencent.com/"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "DeepSeek",
-      "description": "DeepSeek 的 AI 助手，网页端、App 和 API 已更新为 DeepSeek-V4.1-Flash-1214。主打低成本推理、编程与智能体任务，支持原生多模态理解、并行工具调用与电脑操作，模型权重采用 MIT 许可。此次更新重点提升长程编程与任务执行效率；模型价格与 deepseek-flash 调用名不变。评测提升来自官方披露，实际表现取决于任务及运行框架。",
+      "description": "DeepSeek 的 AI 助手，支持推理、编程、联网搜索和文件分析。网页、App 与 API 已更新至 DeepSeek-V4.1-Flash-1214；模型支持多模态理解和工具调用，电脑操作需配合执行框架与授权。开放权重采用 MIT 许可；网页及 App 与 API 的功能和费用以各自产品说明为准。",
       "category": "AI 助手与专有模型",
       "fee": "免费/付费",
       "links": [
@@ -142,12 +102,12 @@
     },
     {
       "name": "月之暗面的 Kimi Chat",
-      "description": "Moonshot AI 的 AI 助手，当前旗舰：Kimi K3.1 Pro，用来处理长资料、复杂编程与财务研究；另有 Highspeed 高速版。 核心优势： 1. 长资料分析：模型支持最高 100 万 token 上下文，适合结合多份文档和代码梳理问题；客户端额度依套餐而定。 2. 项目编程：通过 Kimi Code 从修改现有代码推进到完整项目开发，也能结合游戏引擎制作交互作品。 3. 财务研究：可跨财报核对数据、追溯来源并建立财务模型，适合把资料整理推进到分析工作簿。 4. 3D 创作：3D Make 可将文字、草图或参考图转为模型，支持在线预览、编辑及导出用于 3D 打印。 更多介绍",
+      "description": "Moonshot AI 的 AI 助手，适合长文档分析、编程与研究。Kimi K3.1 Pro 面向复杂任务，K3.2 Flash 侧重快速、低成本的日常任务；模型支持长上下文及多模态输入。Kimi Code 可辅助项目开发，3D Make 支持模型创作；功能及模型可用性依产品和套餐而异。 更多介绍",
       "category": "AI 助手与专有模型",
       "fee": "免费/付费",
       "links": [
         {
-          "label": "kimi",
+          "label": "Kimi",
           "url": "https://kimi.moonshot.cn/"
         },
         {
@@ -156,6 +116,38 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1413",
+      "featured": false
+    },
+    {
+      "name": "通义千问",
+      "description": "阿里云的 AI 助手，支持问答、写作、联网搜索及多模态资料处理。Qwen4-Max 面向编程、知识工作和智能体任务，模型支持图像与视频理解及最高 100 万 token 上下文；应用功能、额度与百炼 API 服务分别以对应产品为准。 更多介绍",
+      "category": "AI 助手与专有模型",
+      "fee": "免费/付费",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://chat.qwen.ai/"
+        },
+        {
+          "label": "API",
+          "url": "https://bailian.console.aliyun.com/"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1656",
+      "featured": false
+    },
+    {
+      "name": "腾讯元宝",
+      "description": "腾讯的 AI 助手，提供问答、搜索、写作和文档处理，并结合腾讯内容生态。支持混元和 DeepSeek 模型；混元 Hy4 与 Hy4 flash 已接入元宝，具体模型和功能以客户端为准。",
+      "category": "AI 助手与专有模型",
+      "fee": "免费",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://yuanbao.tencent.com/"
+        }
+      ],
+      "more": "",
       "featured": false
     },
     {
@@ -214,41 +206,45 @@
     },
     {
       "name": "Meta Muse",
-      "description": "🌱 Meta 的个人 AI 智能体，可代办差旅、购物、表单和邮件日历任务，在隔离虚拟机中执行，敏感操作需用户确认。Muse Wonder 计划优先向 Muse 订阅用户推出；开发者已可通过 Meta Model API、Muse Code 使用 Wonder，Wonder Full 则面向 Muse Code 订阅用户。服务按地区向成年人开放，提供免费和付费方案，具体可用范围以官网为准。 更多介绍",
+      "description": "🌱 Meta 的个人 AI 智能体，可代办差旅、购物、表单和邮件日历任务，在隔离虚拟机中执行，敏感操作需用户确认。Muse Wonder 计划优先向 Muse 订阅用户推出；开发者已可通过 Meta Model API、Muse Code 使用 Wonder，Wonder Full 则面向 Muse Code 订阅用户。Muse Ember 1.1 是面向高频编程和智能体子任务的低成本模型，可通过 Meta Model API 和 Muse Code 使用；API 按量付费，第三方提供限额免费入口。服务可用范围因地区及产品而异。 更多介绍",
       "category": "AI 助手与专有模型",
       "fee": "免费/付费",
       "links": [
         {
           "label": "URL",
           "url": "https://muse.ai/"
+        },
+        {
+          "label": "API",
+          "url": "https://dev.meta.ai/docs/muse-ember"
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1010",
       "featured": false
     },
     {
-      "name": "Kimi K3.1",
-      "description": "月之暗面旗舰开源权重模型，3 万亿参数级（2.8T 总参数 / 1040 亿激活）开放权重，100 万 token 上下文、原生多模态，强化编程、3D 与金融能力。Modified MIT 许可。 更多介绍",
+      "name": "Qwen 开放权重模型系列",
+      "description": "阿里云的开放权重 LLM/VLM 系列，覆盖编程、多语言及智能体任务。Qwen4-35B-A3B 支持多模态和 100 万 token 上下文，采用 Apache 2.0；Qwen3.8-Flash-Next 使用 Qwen Community License，许可因型号而异。",
       "category": "开源大语言模型",
-      "fee": "免费",
+      "fee": "权重免费 / 托管 API 付费",
       "links": [
         {
-          "label": "Kimi",
-          "url": "https://kimi.moonshot.cn/"
+          "label": "Qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
-          "label": "Hugging Face",
-          "url": "https://huggingface.co/moonshotai/Kimi-K3"
+          "label": "Qwen3.8-Flash-Next",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
         }
       ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1110",
+      "more": "",
       "featured": true
     },
     {
-      "name": "DeepSeek 模型系列",
-      "description": "DeepSeek 面向推理、编程和智能体任务的开放权重模型系列。当前 V4 系列采用 MIT 许可，支持商用与自部署；V4.1-Flash-1214 支持原生多模态理解、100 万 token 上下文，强化长程编程、并行工具调用与电脑操作，另有 V4-Pro。历史版本 R1（推理）和 V3（通用 MoE）保留供研究及既有部署使用。 更多介绍",
+      "name": "DeepSeek 开放权重模型系列",
+      "description": "面向推理、编程和智能体任务的模型系列。DeepSeek-V4.1-Flash-1214 支持多模态理解、长上下文和工具调用；电脑操作需配合执行框架与授权。V4 系列及 R1、V3 权重采用 MIT 许可。 更多介绍",
       "category": "开源大语言模型",
-      "fee": "免费",
+      "fee": "权重免费 / 托管 API 付费",
       "links": [
         {
           "label": "V4 模型",
@@ -267,106 +263,108 @@
       "featured": true
     },
     {
-      "name": "GLM-5.3-Flash",
-      "description": "智谱开源（MIT）的原生多模态 MoE 模型，支持 100 万 token 上下文，以约 1/40 的 API 价格提供高性价比的编程与智能体能力。",
+      "name": "Kimi 开放权重模型系列",
+      "description": "月之暗面的多模态模型系列。Kimi K3.1 Pro 面向编程、知识工作与长程智能体任务，支持 100 万 token 上下文；2.8T 总参数、104B 激活，部署门槛较高。采用 Kimi K3.1 Pro License，部分商业服务需满足额外条件。 更多介绍",
       "category": "开源大语言模型",
-      "fee": "免费",
+      "fee": "权重免费 / 托管 API 付费；许可有限制",
       "links": [
         {
-          "label": "Hugging Face",
+          "label": "K3.1 Pro",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+        },
+        {
+          "label": "K3",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1110",
+      "featured": true
+    },
+    {
+      "name": "GLM 开放权重模型系列",
+      "description": "智谱的开放权重模型系列，面向编程、多模态理解和智能体任务。GLM-5.3-Flash 支持 100 万 token 上下文并采用 MIT 许可；其他型号的许可和部署要求可能不同。",
+      "category": "开源大语言模型",
+      "fee": "权重免费 / 托管 API 付费",
+      "links": [
+        {
+          "label": "GLM-5.3-Flash",
           "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+        },
+        {
+          "label": "模型系列",
+          "url": "https://huggingface.co/zai-org"
         }
       ],
       "more": "",
       "featured": false
     },
     {
-      "name": "Gemma 4",
-      "description": "Google 基于 Gemini 架构的开源权重模型系列——把 Gemini 级能力做成 2B–31B 的可部署尺寸，覆盖端侧到服务器场景。原生视觉/音频、最高 256K 上下文，多语言支持好。",
+      "name": "Mistral 开放权重模型系列",
+      "description": "Mistral AI 的开放权重模型系列，涵盖多语言、推理、编程与多模态任务。Mistral Large 4 支持 100 万 token 上下文；其 Mistral Ecosystem Open-Weight License 对经营模型即服务的商业用途要求另行签约，其他型号许可各异。",
       "category": "开源大语言模型",
-      "fee": "免费",
+      "fee": "权重免费 / 托管 API 付费；许可有限制",
       "links": [
         {
-          "label": "GitHub",
-          "url": "https://github.com/google/gemma.cpp"
+          "label": "Large 4",
+          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+        },
+        {
+          "label": "模型系列",
+          "url": "https://huggingface.co/mistralai"
         }
       ],
       "more": "",
       "featured": false
     },
     {
-      "name": "Muse Glimmer",
-      "description": "Meta 开源的 300 亿参数多模态本地智能体模型，Apache 2.0 许可。支持文本/图像输入、工具调用和 4-bit 量化，可在消费级显卡本地运行。由 Muse Spark 蒸馏而来。",
+      "name": "Muse 开放权重模型系列",
+      "description": "Meta 面向编程和智能体任务的多模态模型。Glimmer 1.5 是适合本地部署的 300 亿参数模型，支持图片/视频输入及 100 万以上 token 上下文，采用 Apache 2.0 许可。Spark Open 规模更大，支持 100 万 token 上下文，部署需要大量硬件资源；其 Muse Model License 含商业限制，部分模型服务提供商需另行签约。",
       "category": "开源大语言模型",
-      "fee": "免费",
+      "fee": "权重免费 / 托管 API 付费；Spark Open 许可有限制",
       "links": [
         {
-          "label": "Hugging Face",
-          "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "Muse Spark Open",
-      "description": "Meta 的开放权重多模态模型，面向编程和长程智能体任务，支持 100 万 token 上下文。可通过多种推理引擎本地部署，官方展示两台各 512GB 统一内存的 M5 Ultra Mac Studio 配合 MLX 运行，硬件门槛仍较高。采用有限商业条款的 Muse Model License，并非 MIT 或 Apache-2.0；部分商业 API 转售需另行签约，也可通过合作平台调用托管 API。",
-      "category": "开源大语言模型",
-      "fee": "权重免费／API 付费，商业许可有限制",
-      "links": [
+          "label": "Glimmer 1.5",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+        },
         {
-          "label": "Hugging Face",
+          "label": "Spark Open",
           "url": "https://huggingface.co/collections/meta-models/muse-spark-open"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "Gemma 开放权重模型系列",
+      "description": "Google 的开放权重模型系列，覆盖端侧至服务器。Gemma 4 提供多种尺寸，支持文本和图像输入，部分型号支持音频输入，最高 256K 上下文；具体能力依型号而异。",
+      "category": "开源大语言模型",
+      "fee": "权重免费 / 托管服务可能付费",
+      "links": [
+        {
+          "label": "Gemma 4",
+          "url": "https://huggingface.co/google/gemma-4-31B"
         },
         {
-          "label": "官方介绍",
-          "url": "https://research.meta.ai/blog/muse-spark-open"
+          "label": "模型系列",
+          "url": "https://huggingface.co/google"
         }
       ],
       "more": "",
       "featured": false
     },
     {
-      "name": "Llama 4",
-      "description": "Meta 开源多模态模型系列——生态与部署支持最成熟的选择。MoE 版本从 Scout（1000 万 token 上下文）到 Maverick（400B 总参 / 17B 激活）；支持文本与图像输入。",
+      "name": "Phi 开放权重模型系列",
+      "description": "微软的小型开放权重模型系列，面向本地与云端部署，包含通用、推理及多模态版本；不同型号的输入能力和许可各异。",
       "category": "开源大语言模型",
-      "fee": "免费",
+      "fee": "权重免费 / 托管服务可能付费",
       "links": [
         {
-          "label": "GitHub",
-          "url": "https://github.com/meta-llama/llama-models"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "Qwen3 / Qwen4",
-      "description": "阿里云通义千问开源 LLM/VLM 系列——目前最完整的开源模型谱系，编码、多语言和智能体场景全面。Qwen4-35B-A3B（Apache 2.0）以 35B 总参 / 3B 激活提供原生多模态与 100 万 token 上下文；另有稠密视觉语言模型与低成本高吞吐的 Qwen3.8-Flash-Next。",
-      "category": "开源大语言模型",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/QwenLM/Qwen3"
-        },
-        {
-          "label": "Qwen4",
-          "url": "https://github.com/QwenLM/Qwen4"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "Phi-4",
-      "description": "微软开源的小型语言模型（SLM）系列——以小体积、高效部署见长，覆盖端侧与云端场景。包含通用、推理、多模态和视觉版本（如 Phi-4-mini、Phi-4、Phi-4-multimodal、Phi-4-reasoning-vision）。",
-      "category": "开源大语言模型",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
+          "label": "Phi Cookbook",
           "url": "https://github.com/microsoft/PhiCookBook"
+        },
+        {
+          "label": "Phi-4 视觉推理",
+          "url": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B"
         }
       ],
       "more": "",
@@ -374,9 +372,9 @@
     },
     {
       "name": "Jev",
-      "description": "TypeSafe AI 的决策模型，不生成文本，返回类型化答案与校准概率，适用于路由、分类和 Agent 检查。更多介绍",
+      "description": "TypeSafe AI 的决策模型，支持文本与图像输入，不生成文本，返回类型化答案与校准概率，适用于路由、分类和 Agent 检查。更多介绍",
       "category": "决策模型",
-      "fee": "付费：$0.042",
+      "fee": "付费：标准价 $0.042；Jev 1.16 至 2026-12-31 UTC 为 $0.021；无免费额度，US 专用端点 1.1 倍费率",
       "links": [
         {
           "label": "官网",
@@ -391,46 +389,14 @@
       "featured": false
     },
     {
-      "name": "SemIf（原名 OpenJev）",
-      "description": "MIT 许可的独立开源项目，与 Jev / TypeSafe 无关联。直接读取冻结开放模型的选项概率，无需生成文本或微调；支持 GPU、Apple Silicon、CPU 本地推理，也提供浏览器 WebGPU Demo。",
-      "category": "决策模型",
-      "fee": "代码免费，算力自备",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/TheoLeeCJ/SemIf-OpenJev"
-        },
-        {
-          "label": "官网/Demo",
-          "url": "https://openjev.com/"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "OpenAI Decisions API",
-      "description": "专用决策端点，返回是非条件概率、多选结果和标准评分，适用于路由、筛选及工作流检查，无需生成开放式文本。",
-      "category": "决策模型",
-      "fee": "付费：$0.10（未缓存）",
-      "links": [
-        {
-          "label": "API 文档及定价",
-          "url": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "Gemini Decisions API",
-      "description": "Google 的多模态决策 API，返回是非、多选、标准评分及概率、置信度。可对同一份文本、图像、音频、视频或 PDF 同时评估多个问题，适用于 Agent 路由、规则检查及内容评分。",
+      "description": "Google 的多模态决策 API，包含 Gemini Decision 2，返回是非、单选、标准评分及概率、置信度。可对同一份文本、图像、音频、视频或 PDF 同时评估多个问题，适用于路由、规则检查及内容评分。",
       "category": "决策模型",
-      "fee": "$0.10；有免费额度",
+      "fee": "$0.10；有免费额度，具体限制见官方",
       "links": [
         {
-          "label": "官方介绍及定价",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/"
+          "label": "模型及定价",
+          "url": "https://aistudio.google.com/docs/models/gemini-decision-2"
         },
         {
           "label": "API 文档",
@@ -441,36 +407,76 @@
       "featured": false
     },
     {
-      "name": "Microsoft-Decision-1",
-      "description": "微软的决策打分模型，不生成文本，直接返回固定选项的校准概率。通过 Microsoft Foundry 与 OpenRouter 提供分类、路由、优先级排序及验证能力。",
+      "name": "Cloudflare Clef",
+      "description": "开放权重的决策模型系列，可在 Workers AI 返回类型化判断和选项概率。包括 Clef、低延迟 Clef-flash 和支持音频、视频的 Clef-omni；各型号支持的输入不同。",
       "category": "决策模型",
-      "fee": "OpenRouter：$0.042",
+      "fee": "$0.038–0.24（按型号）；免费额度及型号可用性见官方",
       "links": [
         {
-          "label": "Foundry",
-          "url": "https://azure.microsoft.com/en-us/products/ai-foundry"
+          "label": "模型",
+          "url": "https://developers.cloudflare.com/workers-ai/models/clef/"
         },
         {
-          "label": "OpenRouter 及定价",
-          "url": "https://openrouter.ai/microsoft/microsoft-decision-1"
+          "label": "系列介绍",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-10-09-clef-omni-workers-ai/"
+        },
+        {
+          "label": "定价",
+          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
         }
       ],
       "more": "",
       "featured": false
     },
     {
-      "name": "Cloudflare Clef",
-      "description": "Workers AI 上的决策模型族，返回类型化判断与选项概率。提供多模态评估及低延迟 Flash 版本，适合与 Cloudflare 托管工作流集成。",
+      "name": "Microsoft Decision 系列",
+      "description": "微软的决策打分模型，包括已正式发布的 Decision-1.1；不生成文本，直接返回固定选项的校准概率，适用于分类、路由和验证，可通过 Foundry、OpenRouter 和 Vercel 使用。",
       "category": "决策模型",
-      "fee": "$0.038–0.24（按型号）；有免费额度",
+      "fee": "Foundry 全球标准价 $0.042；地区费率不同",
       "links": [
         {
-          "label": "Workers AI",
-          "url": "https://developers.cloudflare.com/workers-ai/models/clef/"
+          "label": "官方介绍及定价",
+          "url": "https://commandline.microsoft.com/microsoft-decision-model-ga/"
         },
         {
-          "label": "定价",
-          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+          "label": "Foundry",
+          "url": "https://aka.ms/decision-1.1"
+        },
+        {
+          "label": "OpenRouter",
+          "url": "https://openrouter.ai/microsoft/microsoft-decision-1.1"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "OpenAI Decisions API",
+      "description": "支持文本和图像的专用决策端点，使用 gpt-6-luna 返回是非条件概率、单选结果和标准评分，适用于路由、筛选及工作流检查。",
+      "category": "决策模型",
+      "fee": "付费：$0.10（未缓存基础价）；缓存、地区及长上下文另计",
+      "links": [
+        {
+          "label": "API 文档及定价",
+          "url": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "SemIf（原名 OpenJev）",
+      "description": "MIT 许可的独立开源决策读取工具，与 Jev / TypeSafe 无关联。基于冻结开放模型读取选项概率，无需生成文本或微调；支持本地推理及浏览器 WebGPU Demo。概率可靠性需针对实际数据校准。",
+      "category": "决策模型",
+      "fee": "代码免费，模型与算力自备",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TheoLeeCJ/SemIf-OpenJev"
+        },
+        {
+          "label": "官网/Demo",
+          "url": "https://openjev.com/"
         }
       ],
       "more": "",
@@ -611,6 +617,20 @@
       "featured": false
     },
     {
+      "name": "本地模型排行榜（OpenEvals）",
+      "description": "面向“同一模型的不同量化与微调版本怎么选”的排行榜，而不只是给基座模型排名。覆盖 6 个模型家族（Qwen4、Qwen3.8-Flash-Next、DeepSeek-V4.1-Flash、Inkling 2 Mini、Flint v1.1 及其微调版）共 48 个 run，在 DeepSWE 上测试——113 个 agentic 编码任务、单次尝试、terminus-2/Pi harness、2.5 倍超时——并列给出通过率、每任务美元成本与每任务耗时，并画出 Pareto 前沿。引擎覆盖 API、vLLM、llama.cpp、TabbyAPI，量化从 Q8_0 一直到 1-bit；全部算力跑在 Hugging Face Jobs 上（H200 按 $5/小时、RTX PRO 6000 按 $2.75/小时），每个 run 都可复现。与 llmrun 这类显存估算工具互补：后者告诉你“装不装得下”，它告诉你“量化之后还能不能用”。数据为 2026 年 12 月快照，引用前请复核。",
+      "category": "大语言模型排行榜",
+      "fee": "免费",
+      "links": [
+        {
+          "label": "空间",
+          "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
       "name": "The Aggregate",
       "description": "独立、免费的大模型排行榜：把公开基准测试排行榜整合为每日更新的统一排名，用稳健的 IRT 模型将所有模型放在同一 Elo 刻度上并给出标准误；每个分数都链接到原始榜单，可对任意两个模型做头对头对比，并提供无需密钥的免费 MCP 服务器。",
       "category": "大语言模型排行榜",
@@ -680,23 +700,41 @@
     },
     {
       "name": "WorkBuddy",
-      "description": "腾讯推出的全场景 AI 智能体桌面工作台（“腾讯龙虾”）。支持自然语言派活，自主规划并操作本地文件、Office、文件夹完成复杂办公任务；可接入微信、企业微信、QQ、飞书、钉钉，数据支持本地运算。 免费版每月赠送 500 积分（新用户另有额外赠送额度），轻度使用完全够用。更多介绍",
+      "description": "腾讯推出的 AI 智能体桌面工作台，可规划并操作本地文件、Office 等完成办公任务，支持连接微信、企业微信、QQ、飞书和钉钉。免费及付费方案的额度见官方定价。 更多介绍",
       "category": "AI Agent",
       "fee": "免费/付费",
       "links": [
         {
           "label": "URL",
-          "url": "https://www.workbuddy.cn/events/invite?inviteCode=1fd88lsfd5oq5i"
+          "url": "https://www.workbuddy.cn/"
+        },
+        {
+          "label": "定价",
+          "url": "https://www.workbuddy.cn/pricing/"
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1073",
       "featured": true
     },
     {
-      "name": "Kimi Code",
-      "description": "月之暗面推出的 AI 智能体 CLI，在终端中运行。 可读取和编辑代码、执行 shell 命令、搜索文件、抓取网页，并根据反馈规划下一步。支持视频输入、AI 原生 MCP 配置、子代理、生命周期钩子以及 ACP 编辑器集成（Zed、JetBrains）。更多介绍 对比",
+      "name": "Antigravity",
+      "description": "Google 的智能体编程平台，提供桌面和 Web 应用、终端 CLI、IDE 扩展与 SDK。可跨项目并行委派智能体，在编辑器、终端和浏览器中完成编码与验证，并通过计划、截图等成果供用户审查；支持 Gemini 和部分第三方模型，具体权限取决于方案。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费",
+      "fee": "免费/付费",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://antigravity.google/"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1468",
+      "featured": true
+    },
+    {
+      "name": "Kimi Code",
+      "description": "月之暗面推出的 AI 智能体 CLI，在终端中运行。 可读取和编辑代码、执行 shell 命令、搜索文件、抓取网页，并根据反馈规划下一步。可配置兼容模型供应商，支持视频输入、AI 原生 MCP 配置、子代理、生命周期钩子以及 ACP 编辑器集成（Zed、JetBrains）。更多介绍 对比",
+      "category": "AI Agent",
+      "fee": "代码免费，模型及算力可能收费",
       "links": [
         {
           "label": "GitHub",
@@ -711,8 +749,36 @@
       "featured": true
     },
     {
+      "name": "Hermes Agent",
+      "description": "Nous Research 开源的 AI 智能体，支持多家模型供应商及自定义端点，提供跨会话记忆、技能与多种运行环境。 更多介绍",
+      "category": "AI Agent",
+      "fee": "代码免费，模型及算力可能收费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/NousResearch/hermes-agent"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1460",
+      "featured": true
+    },
+    {
+      "name": "DeepSeek Harness",
+      "description": "🌱 DeepSeek 开源（MIT）的 agent harness（智能体运行时）：提供 CLI 与本地 Web UI，基于 Cordis 的“一切皆插件”架构，内置 40+ 子包（LLM、MCP、沙箱、Skills、子代理、Web、Shell 等）。当前为开发者预览版，预计会有不兼容更新。 更多介绍",
+      "category": "AI Agent",
+      "fee": "代码免费，模型及算力可能收费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/deepseek-ai/deepseek-harness"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1112",
+      "featured": false
+    },
+    {
       "name": "OpenCode",
-      "description": "开源 AI 编程智能体，提供桌面、终端、手机与 SDK 四种客户端。不绑定厂商——通过 Models.dev 接入 200+ 模型供应商及本地模型，自带免账户可用的免费模型，支持并行会话、自定义 agent、技能、插件与 MCP 服务器。另提供低价精选模型订阅 OpenCode Go，可通过 API 供其它编程智能体调用。 更多介绍",
+      "description": "🌱 开源 AI 编程智能体，提供桌面、终端、手机与 SDK，支持多个模型供应商及本地模型，内置免账户可用的免费模型；支持并行会话、自定义 Agent、技能、插件与 MCP。其他供应商可能另行收费。 更多介绍",
       "category": "AI Agent",
       "fee": "免费/付费",
       "links": [
@@ -729,38 +795,10 @@
       "featured": false
     },
     {
-      "name": "oh-my-pi",
-      "description": "@can1357 维护的 Pi fork。终端原生 AI 智能体，深度集成 IDE 能力：LSP、DAP 调试器、Python/Bun 代码执行、40+ 模型提供商和 32 个内置工具。 更多介绍",
-      "category": "AI Agent",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/can1357/oh-my-pi"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1442",
-      "featured": false
-    },
-    {
-      "name": "mu",
-      "description": "基于 Pi 的开源（MIT）AI 智能体，提供命令行和桌面端（macOS、Windows、Linux；桌面端基于 AionUi，Apache-2.0）。特点是一个判定内核：30 多个决策点上的例行判断交给小而快的判定模型（默认 Jev，也可换成本地 322M 判定模型、分类模型或任意 LLM），比如长工具输出里哪些片段进上下文、被规则拦下的命令是不是用户要的、抓取的网页和 MCP 结果里有没有冲着模型的指令，让主模型专心干活；每次判断都记在本地。 更多介绍",
-      "category": "AI Agent",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/qybaihe/mu"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1444",
-      "featured": false
-    },
-    {
       "name": "Manus",
-      "description": "🌱 Manus 是一款行动引擎——不仅提供答案，还能执行任务、自动化工作流程。2026 年 9 月发布全架构重构的 Manus 2.0（Cascade 框架、常驻云电脑）及个人智能体应用 Cue。 更多介绍",
+      "description": "🌱 云端 AI 智能体，可自主执行研究、办公和工作流任务；支持在授权后操作电脑。另有个人智能体应用 Cue，访问条件见官方说明。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费试用/付费",
+      "fee": "免费/付费",
       "links": [
         {
           "label": "URL",
@@ -772,9 +810,9 @@
     },
     {
       "name": "Grok Bot",
-      "description": "SpaceXAI（原 xAI）推出的「常驻 AI 团队成员」：每个 Bot 运行在一台持久在线的云端电脑（浏览器、文件系统、终端）上，登录你已有的应用，在后台完成多步任务，合上笔记本也不中断。录屏演示一次流程即可存为可复用技能；多个 Bot 在群聊中协作并交接任务。随 The X Subscription（Premium/Super/Ultra）与 SuperGrok/Cursor 方案提供，无免费档。 更多介绍",
+      "description": "🌱 SpaceXAI（原 xAI）推出的「常驻 AI 团队成员」：每个 Bot 运行在一台持久在线的云端电脑（浏览器、文件系统、终端）上，登录你已有的应用，在后台完成多步任务，合上笔记本也不中断。录屏演示一次流程即可存为可复用技能；多个 Bot 在群聊中协作并交接任务。随 The X Subscription（Premium/Super/Ultra）与 SuperGrok/Cursor 方案提供，无免费档。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费试用/付费",
+      "fee": "付费",
       "links": [
         {
           "label": "URL",
@@ -785,24 +823,10 @@
       "featured": false
     },
     {
-      "name": "DeepSeek Harness",
-      "description": "🌱 DeepSeek 开源（MIT）的 agent harness（智能体运行时）：提供 CLI 与本地 Web UI，基于 Cordis 的“一切皆插件”架构，内置 40+ 子包（LLM、MCP、沙箱、Skills、子代理、Web、Shell 等）。当前为开发者预览版，预计会有不兼容更新。 更多介绍",
-      "category": "AI Agent",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/deepseek-ai/deepseek-harness"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1112",
-      "featured": false
-    },
-    {
       "name": "Pi",
       "description": "earendil-works 开源（MIT）的自扩展 AI 智能体。模块化 Monorepo：精致的交互式 CLI、统一多厂商 LLM 层与插件化架构；强调供应链安全加固与沙箱化执行（Gondolin、Docker、OpenShell）。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费",
+      "fee": "代码免费，模型及算力可能收费",
       "links": [
         {
           "label": "GitHub",
@@ -813,8 +837,50 @@
       "featured": false
     },
     {
+      "name": "oh-my-pi",
+      "description": "@can1357 维护的 Pi fork，终端原生编程智能体，集成 LSP、DAP 调试、代码执行和多供应商模型支持。 更多介绍",
+      "category": "AI Agent",
+      "fee": "代码免费，模型及算力可能收费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/can1357/oh-my-pi"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1442",
+      "featured": false
+    },
+    {
+      "name": "mu",
+      "description": "基于 Pi 的开源 AI 智能体，提供 CLI 和桌面端。通过可替换的判定模型处理上下文筛选、命令及工具结果等例行判断，并在本地记录决策。 更多介绍",
+      "category": "AI Agent",
+      "fee": "代码免费，模型及算力可能收费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/qybaihe/mu"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1444",
+      "featured": false
+    },
+    {
+      "name": "Grok build",
+      "description": "xAI 推出的基于终端的 AI 智能体，开源且使用 Rust 编写。以全屏、支持鼠标交互的 TUI 形式运行，能理解代码库、编辑文件、执行 shell 命令、搜索网络并管理长时间运行的任务。支持交互式、无头（脚本/CI）以及嵌入 ACP 编辑器等模式，内置 MCP 服务器、技能、插件、钩子和沙箱。 更多介绍",
+      "category": "AI Agent",
+      "fee": "代码免费，模型及算力可能收费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/xai-org/grok-build"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1446",
+      "featured": false
+    },
+    {
       "name": "Devin",
-      "description": "Cognition 的自治 AI 软件工程师——「派工单」模式的开创者：通过 Slack、Jira 或 Linear 把任务派给 Devin，它自主规划、在云端沙箱写代码、跑测试并异步提交 PR，可并行多个会话。免费档；Core $20/月起（按 ACU 计量）；Team $500/月。Windsurf 已并入为 Devin Desktop（2026 年 6 月）。 更多介绍",
+      "description": "Cognition 的自主软件工程智能体，可接收任务，在云端环境中编写代码、运行测试并异步提交 PR；支持多个并行会话。Devin Desktop 基于 Windsurf。 更多介绍",
       "category": "AI Agent",
       "fee": "免费/付费",
       "links": [
@@ -827,24 +893,10 @@
       "featured": false
     },
     {
-      "name": "Grok build",
-      "description": "xAI 推出的基于终端的 AI 智能体，开源且使用 Rust 编写。以全屏、支持鼠标交互的 TUI 形式运行，能理解代码库、编辑文件、执行 shell 命令、搜索网络并管理长时间运行的任务。支持交互式、无头（脚本/CI）以及嵌入 ACP 编辑器等模式，内置 MCP 服务器、技能、插件、钩子和沙箱。 更多介绍",
-      "category": "AI Agent",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/xai-org/grok-build"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1446",
-      "featured": false
-    },
-    {
       "name": "OpenClaw",
       "description": "开源的自托管 AI 智能体，在本地运行并自主执行任务：连接 WhatsApp、Telegram、Slack、Discord 等消息平台，控制浏览器、访问系统、持久记忆。现由独立的 OpenClaw Foundation 维护（OpenAI 继续支持）；是增长最快的开源项目之一。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费",
+      "fee": "代码免费，模型及算力可能收费",
       "links": [
         {
           "label": "GitHub",
@@ -858,7 +910,7 @@
       "name": "OpenWorker",
       "description": "吴恩达（Andrew Ng）开源的本地优先桌面 AI 同事。以交付完整工作成果（文档、Slack 回复、日程更新、报告）为目标，而非仅提供聊天回答。支持 25+ 应用连接器、MCP 协议，可接入自有 API Key 的多种模型（OpenAI、Anthropic、Gemini、DeepSeek、Kimi、Qwen、Ollama 等），数据和凭证本地存储。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费",
+      "fee": "代码免费，模型及算力可能收费",
       "links": [
         {
           "label": "GitHub",
@@ -870,9 +922,9 @@
     },
     {
       "name": "autoresearch",
-      "description": "Karpathy 开源的自动化 AI 研究助手。它能够自主提出假设、修改训练代码并运行实验，通过不断迭代来寻找性能提升方案，是专为机器学习研究设计的自主 Agent。 更多介绍",
+      "description": "Karpathy 开源的自动研究框架，通过智能体反复修改代码并运行实验，优化单 GPU 的 nanochat 训练；需要兼容的 NVIDIA GPU。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费",
+      "fee": "代码免费，模型及算力可能收费",
       "links": [
         {
           "label": "GitHub",
@@ -883,52 +935,10 @@
       "featured": false
     },
     {
-      "name": "ml-intern",
-      "description": "由 Hugging Face 开发的开源自主 AI Agent，定位为专业机器学习工程师。它能够处理端到端的 ML 生命周期，包括研究论文、编写代码、运行实验以及将模型发布到 Hugging Face Hub。 更多介绍",
-      "category": "AI Agent",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/huggingface/ml-intern"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1452",
-      "featured": false
-    },
-    {
-      "name": "msitarzewski/agency-agents",
-      "description": "开源AI代理工具包，包含230+个细分领域的专业代理角色，覆盖工程、设计、营销、销售、金融、游戏开发、医疗等。提供开箱即用的代理人设、工作流模板、可交付成果，以及原生桌面应用，可一键浏览/安装代理到 Claude Code、Cursor、Codex、Gemini、Kimi Code、Aider 等AI开发工具。 更多介绍",
-      "category": "AI Agent",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/msitarzewski/agency-agents"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1454",
-      "featured": false
-    },
-    {
-      "name": "Hermes Agent",
-      "description": "NousResearch 开发的开源 AI Agent 框架，基于 Hermes 系列模型构建，在工具调用和推理能力上进行了精细微调，用于构建自主 AI 智能体。 更多介绍",
-      "category": "AI Agent",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/NousResearch/hermes-agent"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1460",
-      "featured": false
-    },
-    {
       "name": "DeepTutor",
       "description": "香港大学数据科学研究院（HKUDS）开源的 AI 原生学习/辅导工作区，整合 AI 辅导、解题、测验生成、研究、可视化和掌握式学习路径。支持多引擎 RAG、持久化记忆、Partner/智能体、以及 Claude Code/Codex 等编程 CLI 实时接入。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费",
+      "fee": "代码免费，模型及算力可能收费",
       "links": [
         {
           "label": "GitHub",
@@ -942,7 +952,7 @@
       "name": "potpie-ai/potpie",
       "description": "几分钟内为代码库构建开源 AI 智能体。内置 Q&A、测试、调试和系统设计等预构建智能体，也可创建自定义智能体。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费试用",
+      "fee": "代码免费；托管服务见官网",
       "links": [
         {
           "label": "URL",
@@ -957,24 +967,24 @@
       "featured": false
     },
     {
-      "name": "MiniMax Agent",
-      "description": "Minimax的 Agent 助手 更多介绍",
+      "name": "msitarzewski/agency-agents",
+      "description": "开源AI代理工具包，包含230+个细分领域的专业代理角色，覆盖工程、设计、营销、销售、金融、游戏开发、医疗等。提供开箱即用的代理人设、工作流模板、可交付成果，以及原生桌面应用，可一键浏览/安装代理到 Claude Code、Cursor、Codex、Gemini、Kimi Code、Aider 等AI开发工具。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费/付费",
+      "fee": "代码免费，模型及算力可能收费",
       "links": [
         {
-          "label": "URL",
-          "url": "https://agent.minimaxi.com/"
+          "label": "GitHub",
+          "url": "https://github.com/msitarzewski/agency-agents"
         }
       ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1474",
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1454",
       "featured": false
     },
     {
       "name": "CLI-Anything",
-      "description": "香港大学开发的开源框架，让所有软件都能原生支持 AI 代理 —— 通过 7 阶段流水线为任意应用自动生成生产级 CLI，使 AI 代理能够控制任何桌面软件。支持 Claude Code、OpenClaw、Codex 等 16+ AI 代理平台，并包含 CLI-Hub 用于社区 CLI 发现和安装。 更多介绍",
+      "description": "香港大学开发的开源框架，为应用生成供 AI 智能体调用的 CLI/harness，并提供 CLI-Hub 发现和安装工具；需配合目标软件及兼容的智能体使用。 更多介绍",
       "category": "AI Agent",
-      "fee": "免费",
+      "fee": "代码免费，模型及算力可能收费",
       "links": [
         {
           "label": "GitHub",
@@ -1046,20 +1056,6 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1466",
-      "featured": false
-    },
-    {
-      "name": "Antigravity",
-      "description": "Google 的智能体编程平台，提供桌面 App、IDE、终端 CLI（agy）和 SDK。支持 Gemini 4 Carbon / Neon、Gemini 4 Hydrogen，以及 Claude、GPT-OSS 等第三方模型，具体访问权限取决于订阅方案。Editor / Manager 双视图可协调多个自主智能体，内置浏览器、终端、可核验 Artifacts（计划、截图、录屏）、子代理、Hooks 和定时任务。 更多介绍",
-      "category": "编程 Agent",
-      "fee": "免费/付费",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://antigravity.google/"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1468",
       "featured": false
     },
     {
@@ -1427,8 +1423,72 @@
       "featured": false
     },
     {
+      "name": "Paperclip",
+      "description": "🌱 开源 AI 智能体编排平台，将 AI 运营建模为公司组织。可定义组织架构、汇报关系、预算和治理策略，让智能体在该结构内自主工作。支持 OpenClaw、Claude Code、Codex 等智能体后端。基于心跳机制执行，具备成本控制和审计追踪。 更多介绍",
+      "category": "Agent 工作台与协作",
+      "fee": "免费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/paperclipai/paperclip"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2236",
+      "featured": false
+    },
+    {
+      "name": "Orca",
+      "description": "🌱 跨平台 Agent Development Environment（ADE），用于编排并行的 AI 编程智能体舰队。可在独立 git worktree 中并排运行 Claude Code、Codex、OpenCode、Pi 及任何 CLI 智能体，对比输出并合并最优解。 支持 Mobile Companion、终端分屏、Design Mode（捕获 Chromium UI 元素）、GitHub/Linear 集成、SSH worktrees、AI diff 批注和 Computer Use。 更多介绍",
+      "category": "Agent 工作台与协作",
+      "fee": "免费",
+      "links": [
+        {
+          "label": "官网",
+          "url": "https://www.onorca.dev"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stablyai/orca"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2238",
+      "featured": false
+    },
+    {
+      "name": "Paseo",
+      "description": "🌱 开源的 Agentic 开发环境，在一个界面中统一接入 Claude Code、Codex、Copilot、OpenCode、Pi、Antigravity、Muse Code 等编程智能体。支持多代理在独立 worktree 中并行运行，内置编排、编辑器、终端、diff、PR、浏览器与插件系统；可自托管、无遥测，覆盖桌面、移动、Web、CLI，并提供 TypeScript SDK。 更多介绍",
+      "category": "Agent 工作台与协作",
+      "fee": "免费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/getpaseo/paseo"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1216",
+      "featured": false
+    },
+    {
+      "name": "Raven",
+      "description": "🌱 开源（Apache-2.0）宿主智能体：把任务规划成 DAG，并将每一步交给最合适的智能体执行——内置研究、编码、设计和值守智能体，也可通过 ACP、MCP、A2A 调度 Claude Code、Codex 等第三方 CLI 智能体。提供 WebUI、终端界面、跨会话记忆，以及一个实验性的自进化循环（只有在验证通过后才安装改动）。",
+      "category": "Agent 工作台与协作",
+      "fee": "免费",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://raven.evermind.ai"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/EverMind-AI/Raven"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
       "name": "Multica",
-      "description": "开源托管代理平台，将 AI 编码代理（Claude Code, Codex, Cursor, Copilot, OpenCode, OpenClaw, Hermes, Gemini, Pi, Kimi, Kiro CLI 等）作为“一等公民”队友集成到开发团队中。支持任务分配、进度跟踪、技能复用，本地守护进程可自动检测已安装的 Agent CLI。 更多介绍",
+      "description": "🌱 Multica 是源码公开、可自托管的智能体团队工作区，可将 Claude Code、Codex、Cursor、Copilot、OpenCode 等编程智能体接入同一看板，支持任务分配、进度跟踪和技能复用。 更多介绍",
       "category": "Agent 工作台与协作",
       "fee": "免费/付费",
       "links": [
@@ -1438,20 +1498,6 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1828",
-      "featured": false
-    },
-    {
-      "name": "Paperclip",
-      "description": "开源 AI 智能体编排平台，将 AI 运营建模为公司组织。可定义组织架构、汇报关系、预算和治理策略，让智能体在该结构内自主工作。支持 OpenClaw、Claude Code、Codex 等智能体后端。基于心跳机制执行，具备成本控制和审计追踪。",
-      "category": "Agent 工作台与协作",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/paperclipai/paperclip"
-        }
-      ],
-      "more": "",
       "featured": false
     },
     {
@@ -1515,52 +1561,6 @@
       "featured": false
     },
     {
-      "name": "Orca",
-      "description": "跨平台 Agent Development Environment（ADE），用于编排并行的 AI 编程智能体舰队。可在独立 git worktree 中并排运行 Claude Code、Codex、OpenCode、Pi 及任何 CLI 智能体，对比输出并合并最优解。 支持 Mobile Companion、终端分屏、Design Mode（捕获 Chromium UI 元素）、GitHub/Linear 集成、SSH worktrees、AI diff 批注和 Computer Use。",
-      "category": "Agent 工作台与协作",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "官网",
-          "url": "https://www.onorca.dev"
-        },
-        {
-          "label": "GitHub",
-          "url": "https://github.com/stablyai/orca"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "Paseo",
-      "description": "🌱 开源的 Agentic 开发环境，在一个界面中统一接入 Claude Code、Codex、Copilot、OpenCode、Pi、Antigravity、Muse Code 等编程智能体。支持多代理在独立 worktree 中并行运行，内置编排、编辑器、终端、diff、PR、浏览器与插件系统；可自托管、无遥测，覆盖桌面、移动、Web、CLI，并提供 TypeScript SDK。 更多介绍",
-      "category": "Agent 工作台与协作",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/getpaseo/paseo"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1216",
-      "featured": false
-    },
-    {
-      "name": "AgentsMesh",
-      "description": "AI Agent 工作流平台。可自托管的远程 AI 工作站（AgentPods），提供 PTY 沙箱 + git worktree 隔离、基于频道和 pod 绑定的多智能体协作、内置看板（MR/PR 集成）、每 pod 独立 MCP 服务器。支持 Claude Code、Codex CLI、Gemini CLI、Aider、OpenCode。",
-      "category": "Agent 工作台与协作",
-      "fee": "免费（BSL-1.1）",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/AgentsMesh/AgentsMesh"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "Kortix",
       "description": "开源 AI 管理系统——用智能体、技能、记忆和 3000+ 连接器以文件形式管理整个公司的智能体劳动力，全部保存在你拥有的一个 git 仓库中；每个会话启动一台隔离的 Linux 机器，工作成果通过人工审查的变更请求落地。支持自托管或托管云，自带 Key 接入任意模型。",
       "category": "Agent 工作台与协作",
@@ -1593,38 +1593,6 @@
       "featured": false
     },
     {
-      "name": "Raven",
-      "description": "🌱 开源（Apache-2.0）宿主智能体：把任务规划成 DAG，并将每一步交给最合适的智能体执行——内置研究、编码、设计和值守智能体，也可通过 ACP、MCP、A2A 调度 Claude Code、Codex 等第三方 CLI 智能体。提供 WebUI、终端界面、跨会话记忆，以及一个实验性的自进化循环（只有在验证通过后才安装改动）。",
-      "category": "Agent 工作台与协作",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "Website",
-          "url": "https://raven.evermind.ai"
-        },
-        {
-          "label": "GitHub",
-          "url": "https://github.com/EverMind-AI/Raven"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "Microsoft Agent Framework",
-      "description": "微软开源（MIT）的 AI 智能体与多智能体工作流框架，也是已归档 AutoGen 的官方推荐后继项目。支持 Python、.NET 和多家模型服务，提供图式编排、检查点恢复、人工审批与 OpenTelemetry 可观测性，适合需要持久执行、可审查工作流的开发团队，可从本地开发扩展到云端部署。框架免费，模型和托管费用取决于所选服务。",
-      "category": "Agent 开发框架与运行时",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/microsoft/agent-framework"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "LangGraph",
       "description": "LangChain 推出的底层编排框架，用「图」构建有状态、可持久化的多智能体 LLM 应用。将工作流建模为节点与边，提供持久化状态、检查点（checkpoint）、人工介入的打断/恢复（interrupt/resume），让长时间运行、可容错的智能体更易开发、调试与可观测。配套 LangGraph Studio 可视化调试器与 LangGraph Platform（大规模持久执行、状态存储与流式输出）；支持任意模型提供商，提供 Python 与 JS/TS 版本，与 LangChain 生态深度协同，也支持独立使用。 更多介绍",
       "category": "Agent 开发框架与运行时",
@@ -1640,6 +1608,20 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1367",
+      "featured": true
+    },
+    {
+      "name": "Microsoft Agent Framework",
+      "description": "微软开源（MIT）的 AI 智能体与多智能体工作流框架，也是已归档 AutoGen 的官方推荐后继项目。支持 Python、.NET 和多家模型服务，提供图式编排、检查点恢复、人工审批与 OpenTelemetry 可观测性，适合需要持久执行、可审查工作流的开发团队，可从本地开发扩展到云端部署。框架免费，模型和托管费用取决于所选服务。",
+      "category": "Agent 开发框架与运行时",
+      "fee": "免费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/microsoft/agent-framework"
+        }
+      ],
+      "more": "",
       "featured": false
     },
     {
@@ -1742,7 +1724,7 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1424",
-      "featured": false
+      "featured": true
     },
     {
       "name": "Cua",
@@ -1937,6 +1919,20 @@
         {
           "label": "GitHub",
           "url": "https://github.com/Egonex-AI/Understand-Anything"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "Claude-Mem",
+      "description": "Apache-2.0 开源跨会话记忆系统，适用于 Claude Code、Codex、Gemini CLI、OpenClaw、OpenCode、Copilot 等编码智能体。通过钩子捕获工具调用并压缩存入 SQLite/FTS5 与向量存储，按需提供渐进式上下文检索。支持本地 stdio（npx -y claude-mem@17.18.1 mcp，本地只读无需 API Key）或 OAuth 2.1 Streamable HTTP（https://cmem.ai/api/mcp）接入。",
+      "category": "Agent 记忆与上下文",
+      "fee": "免费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/thedotmack/claude-mem"
         }
       ],
       "more": "",
@@ -2341,6 +2337,20 @@
       "featured": false
     },
     {
+      "name": "ollama",
+      "description": "在本地轻松运行和管理 Llama、Qwen、DeepSeek、 Gemma 等大型语言模型。 更多介绍",
+      "category": "通用 LLM 应用",
+      "fee": "免费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1567",
+      "featured": true
+    },
+    {
       "name": "Google AI Studio",
       "description": "Google 的 Gemini 模型网页开发工作台，支持 Gemini 4 Carbon / Neon / Hydrogen 等模型，可调试提示词与多模态输入，并创建 API Key 接入应用。模型访问、额度与 API 计费取决于所选模型和账号，工作台可使用不代表所有模型调用免费。可用的国家和地区",
       "category": "通用 LLM 应用",
@@ -2381,20 +2391,6 @@
         {
           "label": "GitHub",
           "url": "https://github.com/Helicone/helicone"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "WFGY ProblemMap",
-      "description": "开源的 RAG 故障模式清单与诊断工具包，覆盖数据、嵌入、检索器、工具与评测各环节。MIT 许可，被多个实验室和基础设施项目用作实用 RAG 调试指南。",
-      "category": "通用 LLM 应用",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/onestardao/WFGY/blob/main/ProblemMap/README.md"
         }
       ],
       "more": "",
@@ -2479,20 +2475,6 @@
       "featured": false
     },
     {
-      "name": "ollama",
-      "description": "在本地轻松运行和管理 Llama、Qwen、DeepSeek、 Gemma 等大型语言模型。",
-      "category": "通用 LLM 应用",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/ollama/ollama"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "langchain",
       "description": "是一个强大的框架，旨在帮助开发人员使用语言模型构建端到端的应用程序。它提供了一套工具、组件和接口，可简化创建由大型语言模型 (LLM) 和聊天模型提供支持的应用程序的过程。LangChain 可以轻松管理与语言模型的交互，将多个组件链接在一起，并集成额外的资源，例如 API 和数据库。",
       "category": "通用 LLM 应用",
@@ -2564,20 +2546,6 @@
         }
       ],
       "more": "",
-      "featured": false
-    },
-    {
-      "name": "OpenRouter",
-      "description": "集成 500+ AI 模型（OpenAI、Anthropic、Google、DeepSeek 等 80+ 家提供商）的统一 API 网关，一个 OpenAI 兼容 API Key 即可调用全部模型。 模型按厂商原价计费（充值收 5.5% 手续费），支持智能路由 / 故障转移、:free 免费模型和 BYOK 自带 Key。日处理 10+ 万亿 token；2026 年 8 月 Stripe 宣布同意收购。更多介绍",
-      "category": "通用 LLM 应用",
-      "fee": "免费/付费",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://openrouter.ai/"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/989",
       "featured": false
     },
     {
@@ -2947,6 +2915,24 @@
       "featured": false
     },
     {
+      "name": "Muse Image 2",
+      "description": "Meta 的图像模型（2026-12-16 发布）：可按 1:4 至 4:1 的比例直出精确像素，最高约 460 万像素，单次最多 10 张，支持自然语言连续修改并尽量保留未要求改动的部分，最多输入 10 张参考图（用 @Image1、@Image2 引用）。每张 $0.01。最强的是多图编辑（Arena 第四），也正是给 Muse Video 2 供分镜的能力。",
+      "category": "AI 图像创作与 UI 设计",
+      "fee": "免费/付费",
+      "links": [
+        {
+          "label": "Muse",
+          "url": "https://muse-video.app/"
+        },
+        {
+          "label": "模型介绍",
+          "url": "https://research.meta.ai/blog/muse-video2-and-image2"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2280",
+      "featured": false
+    },
+    {
       "name": "Flux",
       "description": "Black Forest Labs 的图像与视频生成模型系列，当前主力 FLUX 3.1 Image / 3.1 Video：覆盖文生图、局部重绘、多参考编辑与图生视频，兼顾高分辨率与出图速度；开源轻量版 FLUX 3 Image Klein（5.6B 权重）适合本地与低延迟部署。按兆像素/秒计费。 更多介绍",
       "category": "AI 图像创作与 UI 设计",
@@ -3209,6 +3195,20 @@
       "featured": true
     },
     {
+      "name": "Higgsfield",
+      "description": "多模型 AI 视频创作平台：一个订阅接入 15+ 第三方前沿模型（Seedance、Kling、Veo、Sora、Nano Banana 等），统一积分钱包。差异化在于 70+ 确定性电影运镜预设、Soul ID 跨镜头角色一致性（5 张以上参考照片训练）、自有 Soul 图像模型，面向营销和社媒内容团队。由前 Snap 生成式 AI 负责人 Alex Mashrabov 创立。 更多介绍",
+      "category": "AI 视频创作",
+      "fee": "免费/付费",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://higgsfield.ai/"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1057",
+      "featured": true
+    },
+    {
       "name": "通义万相 Wan / HappyWan",
       "description": "🌱 阿里视频生成模型系列，包括 Wan 3.0 和 HappyWan，支持文本及多模态参考的视频生成与编辑。更多介绍",
       "category": "AI 视频创作",
@@ -3242,6 +3242,42 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1114",
+      "featured": false
+    },
+    {
+      "name": "HyperFrames",
+      "description": "🌱 HeyGen 开源的视频渲染框架：把 HTML/CSS、媒体与可定位动画确定性地渲染成 MP4——本清单中首个「写 HTML 出视频」的代码级工具。Agent 原生：自带 21 个 skills、/hyperframes 路由与 Claude Code 插件；可作本地 CLI、智能体 skills，或托管创作流的渲染内核。Apache-2.0、67k★、活跃度极高。 更多介绍",
+      "category": "AI 视频创作",
+      "fee": "免费",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/heygen-com/hyperframes"
+        },
+        {
+          "label": "URL",
+          "url": "https://hyperframes.dev"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1347",
+      "featured": false
+    },
+    {
+      "name": "Muse Video 2",
+      "description": "🌱 Meta Superintelligence Labs 的视频模型（2026-12-16 发布）：4–30 秒、720p/24fps，原生音频——对白、音效与音乐和画面同一轮生成；支持多镜头规划、从上一段最后一帧续写，以及用自然语言改片（换人物、改风格、调运镜或声音）。参考素材最多 20 张图 + 5 段视频 + 5 段音频。生成与输入视频均 $0.08/秒，30 秒成片 $2.40。短板：仅 720p、无独立尾帧输入、部分入口音频不可关。",
+      "category": "AI 视频创作",
+      "fee": "免费/付费",
+      "links": [
+        {
+          "label": "Muse",
+          "url": "https://muse-video.app/"
+        },
+        {
+          "label": "模型介绍",
+          "url": "https://research.meta.ai/blog/muse-video2-and-image2"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2278",
       "featured": false
     },
     {
@@ -3417,38 +3453,6 @@
       "featured": false
     },
     {
-      "name": "HyperFrames",
-      "description": "HeyGen 开源的视频渲染框架：把 HTML/CSS、媒体与可定位动画确定性地渲染成 MP4——本清单中首个「写 HTML 出视频」的代码级工具。Agent 原生：自带 21 个 skills、/hyperframes 路由与 Claude Code 插件；可作本地 CLI、智能体 skills，或托管创作流的渲染内核。Apache-2.0、67k★、活跃度极高。 更多介绍",
-      "category": "AI 视频创作",
-      "fee": "免费",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/heygen-com/hyperframes"
-        },
-        {
-          "label": "URL",
-          "url": "https://hyperframes.dev"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1347",
-      "featured": false
-    },
-    {
-      "name": "Higgsfield",
-      "description": "多模型 AI 视频创作平台：一个订阅接入 15+ 第三方前沿模型（Seedance、Kling、Veo、Sora、Nano Banana 等），统一积分钱包。差异化在于 70+ 确定性电影运镜预设、Soul ID 跨镜头角色一致性（5 张以上参考照片训练）、自有 Soul 图像模型，面向营销和社媒内容团队。由前 Snap 生成式 AI 负责人 Alex Mashrabov 创立。 更多介绍",
-      "category": "AI 视频创作",
-      "fee": "免费/付费",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://higgsfield.ai/"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1057",
-      "featured": false
-    },
-    {
       "name": "Palmier Pro",
       "description": "面向 AI 构建的 macOS 视频编辑器（注意：v0.7.6 之后已转为闭源专有，仓库仅保留历史 GPLv3 源码）。结合专业时间线剪辑、AI 辅助工作流，以及 Seedance、Kling、Nano Banana 等生成式图像/视频能力； 支持 MCP，可让 Claude Code、Codex、Cursor 或内置 Agent 控制视频时间线。仅支持 Apple Silicon Mac。",
       "category": "AI 视频创作",
@@ -3577,8 +3581,22 @@
       "featured": true
     },
     {
+      "name": "OpenRouter",
+      "description": "集成 500+ AI 模型（OpenAI、Anthropic、Google、DeepSeek 等 80+ 家提供商）的统一 API 网关，一个 OpenAI 兼容 API Key 即可调用全部模型。 模型按厂商原价计费（充值收 5.5% 手续费），支持智能路由 / 故障转移、:free 免费模型和 BYOK 自带 Key。日处理 10+ 万亿 token；2026 年 8 月 Stripe 宣布同意收购。更多介绍",
+      "category": "AI基础设施平台",
+      "fee": "免费/付费",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://openrouter.ai/"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/989",
+      "featured": true
+    },
+    {
       "name": "Google Colab",
-      "description": "Google 的托管 Jupyter 笔记本环境——AI/ML 领域事实标准的免费 GPU 运行时：免费档即可使用 GPU（T4 级）与 TPU，零配置、Google Drive/GitHub 集成、Notebook 可直接分享。免费档限制：每周约 15–30 GPU 小时动态额度（不保证可用）、单次会话最长约 12 小时、闲置 90 分钟断开；付费 Pro/Pro+ 解锁更强 GPU 与更长会话。没有本地硬件时运行、微调和演示模型的首选。",
+      "description": "Google 的托管 Jupyter 笔记本环境——AI/ML 领域事实标准的免费 GPU 运行时：免费档即可使用 GPU（T4 级）与 TPU，零配置、Google Drive/GitHub 集成、Notebook 可直接分享。免费档限制：每周约 15–30 GPU 小时动态额度（不保证可用）、单次会话最长约 12 小时、闲置 90 分钟断开；付费 Pro/Pro+ 解锁更强 GPU 与更长会话。没有本地硬件时运行、微调和演示模型的首选。 更多介绍",
       "category": "AI基础设施平台",
       "fee": "免费/付费",
       "links": [
@@ -3587,8 +3605,8 @@
           "url": "https://colab.research.google.com/"
         }
       ],
-      "more": "",
-      "featured": false
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2234",
+      "featured": true
     },
     {
       "name": "Kaggle",
@@ -3620,20 +3638,16 @@
     },
     {
       "name": "Together AI",
-      "description": "专为生成式 AI 设计的云平台，聚焦开源生成式模型的推理、微调与 GPU 集群部署，比传统云更灵活、可定制；支持 LLaMA、Falcon、FLUX1 等开源模型，可直接调用或上传数据微调。 文章介绍: Together AI是一个生成式AI服务平台",
+      "description": "专为开源生成式模型打造的 AI 云平台：提供主流开源模型的 serverless 推理端点、微调与按需 GPU 集群，OpenAI 兼容 API 便于迁移，适合想低成本跑开源模型、又不想自建 GPU 的团队。",
       "category": "AI基础设施平台",
       "fee": "免费/付费",
       "links": [
         {
           "label": "URL",
           "url": "https://www.together.ai/"
-        },
-        {
-          "label": "Together AI是一个生成式AI服务平台",
-          "url": "https://mp.weixin.qq.com/s/qyFPqlotBayTDHaZSmSogw"
         }
       ],
-      "more": "",
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2281",
       "featured": false
     },
     {
@@ -3954,7 +3968,7 @@
     },
     {
       "name": "whisper",
-      "description": "开源，OpenAPI 开源的通过大规模的弱监督进行鲁棒性的语音识别的模型",
+      "description": "开源，OpenAPI 开源的通过大规模的弱监督进行鲁棒性的语音识别的模型 更多介绍",
       "category": "语音识别与字幕",
       "fee": "免费",
       "links": [
@@ -3963,8 +3977,8 @@
           "url": "https://github.com/openai/whisper"
         }
       ],
-      "more": "",
-      "featured": false
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1573",
+      "featured": true
     },
     {
       "name": "MAI-Transcribe",
@@ -4115,6 +4129,34 @@
       "featured": false
     },
     {
+      "name": "SeedTTS（豆包语音合成）",
+      "description": "字节跳动火山引擎的语音合成大模型，2026 年 12 月发布 3.0：千种音色、上百语种与方言，支持情感控制、声音复刻（含方言克隆）与指令式配音；2.0 在 SuperCLUE 语音合成竞技场排名第一，中文韵律与情感表达业界领先。网页即开即用并提供 API（含免费试用额度），适合短视频配音、有声书与语音 Agent。",
+      "category": "语音合成（TTS）",
+      "fee": "免费额度/付费",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://www.volcengine.com/product/tts"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2200",
+      "featured": true
+    },
+    {
+      "name": "elevenlabs",
+      "description": "多语言文字转语音服务的标杆，旗舰 Eleven v4（90+ 语言）能从文本语境理解语调、节奏与情感，支持 [whispers] 等内联音频标签与多角色对话；v4 Turbo 约 100ms 延迟面向实时对话；另有专业音色克隆、视频配音（Dubbing v2）、Voice Design 文字生成音色与 Lipsync，Artificial Analysis TTS 榜排名第一。",
+      "category": "语音合成（TTS）",
+      "fee": "免费/付费",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://elevenlabs.io/"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2201",
+      "featured": true
+    },
+    {
       "name": "豆包工作",
       "description": "字节跳动的办公 Agent，本身不是专门的配音工具，但能直接把讲稿、文档转成配音：做 PPT 或讲解视频时按脚本分段合成旁白、导出音频文件（如 voiceover.wav / mp3），配音与字幕、画面一次对齐，省掉另找 TTS 工具这一步。音色取决于它调用的语音模型，官网功能页未单独列出该能力。更多介绍",
       "category": "语音合成（TTS）",
@@ -4221,20 +4263,6 @@
       "featured": false
     },
     {
-      "name": "火山引擎TTS",
-      "description": "火山引擎的语音合成",
-      "category": "语音合成（TTS）",
-      "fee": "付费",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://www.volcengine.com/product/tts"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "配音神器",
       "description": "有网页端、windows客户端工具，使用比较方便",
       "category": "语音合成（TTS）",
@@ -4243,20 +4271,6 @@
         {
           "label": "URL",
           "url": "https://peiyinshenqi.club/"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "elevenlabs",
-      "description": "多语言文字转语音服务，旗舰 Eleven v4 支持表现力语音合成与多角色对话。",
-      "category": "语音合成（TTS）",
-      "fee": "免费/付费",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://elevenlabs.io/"
         }
       ],
       "more": "",
@@ -4970,7 +4984,7 @@
     },
     {
       "name": "Claude",
-      "description": "Anthropic's AI assistant. Its current public flagship, Claude Fable 5.2, handles demanding coding and knowledge work; Opus 5.5 is the everyday workhorse, while Sonnet and Haiku balance speed and cost. Core strengths: 1. Its flagship currently ranks #1 on the Artificial Analysis Intelligence Index (Fable 5.2, max), with particular strengths in complex coding and professional knowledge work. 2. Claude Code makes changes, runs tests, and investigates bugs across codebases, suited to development tasks that require multiple steps. 3. Cowork combines local files and connected apps to deliver spreadsheets with working formulas, reports, and presentations. 4. Skills, connectors, and subagents can be combined into reusable specialist workflows for recurring team tasks. More Info",
+      "description": "Anthropic's AI assistant for coding and knowledge work. Fable 5.2 targets demanding technical tasks; Opus 5.6 is recommended for daily complex work, with Sonnet 5.6 and Haiku offering faster, lower-cost options. Claude Code edits, tests and debugs code; Cowork works with local files and connected apps to create documents, spreadsheets and presentations. Skills, connectors and subagents support reusable workflows. Claude subscriptions and API usage are billed separately. More Info",
       "category": "AI Assistants & Proprietary Models",
       "fee": "Free/Paid",
       "links": [
@@ -4988,7 +5002,7 @@
     },
     {
       "name": "Gemini",
-      "description": "Google's AI assistant. Flagship Gemini 4 Carbon handles the hardest long-horizon reasoning; Gemini 4 Neon handles complex coding and knowledge work efficiently, while Gemini 4 Hydrogen covers fast everyday agent tasks. Core strengths: 1. Native multimodal understanding across text, images, audio, and video. 2. Deep Google ecosystem integration with authorized Gmail, Drive, and Calendar access. 3. Up to 1M-token context for long documents, code, and video; limits vary by plan. 4. Google Search and Deep Research turn multi-source discovery into structured reports. More Info",
+      "description": "Google's multimodal AI assistant for text, images, audio and video. Carbon targets demanding long-horizon tasks; Neon focuses on efficient coding and knowledge work; Helium supports fast everyday and agent tasks. With permission, it connects to Gmail, Drive and Calendar; Deep Research combines sources into reports, and Gemini agent handles multi-step tasks in supported regions. Context windows reach 1M tokens on eligible plans; features and limits vary by mode, account and region. More Info",
       "category": "AI Assistants & Proprietary Models",
       "fee": "Free/Paid",
       "links": [
@@ -5005,8 +5019,44 @@
       "featured": true
     },
     {
+      "name": "Meta Muse",
+      "description": "🌱 Meta's personal AI agent for travel, shopping, forms and email/calendar tasks, with an isolated VM and approval for sensitive actions. Muse Wonder is rolling out to subscribers and is available via Meta Model API and Muse Code; Wonder Full requires a Muse Code subscription. Muse Ember 1.1 is a low-cost model for high-volume coding and agent subtasks, available via Meta Model API and Muse Code. The API is paid; a third party offers limited free access. Availability varies by region and product. More Info",
+      "category": "AI Assistants & Proprietary Models",
+      "fee": "Free/Paid",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://muse.ai/"
+        },
+        {
+          "label": "API",
+          "url": "https://dev.meta.ai/docs/muse-ember"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1011",
+      "featured": false
+    },
+    {
+      "name": "Grok",
+      "description": "SpaceXAI's AI assistant (formerly xAI). Current flagship: Grok 4.7 (focused on coding and knowledge work, 500K context, text+image input). Differentiation: real-time X data access — its moat is live internet/X posts as an information source; best for real-time news and events.",
+      "category": "AI Assistants & Proprietary Models",
+      "fee": "Free/Paid",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://grok.com/"
+        },
+        {
+          "label": "API",
+          "url": "https://console.x.ai/"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
       "name": "DeepSeek",
-      "description": "DeepSeek's AI assistant, with DeepSeek-V4.1-Flash-1214 available on the web, app, and API. Focuses on low-cost reasoning, coding, and agent tasks with native multimodal understanding, parallel tool calls, and computer use; weights are MIT-licensed. The December update improves long-horizon coding and task efficiency; pricing and the deepseek-flash API alias are unchanged. Benchmark gains are company-reported, and performance varies by task and harness.",
+      "description": "DeepSeek's AI assistant for reasoning, coding, web search and file analysis. DeepSeek-V4.1-Flash-1214 is available on the web, app and API; the model supports multimodal understanding and tool calls, while computer use requires an agent framework and authorization. Open weights use the MIT license; features and charges vary between the app and API.",
       "category": "AI Assistants & Proprietary Models",
       "fee": "Free/Paid",
       "links": [
@@ -5024,7 +5074,7 @@
     },
     {
       "name": "Kimi Chat",
-      "description": "Moonshot AI's AI assistant. Its current flagship, Kimi K3.1 Pro, handles long documents, complex coding, and financial research; a Highspeed variant is also available. Core strengths: 1. Long-document analysis: the model supports up to 1M tokens of context for working across documents and code; app limits depend on the plan. 2. Project development: Kimi Code supports tasks from modifying existing code to building complete projects, including interactive experiences using game engines. 3. Financial research: cross-check figures across financial reports, trace sources, and build financial models, turning source material into analytical workbooks. 4. 3D creation: 3D Make turns text, sketches, or reference images into models, with online previews, editing, and export for 3D printing. More Info",
+      "description": "Moonshot AI's assistant for long-document analysis, coding and research. Kimi K3.1 Pro targets complex tasks, while K3.2 Flash focuses on fast, cost-efficient everyday work; the models support long context and multimodal input. Kimi Code assists project development and 3D Make supports model creation; availability varies by product and plan. More Info",
       "category": "AI Assistants & Proprietary Models",
       "fee": "Free/Paid",
       "links": [
@@ -5077,26 +5127,8 @@
       "featured": false
     },
     {
-      "name": "Grok",
-      "description": "SpaceXAI's AI assistant (formerly xAI). Current flagship: Grok 4.7 (focused on coding and knowledge work, 500K context, text+image input). Differentiation: real-time X data access — its moat is live internet/X posts as an information source; best for real-time news and events.",
-      "category": "AI Assistants & Proprietary Models",
-      "fee": "Free/Paid",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://grok.com/"
-        },
-        {
-          "label": "API",
-          "url": "https://console.x.ai/"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "Qwen",
-      "description": "Alibaba's AI assistant. Flagship Qwen4-Max handles complex coding, knowledge work, and agent tasks. Core strengths: combines text, image, and video understanding with web search and tool use, with up to 1M tokens of model context. API access and quotas follow Model Studio docs; the hosted Qwen4-Max flagship is distinct from separately released open-weight models such as Qwen4-35B-A3B. More Info",
+      "description": "Alibaba Cloud's AI assistant for questions, writing, web search and multimodal content. Qwen4-Max targets coding, knowledge work and agent tasks, with image and video understanding and up to 1M tokens of model context; app features and quotas differ from Model Studio API services. More Info",
       "category": "AI Assistants & Proprietary Models",
       "fee": "Free/Paid",
       "links": [
@@ -5113,60 +5145,56 @@
       "featured": false
     },
     {
-      "name": "Dola",
-      "description": "ByteDance's AI assistant. Current flagship: Doubao-Seed-2.1 Pro. Differentiation: clean, intuitive UI with strong general capabilities — straightforward chat experience for everyday tasks.",
+      "name": "Tencent Yuanbao",
+      "description": "Tencent's AI assistant for questions, search, writing and document processing, with access to its content ecosystem. It supports Hunyuan and DeepSeek models, including Hunyuan Hy4 and Hy4 flash; available models and features depend on the app.",
       "category": "AI Assistants & Proprietary Models",
       "fee": "Free",
       "links": [
         {
           "label": "URL",
-          "url": "https://www.dola.com/"
-        },
-        {
-          "label": "API",
-          "url": "https://www.volcengine.com/product/ark"
+          "url": "https://yuanbao.tencent.com/"
         }
       ],
       "more": "",
       "featured": false
     },
     {
-      "name": "Meta Muse",
-      "description": "🌱 Meta's personal AI agent for booking travel, shopping, forms, and email/calendar work. It runs tasks in an isolated VM and requests approval for sensitive actions. Muse Wonder is planned for subscriber-first rollout in Muse; Wonder is already available through the Meta Model API and Muse Code, while Wonder Full is offered to Muse Code subscribers. Regional rollout for adults, with free and paid plans; check the official site for current access. More Info",
+      "name": "Dola",
+      "description": "ByteDance's AI assistant for chat and work. Supports web research, image and video creation, and voice interaction; Work mode plans multi-step tasks, creates documents, slides and spreadsheets, and can operate a browser or computer. Model options include Dola, GPT, DeepSeek and Grok; availability varies by account, region and plan.",
       "category": "AI Assistants & Proprietary Models",
       "fee": "Free/Paid",
       "links": [
         {
           "label": "URL",
-          "url": "https://muse.ai/"
+          "url": "https://www.dola.com/"
         }
       ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1011",
+      "more": "",
       "featured": false
     },
     {
-      "name": "Kimi K3.1",
-      "description": "Moonshot AI's flagship open-weight model — the 3T-class (2.8T total / 104B active) open-weight model with 1M-token context and native multimodality, strengthened in coding, 3D, and finance. Modified MIT license. More Info",
+      "name": "Qwen open-weight models",
+      "description": "Alibaba Cloud's LLM/VLM family for coding, multilingual and agent tasks. Qwen4-35B-A3B supports multimodal input and 1M context under Apache 2.0; Qwen3.8-Flash-Next uses the Qwen Community License. Licenses vary by model.",
       "category": "Open Source LLMs",
-      "fee": "Free",
+      "fee": "Free weights / Paid hosted API",
       "links": [
         {
-          "label": "Kimi",
-          "url": "https://kimi.moonshot.cn/"
+          "label": "Qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
-          "label": "Hugging Face",
-          "url": "https://huggingface.co/moonshotai/Kimi-K3"
+          "label": "Qwen3.8-Flash-Next",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
         }
       ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1099",
+      "more": "",
       "featured": true
     },
     {
-      "name": "DeepSeek models",
-      "description": "DeepSeek's open-weight model family for reasoning, coding, and agent tasks. Current V4 models use the MIT license and support self-hosting and commercial use; V4.1-Flash-1214 offers native multimodal understanding, 1M-token context, and stronger long-horizon coding, parallel tool calls, and computer use, alongside V4-Pro. R1 (reasoning) and V3 (general-purpose MoE) remain available as earlier releases for research and existing deployments. More Info",
+      "name": "DeepSeek open-weight models",
+      "description": "Models for reasoning, coding and agent tasks. DeepSeek-V4.1-Flash-1214 supports multimodal understanding, long context and tool use; computer use requires an agent framework and authorization. V4, R1 and V3 weights use the MIT license. More Info",
       "category": "Open Source LLMs",
-      "fee": "Free",
+      "fee": "Free weights / Paid hosted API",
       "links": [
         {
           "label": "V4 models",
@@ -5185,106 +5213,108 @@
       "featured": true
     },
     {
-      "name": "Qwen3 / Qwen4",
-      "description": "Alibaba Cloud's open-weight LLM/VLM families — the most complete open model lineup, strong in coding, multilingual, and agentic use. Qwen4-35B-A3B (Apache 2.0) pairs 35B total / 3B active parameters with native multimodality and 1M context; dense VLMs and Qwen3.8-Flash-Next are also available.",
+      "name": "Kimi open-weight models",
+      "description": "Moonshot AI's multimodal models for coding, knowledge work and long-running agent tasks. Kimi K3.1 Pro supports 1M context; its 2.8T total / 104B active parameters require substantial deployment resources. The Kimi K3.1 Pro License adds conditions for certain commercial services. More Info",
       "category": "Open Source LLMs",
-      "fee": "Free",
+      "fee": "Free weights / Paid hosted API; license conditions",
       "links": [
         {
-          "label": "GitHub",
-          "url": "https://github.com/QwenLM/Qwen3"
+          "label": "K3.1 Pro",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
         },
         {
-          "label": "Qwen4",
-          "url": "https://github.com/QwenLM/Qwen4"
+          "label": "K3",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3"
         }
       ],
-      "more": "",
-      "featured": false
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1099",
+      "featured": true
     },
     {
-      "name": "GLM-5.3-Flash",
-      "description": "Zhipu's open-weight (MIT) natively multimodal MoE model supporting 1M context, offering cost-effective coding and agent capabilities at roughly 1/40 the API price of comparable flagships.",
+      "name": "GLM open-weight models",
+      "description": "Zhipu's open-weight family for coding, multimodal understanding and agent tasks. GLM-5.3-Flash supports 1M context under the MIT license; licenses and deployment requirements vary for other models.",
       "category": "Open Source LLMs",
-      "fee": "Free",
+      "fee": "Free weights / Paid hosted API",
       "links": [
         {
-          "label": "Hugging Face",
+          "label": "GLM-5.3-Flash",
           "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "Gemma 4",
-      "description": "Google's open-weight LLM series built on the Gemini architecture — Gemini-derived quality in small, deployable sizes (2B–31B) from on-device to server. Native vision/audio, up to 256K context, and strong multilingual support.",
-      "category": "Open Source LLMs",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/google/gemma.cpp"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "Muse Glimmer",
-      "description": "Meta's 30B-parameter open-weight multimodal model for local agents under Apache 2.0. Supports text/image input, tool use, and 4-bit quantization for consumer GPUs. Distilled from Muse Spark.",
-      "category": "Open Source LLMs",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "Hugging Face",
-          "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "Muse Spark Open",
-      "description": "Meta's open-weight multimodal model for coding and long-running agent tasks, with a 1M-token context. Runs locally through supported inference engines, including MLX on two 512GB M5 Ultra Mac Studios; substantial memory is still required. Uses the Muse Model License with limited commercial terms, not MIT or Apache-2.0: some commercial API resale requires a separate agreement. Hosted APIs are available from partner providers.",
-      "category": "Open Source LLMs",
-      "fee": "Free weights / Paid API; license restrictions",
-      "links": [
-        {
-          "label": "Hugging Face",
-          "url": "https://huggingface.co/collections/meta-models/muse-spark-open"
         },
         {
-          "label": "Official overview",
-          "url": "https://research.meta.ai/blog/muse-spark-open"
+          "label": "Model family",
+          "url": "https://huggingface.co/zai-org"
         }
       ],
       "more": "",
       "featured": false
     },
     {
-      "name": "Llama 4",
-      "description": "Meta's open-weight multimodal model family — the safest choice for ecosystem and deployment support. MoE variants range from Scout (10M-token context) to Maverick (400B total / 17B active); supports text and image input.",
+      "name": "Mistral open-weight models",
+      "description": "Mistral AI's open-weight family for multilingual, reasoning, coding and multimodal tasks. Mistral Large 4 supports 1M context; its Mistral Ecosystem Open-Weight License requires a separate commercial license for model-as-a-service businesses. Other models use different licenses.",
       "category": "Open Source LLMs",
-      "fee": "Free",
+      "fee": "Free weights / Paid hosted API; license conditions",
       "links": [
         {
-          "label": "GitHub",
-          "url": "https://github.com/meta-llama/llama-models"
+          "label": "Large 4",
+          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+        },
+        {
+          "label": "Model family",
+          "url": "https://huggingface.co/mistralai"
         }
       ],
       "more": "",
       "featured": false
     },
     {
-      "name": "Phi-4",
-      "description": "Microsoft's open-weight small language model (SLM) family — efficient small models for on-device and cloud deployment. Includes general, reasoning, multimodal, and vision variants (e.g., Phi-4-mini, Phi-4, Phi-4-multimodal, Phi-4-reasoning-vision).",
+      "name": "Muse open-weight models",
+      "description": "Meta's multimodal models for coding and agent tasks. Glimmer 1.5 is a 30B model for local deployment, with image/video input, 1M+ context and Apache 2.0 licensing. Spark Open is much larger, supports 1M context and needs substantial hardware; its Muse Model License adds commercial conditions for some model-as-a-service providers.",
       "category": "Open Source LLMs",
-      "fee": "Free",
+      "fee": "Free weights / Paid hosted API; Spark Open license conditions",
       "links": [
         {
-          "label": "GitHub",
+          "label": "Glimmer 1.5",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+        },
+        {
+          "label": "Spark Open",
+          "url": "https://huggingface.co/collections/meta-models/muse-spark-open"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "Gemma open-weight models",
+      "description": "Google's open-weight family for on-device to server deployment. Gemma 4 comes in several sizes, accepts text and images, and supports up to 256K context; audio input is available in selected variants.",
+      "category": "Open Source LLMs",
+      "fee": "Free weights / Hosted services may charge",
+      "links": [
+        {
+          "label": "Gemma 4",
+          "url": "https://huggingface.co/google/gemma-4-31B"
+        },
+        {
+          "label": "Model family",
+          "url": "https://huggingface.co/google"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "Phi open-weight models",
+      "description": "Microsoft's small open-weight model family for local and cloud deployment, including general-purpose, reasoning and multimodal variants. Input capabilities and licenses vary by model.",
+      "category": "Open Source LLMs",
+      "fee": "Free weights / Hosted services may charge",
+      "links": [
+        {
+          "label": "Phi Cookbook",
           "url": "https://github.com/microsoft/PhiCookBook"
+        },
+        {
+          "label": "Phi-4 reasoning vision",
+          "url": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B"
         }
       ],
       "more": "",
@@ -5292,9 +5322,9 @@
     },
     {
       "name": "Jev",
-      "description": "TypeSafe AI's decision model returns typed answers and calibrated probabilities instead of generating text. Suited to routing, classification, and agent checks. More Info",
+      "description": "TypeSafe AI's decision model accepts text and images and returns typed answers and calibrated probabilities instead of generating text. Suited to routing, classification, and agent checks. More Info",
       "category": "Decision Models",
-      "fee": "Paid: $0.042",
+      "fee": "Paid: $0.042 standard; Jev 1.16 $0.021 through 2026-12-31 UTC; no free credits, US-only endpoint 1.1×",
       "links": [
         {
           "label": "URL",
@@ -5309,46 +5339,14 @@
       "featured": false
     },
     {
-      "name": "SemIf (formerly OpenJev)",
-      "description": "Independent MIT-licensed project, unaffiliated with Jev or TypeSafe. Reads typed option probabilities from frozen open models without generating text or requiring fine-tuning. Supports local inference on GPU, Apple Silicon, and CPU, plus a browser WebGPU demo.",
-      "category": "Decision Models",
-      "fee": "Free code; bring your own compute",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/TheoLeeCJ/SemIf-OpenJev"
-        },
-        {
-          "label": "Site/Demo",
-          "url": "https://openjev.com/"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "OpenAI Decisions API",
-      "description": "Dedicated decision endpoint returning predicate probabilities, multiple-choice selections, and rubric scores. Useful for routing, filtering, and workflow checks without open-ended text generation.",
-      "category": "Decision Models",
-      "fee": "Paid: $0.10 (uncached)",
-      "links": [
-        {
-          "label": "API Docs & Pricing",
-          "url": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "Gemini Decisions API",
-      "description": "Google's multimodal decision API returns yes/no judgments, multiple-choice answers, and rubric scores with probabilities and confidence. Evaluates multiple questions against shared text, image, audio, video, or PDF input, suited to routing, policy checks, and content grading.",
+      "description": "Google's multimodal decision API, including Gemini Decision 2, returns yes/no judgments, single-choice answers, rubric scores, probabilities, and confidence. Evaluates multiple questions against shared text, images, audio, video, or PDFs for routing, policy checks, and content grading.",
       "category": "Decision Models",
-      "fee": "$0.10; free tier available",
+      "fee": "$0.10; free tier, subject to limits",
       "links": [
         {
-          "label": "Official overview & pricing",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/"
+          "label": "Model & pricing",
+          "url": "https://aistudio.google.com/docs/models/gemini-decision-2"
         },
         {
           "label": "API Docs",
@@ -5359,36 +5357,76 @@
       "featured": false
     },
     {
-      "name": "Microsoft-Decision-1",
-      "description": "Microsoft's decision-scoring model returns calibrated probabilities over fixed answer options instead of generating text. Supports classification, routing, prioritization, and verification through Microsoft Foundry and OpenRouter.",
+      "name": "Cloudflare Clef",
+      "description": "Open-weight decision-model family available on Workers AI for typed judgments and option probabilities. Includes Clef, low-latency Clef-flash, and Clef-omni with audio and video; supported inputs vary by model.",
       "category": "Decision Models",
-      "fee": "$0.042 on OpenRouter",
+      "fee": "$0.038–0.24 by model; see provider for free allowance and model availability",
       "links": [
         {
-          "label": "Foundry",
-          "url": "https://azure.microsoft.com/en-us/products/ai-foundry"
+          "label": "Models",
+          "url": "https://developers.cloudflare.com/workers-ai/models/clef/"
         },
         {
-          "label": "OpenRouter & Pricing",
-          "url": "https://openrouter.ai/microsoft/microsoft-decision-1"
+          "label": "Family overview",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-10-09-clef-omni-workers-ai/"
+        },
+        {
+          "label": "Pricing",
+          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
         }
       ],
       "more": "",
       "featured": false
     },
     {
-      "name": "Cloudflare Clef",
-      "description": "Workers AI decision-model family for typed judgments and option probabilities. Offers multimodal evaluation and a Flash variant for low-latency scoring, integrating with Cloudflare-hosted workflows.",
+      "name": "Microsoft Decision family",
+      "description": "Microsoft's decision-scoring models, including the generally available Decision-1.1, return calibrated probabilities over fixed answer options without generating text. Available through Microsoft Foundry, OpenRouter, and Vercel for classification, routing, and verification.",
       "category": "Decision Models",
-      "fee": "$0.038–0.24 by model; free allowance available",
+      "fee": "Foundry global standard $0.042; regional rates vary",
       "links": [
         {
-          "label": "Workers AI",
-          "url": "https://developers.cloudflare.com/workers-ai/models/clef/"
+          "label": "Announcement & pricing",
+          "url": "https://commandline.microsoft.com/microsoft-decision-model-ga/"
         },
         {
-          "label": "Pricing",
-          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+          "label": "Foundry",
+          "url": "https://aka.ms/decision-1.1"
+        },
+        {
+          "label": "OpenRouter",
+          "url": "https://openrouter.ai/microsoft/microsoft-decision-1.1"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "OpenAI Decisions API",
+      "description": "Dedicated decision endpoint using gpt-6-luna with text and image input to return predicate probabilities, single-choice selections, and rubric scores for routing, filtering, and workflow checks.",
+      "category": "Decision Models",
+      "fee": "Paid: $0.10 uncached base rate; caching, region, and long-context rules apply",
+      "links": [
+        {
+          "label": "API Docs & Pricing",
+          "url": "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "SemIf (formerly OpenJev)",
+      "description": "Independent MIT-licensed decision-readout tool, unaffiliated with Jev or TypeSafe. Reads option probabilities from frozen open models without generating text or fine-tuning; supports local inference and a browser WebGPU demo. Calibrate probabilities on your own data.",
+      "category": "Decision Models",
+      "fee": "Free code; bring your own model and compute",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TheoLeeCJ/SemIf-OpenJev"
+        },
+        {
+          "label": "Site/Demo",
+          "url": "https://openjev.com/"
         }
       ],
       "more": "",
@@ -5529,6 +5567,20 @@
       "featured": false
     },
     {
+      "name": "Local LLM Leaderboard (OpenEvals)",
+      "description": "A leaderboard for picking among quantizations and fine-tunes of the same model, not just for ranking base models. Scores 48 runs across six model families (Qwen4, Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash, Inkling 2 Mini, Flint v1.1, and their fine-tunes) on DeepSWE — 113 agentic coding tasks, one attempt, terminus-2/Pi harness, 2.5× timeout — and puts pass rate, USD per task and wall-clock minutes per task side by side, with a Pareto frontier. Covers API, vLLM, llama.cpp and TabbyAPI, from Q8_0 down to 1-bit quants; all compute runs on Hugging Face Jobs (H200 at $5/h, RTX PRO 6000 at $2.75/h) and every run is reproducible. Complements VRAM-fit estimators like llmrun: those tell you what fits, this tells you what still works once it's quantized. Snapshot as of December 2026 — re-check before citing numbers.",
+      "category": "LLM Leaderboard",
+      "fee": "Free",
+      "links": [
+        {
+          "label": "Space",
+          "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
       "name": "The Aggregate",
       "description": "A free, independent LLM leaderboard that combines public benchmark leaderboards into one daily ranking: a robust IRT model puts every model on an Elo scale with standard errors, every score links to the leaderboard it came from, and any two models can be compared head to head. Also offers a free, no-key MCP server for assistants.",
       "category": "LLM Leaderboard",
@@ -5593,10 +5645,24 @@
       "featured": true
     },
     {
-      "name": "Kimi Code",
-      "description": "Moonshot AI's AI agent CLI that runs in your terminal — stands out with native video input and first-class Chinese-language support. Reads and edits code, runs shell commands, searches files, fetches web pages, and plans next steps based on feedback. Supports AI-native MCP configuration, subagents, lifecycle hooks, and ACP editor integration (Zed, JetBrains). More Info Comparison",
+      "name": "Antigravity",
+      "description": "Google's agent-first coding platform spans desktop and web apps, a terminal CLI, IDE extensions, and an SDK. Delegate parallel agents across projects to code and verify work in the editor, terminal, and browser, then review artifacts such as plans and screenshots. Supports Gemini and selected third-party models, depending on plan. More Info",
       "category": "AI Agent",
-      "fee": "Free",
+      "fee": "Free/Paid",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://antigravity.google/"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1469",
+      "featured": true
+    },
+    {
+      "name": "Kimi Code",
+      "description": "Moonshot AI's AI agent CLI that runs in your terminal — stands out with native video input and first-class Chinese-language support. Reads and edits code, runs shell commands, searches files, fetches web pages, and plans next steps based on feedback. Supports compatible model providers, AI-native MCP configuration, subagents, lifecycle hooks, and ACP editor integration (Zed, JetBrains). More Info Comparison",
+      "category": "AI Agent",
+      "fee": "Free code; model and compute may cost extra",
       "links": [
         {
           "label": "GitHub",
@@ -5611,8 +5677,50 @@
       "featured": true
     },
     {
+      "name": "WorkBuddy",
+      "description": "Tencent’s desktop AI agent plans and carries out office tasks with local files and Office applications, with integrations for WeChat, WeCom, QQ, Lark, and DingTalk.",
+      "category": "AI Agent",
+      "fee": "Free/Paid",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://www.workbuddy.cn/"
+        }
+      ],
+      "more": "",
+      "featured": true
+    },
+    {
+      "name": "Hermes Agent",
+      "description": "Open-source agent by Nous Research with multiple model providers and custom endpoints, cross-session memory, skills, and several runtime environments. More Info",
+      "category": "AI Agent",
+      "fee": "Free code; model and compute may cost extra",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/NousResearch/hermes-agent"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1461",
+      "featured": true
+    },
+    {
+      "name": "DeepSeek Harness",
+      "description": "🌱 DeepSeek's open-source (MIT) agent harness — a full agent runtime (CLI + Web UI) built on an \"everything is a plugin\" architecture with 40+ built-in packages (LLM, MCP, sandbox, skills, subagents, web, shell, etc.). Currently developer preview — breaking changes expected. More Info",
+      "category": "AI Agent",
+      "fee": "Free code; model and compute may cost extra",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/deepseek-ai/deepseek-harness"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1101",
+      "featured": false
+    },
+    {
       "name": "OpenCode",
-      "description": "Open-source AI coding agent with desktop, terminal, mobile and SDK clients. Provider-agnostic — 200+ model providers via Models.dev, including local models; brings free models with no account, parallel sessions, custom agents, skills, plugins and MCP servers. Also offers OpenCode Go, a low-cost curated-model subscription usable from other coding agents via API. More Info",
+      "description": "🌱 Open-source AI coding agent for desktop, terminal, mobile, and SDK. Supports multiple model providers and local models, with free models available without an account; offers parallel sessions, custom agents, skills, plugins, and MCP. Other providers may charge separately. More Info",
       "category": "AI Agent",
       "fee": "Free/Paid",
       "links": [
@@ -5629,38 +5737,10 @@
       "featured": false
     },
     {
-      "name": "oh-my-pi",
-      "description": "Fork of Pi by @can1357. A terminal-native AI agent with the IDE wired in: LSP, DAP debugging, Python/Bun code execution, 40+ providers, and 32 built-in tools. More Info",
-      "category": "AI Agent",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/can1357/oh-my-pi"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1443",
-      "featured": false
-    },
-    {
-      "name": "mu",
-      "description": "Open-source (MIT) AI agent built on Pi, with a CLI and a desktop app for macOS, Windows and Linux (the app is based on AionUi, Apache-2.0). It adds a judgment kernel: at more than 30 decision points a small, fast judge model (Jev by default; a local 322M judge, a classifier or any LLM can take a point instead) makes the routine calls, such as which chunks of a long tool output enter the context, whether a rule-flagged command was asked for, and whether a fetched page or MCP result carries instructions aimed at the model, so the main model keeps its attention for the work. More Info",
-      "category": "AI Agent",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/qybaihe/mu"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1445",
-      "featured": false
-    },
-    {
       "name": "Manus",
-      "description": "🌱 An action engine that goes beyond answering questions to executing tasks and automating workflows. Rebuilt Manus 2.0 (Cascade framework, always-on cloud computer) plus the Cue personal agent shipped Sep 28, 2026. More Info",
+      "description": "🌱 Cloud AI agent that executes research, office, and workflow tasks, with authorized computer use. Its separate Cue personal-agent app has its own access conditions. More Info",
       "category": "AI Agent",
-      "fee": "Free Trial/Paid",
+      "fee": "Free/Paid",
       "links": [
         {
           "label": "URL",
@@ -5672,9 +5752,9 @@
     },
     {
       "name": "Grok Bot",
-      "description": "SpaceXAI's (xAI) always-on AI agent: each Bot runs on a persistent cloud computer (browser, filesystem, terminal) and logs into your existing apps to finish multi-step work in the background while your laptop is closed. Teach a workflow once by screen-recording and it becomes a reusable skill; multiple Bots coordinate in group chats and hand off tasks. Gated to X Subscription (Premium/Super/Ultra) and SuperGrok/Cursor plans; no free tier. More Info",
+      "description": "🌱 SpaceXAI's (xAI) always-on AI agent: each Bot runs on a persistent cloud computer (browser, filesystem, terminal) and logs into your existing apps to finish multi-step work in the background while your laptop is closed. Teach a workflow once by screen-recording and it becomes a reusable skill; multiple Bots coordinate in group chats and hand off tasks. Gated to X Subscription (Premium/Super/Ultra) and SuperGrok/Cursor plans; no free tier. More Info",
       "category": "AI Agent",
-      "fee": "Free Trial/Paid",
+      "fee": "Paid",
       "links": [
         {
           "label": "URL",
@@ -5685,22 +5765,64 @@
       "featured": false
     },
     {
-      "name": "DeepSeek Harness",
-      "description": "🌱 DeepSeek's open-source (MIT) agent harness — a full agent runtime (CLI + Web UI) built on an \"everything is a plugin\" architecture with 40+ built-in packages (LLM, MCP, sandbox, skills, subagents, web, shell, etc.). Currently developer preview — breaking changes expected. More Info",
+      "name": "Pi",
+      "description": "Open-source (MIT) self-extensible AI agent by earendil-works. Modular monorepo with a polished interactive CLI, a unified multi-provider LLM layer, and a plugin architecture; emphasizes supply-chain hardening and sandboxed execution (Gondolin, Docker, OpenShell). More Info",
       "category": "AI Agent",
-      "fee": "Free",
+      "fee": "Free code; model and compute may cost extra",
       "links": [
         {
           "label": "GitHub",
-          "url": "https://github.com/deepseek-ai/deepseek-harness"
+          "url": "https://github.com/earendil-works/pi"
         }
       ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1101",
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1441",
+      "featured": false
+    },
+    {
+      "name": "oh-my-pi",
+      "description": "A Pi fork by @can1357: a terminal-native coding agent with LSP, DAP debugging, code execution, and multiple model providers. More Info",
+      "category": "AI Agent",
+      "fee": "Free code; model and compute may cost extra",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/can1357/oh-my-pi"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1443",
+      "featured": false
+    },
+    {
+      "name": "mu",
+      "description": "Open-source AI agent based on Pi, with CLI and desktop apps. Uses replaceable decision models for routine checks such as context selection, commands, and tool results, with decisions recorded locally. More Info",
+      "category": "AI Agent",
+      "fee": "Free code; model and compute may cost extra",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/qybaihe/mu"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1445",
+      "featured": false
+    },
+    {
+      "name": "Grok build",
+      "description": "xAI's terminal-based AI agent, open-sourced and written in Rust. Runs as a full-screen, mouse-interactive TUI that understands your codebase, edits files, runs shell commands, searches the web, and manages long-running tasks. Supports interactive, headless (scripting/CI), and ACP editor-embedded modes, with MCP servers, skills, plugins, hooks, and sandboxing. More Info",
+      "category": "AI Agent",
+      "fee": "Free code; model and compute may cost extra",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/xai-org/grok-build"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1447",
       "featured": false
     },
     {
       "name": "Devin",
-      "description": "Cognition's autonomous AI software engineer — the pioneer of the assign-a-ticket model: hand tasks to Devin via Slack, Jira or Linear, and it plans, writes code in its own cloud sandbox, runs tests, and opens PRs asynchronously in parallel sessions. Free tier; Core from $20/mo metered by ACUs; Team $500/mo. Windsurf merged into Devin as Devin Desktop (June 2026). More Info",
+      "description": "Cognition’s autonomous software engineering agent takes tasks, writes code and runs tests in cloud environments, and opens PRs asynchronously across parallel sessions. Devin Desktop is based on Windsurf. More Info",
       "category": "AI Agent",
       "fee": "Free/Paid",
       "links": [
@@ -5713,38 +5835,10 @@
       "featured": false
     },
     {
-      "name": "Pi",
-      "description": "Open-source (MIT) self-extensible AI agent by earendil-works. Modular monorepo with a polished interactive CLI, a unified multi-provider LLM layer, and a plugin architecture; emphasizes supply-chain hardening and sandboxed execution (Gondolin, Docker, OpenShell). More Info",
-      "category": "AI Agent",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/earendil-works/pi"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1441",
-      "featured": false
-    },
-    {
-      "name": "Grok build",
-      "description": "xAI's terminal-based AI agent, open-sourced and written in Rust. Runs as a full-screen, mouse-interactive TUI that understands your codebase, edits files, runs shell commands, searches the web, and manages long-running tasks. Supports interactive, headless (scripting/CI), and ACP editor-embedded modes, with MCP servers, skills, plugins, hooks, and sandboxing. More Info",
-      "category": "AI Agent",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/xai-org/grok-build"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1447",
-      "featured": false
-    },
-    {
       "name": "OpenClaw",
       "description": "Open-source, self-hosted AI agent that runs locally and autonomously executes tasks. Connects to WhatsApp, Telegram, Slack, Discord and more, with browser control, system access, and persistent memory. Now maintained by the independent OpenClaw Foundation with OpenAI support; one of the fastest-growing open-source projects. More Info",
       "category": "AI Agent",
-      "fee": "Free",
+      "fee": "Free code; model and compute may cost extra",
       "links": [
         {
           "label": "GitHub",
@@ -5758,7 +5852,7 @@
       "name": "OpenWorker",
       "description": "Open-source, local-first desktop AI coworker by Andrew Ng. Delivers finished work (documents, Slack replies, calendar updates, reports) rather than chat answers. Supports 25+ app connectors, MCP, and bring-your-own-key models (OpenAI, Anthropic, Gemini, DeepSeek, Kimi, Qwen, Ollama, etc.) with local storage of data and credentials. More Info",
       "category": "AI Agent",
-      "fee": "Free",
+      "fee": "Free code; model and compute may cost extra",
       "links": [
         {
           "label": "GitHub",
@@ -5770,9 +5864,9 @@
     },
     {
       "name": "autoresearch",
-      "description": "An autonomous AI agent for machine learning research by Karpathy. It can formulate hypotheses, modify training code, run experiments, and evaluate results autonomously to find performance improvements. More Info",
+      "description": "Karpathy’s open-source automated research framework iteratively edits code and runs experiments to improve single-GPU nanochat training. Requires a compatible NVIDIA GPU. More Info",
       "category": "AI Agent",
-      "fee": "Free",
+      "fee": "Free code; model and compute may cost extra",
       "links": [
         {
           "label": "GitHub",
@@ -5783,52 +5877,10 @@
       "featured": false
     },
     {
-      "name": "ml-intern",
-      "description": "An open-source, autonomous AI agent by Hugging Face designed to function as a specialized Machine Learning Engineer. It handles the end-to-end ML lifecycle, including researching papers, writing code, running experiments, and shipping models to the Hugging Face Hub. More Info",
-      "category": "AI Agent",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/huggingface/ml-intern"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1453",
-      "featured": false
-    },
-    {
-      "name": "msitarzewski/agency-agents",
-      "description": "Open-source AI agency toolkit with 230+ specialized agent personas across engineering, design, marketing, sales, finance, game dev, healthcare, and more. Features ready-to-use agent personalities, workflow templates, deliverables, and a native desktop app to browse/install agents into Claude Code, Cursor, Codex, Gemini, Kimi Code, Aider, and other AI dev tools. More Info",
-      "category": "AI Agent",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/msitarzewski/agency-agents"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1455",
-      "featured": false
-    },
-    {
-      "name": "Hermes Agent",
-      "description": "Open-source agentic framework built by NousResearch, fine-tuned on Hermes models with strong tool calling and reasoning capabilities for building autonomous AI agents. More Info",
-      "category": "AI Agent",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/NousResearch/hermes-agent"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1461",
-      "featured": false
-    },
-    {
       "name": "DeepTutor",
       "description": "An agent-native learning workspace by HKUDS that unifies AI tutoring, problem solving, quiz generation, research, visualization, and mastery practice. Features multi-engine RAG, persistent memory, Partners/My Agents, and live coding CLI integration. More Info",
       "category": "AI Agent",
-      "fee": "Free",
+      "fee": "Free code; model and compute may cost extra",
       "links": [
         {
           "label": "GitHub",
@@ -5842,7 +5894,7 @@
       "name": "potpie-ai/potpie",
       "description": "Open Source AI Agents for your codebase in minutes. Use pre-built agents for Q&A, Testing, Debugging and System Design or create your own purpose-built agents. More Info",
       "category": "AI Agent",
-      "fee": "Free Trial",
+      "fee": "Free code; see site for hosted service",
       "links": [
         {
           "label": "URL",
@@ -5857,10 +5909,24 @@
       "featured": false
     },
     {
-      "name": "CLI-Anything",
-      "description": "An open-source framework that makes all software agent-native — auto-generates production-ready CLIs for any application via a 7-phase pipeline, enabling AI agents to control any desktop software. Supports 16+ AI agent platforms including Claude Code, OpenClaw, Codex and includes CLI-Hub for community CLI discovery. More Info",
+      "name": "msitarzewski/agency-agents",
+      "description": "Open-source AI agency toolkit with 230+ specialized agent personas across engineering, design, marketing, sales, finance, game dev, healthcare, and more. Features ready-to-use agent personalities, workflow templates, deliverables, and a native desktop app to browse/install agents into Claude Code, Cursor, Codex, Gemini, Kimi Code, Aider, and other AI dev tools. More Info",
       "category": "AI Agent",
-      "fee": "Free",
+      "fee": "Free code; model and compute may cost extra",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/msitarzewski/agency-agents"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1455",
+      "featured": false
+    },
+    {
+      "name": "CLI-Anything",
+      "description": "Open-source HKU framework that generates CLI harnesses for agents to operate applications, with CLI-Hub for discovery and installation. Requires the target software and a compatible agent; results depend on the application. More Info",
+      "category": "AI Agent",
+      "fee": "Free code; model and compute may cost extra",
       "links": [
         {
           "label": "GitHub",
@@ -5910,20 +5976,6 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1467",
-      "featured": false
-    },
-    {
-      "name": "Antigravity",
-      "description": "Google's agent-first AI coding platform, available as a desktop app, IDE, terminal CLI (agy), and SDK. Supports Gemini 4 Carbon / Neon and Gemini 4 Hydrogen, alongside third-party models such as Claude and GPT-OSS; model access depends on the plan. Editor/Manager views coordinate multiple agents with a browser, terminal, verifiable Artifacts, subagents, hooks, and scheduled tasks. More Info",
-      "category": "Coding Agents",
-      "fee": "Free/Paid",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://antigravity.google/"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1469",
       "featured": false
     },
     {
@@ -6273,8 +6325,72 @@
       "featured": false
     },
     {
+      "name": "Paperclip",
+      "description": "🌱 Open-source AI agent orchestration platform that models AI operations as a company. Define org charts, reporting lines, budgets, and governance policies, then let agents work autonomously within that structure. Supports OpenClaw, Claude Code, Codex, and other agent backends. Heartbeat-based execution with cost controls and audit trails. More Info",
+      "category": "Agent Workspaces & Collaboration",
+      "fee": "Free",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/paperclipai/paperclip"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2237",
+      "featured": false
+    },
+    {
+      "name": "Orca",
+      "description": "🌱 Cross-platform Agent Development Environment (ADE) for orchestrating fleets of parallel AI coding agents. Run Claude Code, Codex, OpenCode, Pi, and any CLI agent side-by-side in isolated git worktrees, compare outputs, and merge the winner. Features mobile companion, terminal splits, Design Mode for capturing Chromium UI elements, GitHub/Linear integration, SSH worktrees, AI diff annotations, and Computer Use. More Info",
+      "category": "Agent Workspaces & Collaboration",
+      "fee": "Free",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://www.onorca.dev"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stablyai/orca"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2239",
+      "featured": false
+    },
+    {
+      "name": "Paseo",
+      "description": "🌱 Open-source agentic development environment that unifies Claude Code, Codex, Copilot, OpenCode, Pi, Antigravity, and Muse Code in one interface. Runs parallel agents in isolated worktrees with built-in orchestration, editor, terminals, diffs, PRs, browser, and a plugin system. Self-hosted, privacy-first, cross-platform desktop/mobile/web/CLI, plus a TypeScript SDK. More Info",
+      "category": "Agent Workspaces & Collaboration",
+      "fee": "Free",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/getpaseo/paseo"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1215",
+      "featured": false
+    },
+    {
+      "name": "Raven",
+      "description": "🌱 Open-source (Apache-2.0) host agent that plans a task as a DAG and dispatches each step to the best-suited agent — built-in research, coding, design and on-call agents, or third-party CLI agents such as Claude Code and Codex over ACP, MCP and A2A. Ships a WebUI, a terminal UI, cross-session memory, and an experimental self-evolution loop that installs a change only after it is verified.",
+      "category": "Agent Workspaces & Collaboration",
+      "fee": "Free",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://raven.evermind.ai"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/EverMind-AI/Raven"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
       "name": "Multica",
-      "description": "Open-source managed agents platform to integrate AI coding agents (Claude Code, Codex, Cursor, Copilot, OpenCode, OpenClaw, Hermes, Gemini, Pi, Kimi, Kiro CLI, and more) into dev teams as first-class teammates. Features task assignment, progress tracking, reusable skills, and local daemon auto-detection of installed agent CLIs. More Info",
+      "description": "🌱 Multica is a source-available, self-hostable team workspace that brings coding agents such as Claude Code, Codex, Cursor, Copilot, and OpenCode onto one shared board for task assignment, progress tracking, and reusable skills. More Info",
       "category": "Agent Workspaces & Collaboration",
       "fee": "Free/Paid",
       "links": [
@@ -6284,20 +6400,6 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1829",
-      "featured": false
-    },
-    {
-      "name": "Paperclip",
-      "description": "Open-source AI agent orchestration platform that models AI operations as a company. Define org charts, reporting lines, budgets, and governance policies, then let agents work autonomously within that structure. Supports OpenClaw, Claude Code, Codex, and other agent backends. Heartbeat-based execution with cost controls and audit trails.",
-      "category": "Agent Workspaces & Collaboration",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/paperclipai/paperclip"
-        }
-      ],
-      "more": "",
       "featured": false
     },
     {
@@ -6361,52 +6463,6 @@
       "featured": false
     },
     {
-      "name": "Orca",
-      "description": "Cross-platform Agent Development Environment (ADE) for orchestrating fleets of parallel AI coding agents. Run Claude Code, Codex, OpenCode, Pi, and any CLI agent side-by-side in isolated git worktrees, compare outputs, and merge the winner. Features mobile companion, terminal splits, Design Mode for capturing Chromium UI elements, GitHub/Linear integration, SSH worktrees, AI diff annotations, and Computer Use.",
-      "category": "Agent Workspaces & Collaboration",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "Website",
-          "url": "https://www.onorca.dev"
-        },
-        {
-          "label": "GitHub",
-          "url": "https://github.com/stablyai/orca"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "Paseo",
-      "description": "🌱 Open-source agentic development environment that unifies Claude Code, Codex, Copilot, OpenCode, Pi, Antigravity, and Muse Code in one interface. Runs parallel agents in isolated worktrees with built-in orchestration, editor, terminals, diffs, PRs, browser, and a plugin system. Self-hosted, privacy-first, cross-platform desktop/mobile/web/CLI, plus a TypeScript SDK. More Info",
-      "category": "Agent Workspaces & Collaboration",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/getpaseo/paseo"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1215",
-      "featured": false
-    },
-    {
-      "name": "AgentsMesh",
-      "description": "The AI Agent Workforce Platform. Self-hostable remote AI workstations (AgentPods) with PTY sandbox + git worktree isolation, multi-agent collaboration via channels and pod bindings, built-in Kanban with MR/PR integration, per-pod MCP server. Supports Claude Code, Codex CLI, Gemini CLI, Aider, OpenCode.",
-      "category": "Agent Workspaces & Collaboration",
-      "fee": "Free (BSL-1.1)",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/AgentsMesh/AgentsMesh"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "Kortix",
       "description": "The open-source AI Management System — run a company's agent workforce with agents, skills, memory and 3,000+ connectors as files in one git repo you own; each session boots its own isolated Linux machine, and work lands through a human-reviewed change request. Self-host or managed cloud, any model with your own keys.",
       "category": "Agent Workspaces & Collaboration",
@@ -6439,38 +6495,6 @@
       "featured": false
     },
     {
-      "name": "Raven",
-      "description": "🌱 Open-source (Apache-2.0) host agent that plans a task as a DAG and dispatches each step to the best-suited agent — built-in research, coding, design and on-call agents, or third-party CLI agents such as Claude Code and Codex over ACP, MCP and A2A. Ships a WebUI, a terminal UI, cross-session memory, and an experimental self-evolution loop that installs a change only after it is verified.",
-      "category": "Agent Workspaces & Collaboration",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "Website",
-          "url": "https://raven.evermind.ai"
-        },
-        {
-          "label": "GitHub",
-          "url": "https://github.com/EverMind-AI/Raven"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "Microsoft Agent Framework",
-      "description": "Microsoft's MIT-licensed framework for production AI agents and multi-agent workflows, and the recommended successor to archived AutoGen. Supports Python and .NET, multiple model providers, graph-based orchestration, checkpointing, human approval, and OpenTelemetry observability. Suitable for teams that need durable, inspectable workflows from local development to cloud deployment; model and hosting costs depend on the chosen services.",
-      "category": "Agent Frameworks & Runtimes",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/microsoft/agent-framework"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "LangGraph",
       "description": "LangChain's low-level orchestration framework for building stateful, multi-agent LLM applications as graphs. Models workflows as nodes and edges with persistent state, checkpointing, and human-in-the-loop interrupt/resume, making long-running, fault-tolerant agents easier to build, debug, and observe. Ships graph/state primitives, a Studio visual debugger, and LangGraph Platform for durable execution, persistence, and streaming at scale. Works with any model provider; Python and JS/TS. More Info",
       "category": "Agent Frameworks & Runtimes",
@@ -6486,6 +6510,20 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1366",
+      "featured": true
+    },
+    {
+      "name": "Microsoft Agent Framework",
+      "description": "Microsoft's MIT-licensed framework for production AI agents and multi-agent workflows, and the recommended successor to archived AutoGen. Supports Python and .NET, multiple model providers, graph-based orchestration, checkpointing, human approval, and OpenTelemetry observability. Suitable for teams that need durable, inspectable workflows from local development to cloud deployment; model and hosting costs depend on the chosen services.",
+      "category": "Agent Frameworks & Runtimes",
+      "fee": "Free",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/microsoft/agent-framework"
+        }
+      ],
+      "more": "",
       "featured": false
     },
     {
@@ -6588,7 +6626,7 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1425",
-      "featured": false
+      "featured": true
     },
     {
       "name": "Cua",
@@ -6783,6 +6821,20 @@
         {
           "label": "GitHub",
           "url": "https://github.com/Egonex-AI/Understand-Anything"
+        }
+      ],
+      "more": "",
+      "featured": false
+    },
+    {
+      "name": "Claude-Mem",
+      "description": "Apache-2.0 cross-session memory system for coding agents (Claude Code, Codex, Gemini CLI, OpenClaw, OpenCode, Copilot). Captures tool activity via hooks, compresses observations into SQLite/FTS5 + vector storage, and returns progressive-disclosure context on demand. Connects via local stdio (npx -y claude-mem@17.18.1 mcp, zero API key for reads) or OAuth 2.1 Streamable HTTP (https://cmem.ai/api/mcp).",
+      "category": "Agent Memory & Context",
+      "fee": "Free",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/thedotmack/claude-mem"
         }
       ],
       "more": "",
@@ -7159,6 +7211,20 @@
       "featured": false
     },
     {
+      "name": "ollama",
+      "description": "Get up and running with Llama, Qwen, DeepSeek, Gemma, and other large language models locally. More Info",
+      "category": "General LLM Applications",
+      "fee": "Free",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1568",
+      "featured": true
+    },
+    {
       "name": "Google AI Studio",
       "description": "Google's web workspace for prototyping with Gemini models, including Gemini 4 Carbon / Neon / Hydrogen. Experiment with prompts and multimodal inputs, then create an API key for applications. Model access, quotas, and API billing depend on the selected model and account; using the studio does not make every model's API usage free. Available regions",
       "category": "General LLM Applications",
@@ -7269,20 +7335,6 @@
       "featured": false
     },
     {
-      "name": "ollama",
-      "description": "Get up and running with Llama, Qwen, DeepSeek, Gemma, and other large language models locally.",
-      "category": "General LLM Applications",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/ollama/ollama"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "langchain",
       "description": "LangChain is a framework for developing applications powered by language models.",
       "category": "General LLM Applications",
@@ -7329,20 +7381,6 @@
       "featured": false
     },
     {
-      "name": "WFGY ProblemMap",
-      "description": "Open-source RAG failure-mode checklist and diagnostics toolkit for LLM pipelines (data, embeddings, retrievers, tools, evaluation). MIT-licensed and used by several labs and infra projects as a practical RAG debugging guide.",
-      "category": "General LLM Applications",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/onestardao/WFGY/blob/main/ProblemMap/README.md"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
       "name": "screenshot-to-code",
       "description": "Converts screenshots, mockups, Figma designs, and screen recordings into clean, functional code. Supports major multimodal models from Gemini, OpenAI, and Anthropic, and output stacks such as HTML+Tailwind, React, Vue, and Bootstrap. Also supports URL cloning and video-to-code conversion.",
       "category": "General LLM Applications",
@@ -7368,20 +7406,6 @@
         }
       ],
       "more": "",
-      "featured": false
-    },
-    {
-      "name": "OpenRouter",
-      "description": "A unified API gateway for 500+ AI models (OpenAI, Anthropic, Google, DeepSeek, etc. across 80+ providers) behind a single OpenAI-compatible API key. Pass-through pricing with a 5.5% credit-purchase fee; smart routing with automatic failover, free :free models, and BYOK. Processes 10+ trillion tokens/day; being acquired by Stripe (2026). More Info",
-      "category": "General LLM Applications",
-      "fee": "Free/Paid",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://openrouter.ai/"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/990",
       "featured": false
     },
     {
@@ -7695,6 +7719,24 @@
       "featured": true
     },
     {
+      "name": "Muse Image 2",
+      "description": "Meta's image model (2026-12-16): exact pixel sizes from 1:4 to 4:1 at up to ~4.6 MP, up to 10 images per request, natural-language edits that keep everything you didn't ask to change, and up to 10 input images cited as @Image1, @Image2. $0.01 per image. Best at multi-image editing (Arena #4) — the capability that feeds Muse Video 2 storyboards.",
+      "category": "AI Image Creation and UI Design",
+      "fee": "Free/Paid",
+      "links": [
+        {
+          "label": "Muse",
+          "url": "https://muse-video.app/"
+        },
+        {
+          "label": "Model card",
+          "url": "https://research.meta.ai/blog/muse-video2-and-image2"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2279",
+      "featured": false
+    },
+    {
       "name": "Flux",
       "description": "Black Forest Labs' image and video model family; current lineup FLUX 3.1 Image / 3.1 Video covers text-to-image, inpainting, multi-reference editing, and image-to-video with strong speed at high resolutions. Open-weight FLUX 3 Image Klein (5.6B) is available for local and low-latency use. Per-MP/second billing. More Info",
       "category": "AI Image Creation and UI Design",
@@ -7931,6 +7973,20 @@
       "featured": true
     },
     {
+      "name": "Higgsfield",
+      "description": "Multi-model AI video studio: one subscription fronts 15+ third-party frontier models (Seedance, Kling, Veo, Sora, Nano Banana, etc.) behind a unified credit wallet. Differentiated by 70+ deterministic cinematic camera-move presets, Soul ID cross-shot character consistency (trainable from 5+ photos), and an own Soul image model; aimed at marketers and social-content teams. More Info",
+      "category": "Video Creation",
+      "fee": "Free/Paid",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://higgsfield.ai/"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1058",
+      "featured": true
+    },
+    {
       "name": "Wan / HappyWan",
       "description": "🌱 Alibaba's video generation model family, including Wan 3.0 and HappyWan. Supports text and multimodal references for video generation and editing. Detailed introduction (Chinese)",
       "category": "Video Creation",
@@ -7964,6 +8020,42 @@
         }
       ],
       "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1103",
+      "featured": false
+    },
+    {
+      "name": "HyperFrames",
+      "description": "🌱 HeyGen's open-source framework for rendering deterministic MP4 video from HTML/CSS, media, and seekable animations — the first code-level \"write HTML, get video\" tool in this list. Agent-native: ships 21 skills, a /hyperframes router, and a Claude Code plugin; runs as a local CLI, agent skills, or the render core behind hosted workflows. Apache-2.0, 67k★, very actively maintained. More Info",
+      "category": "Video Creation",
+      "fee": "Free",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/heygen-com/hyperframes"
+        },
+        {
+          "label": "URL",
+          "url": "https://hyperframes.dev"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1348",
+      "featured": false
+    },
+    {
+      "name": "Muse Video 2",
+      "description": "🌱 Meta Superintelligence Labs' video model (2026-12-16): 4–30s clips at 720p/24fps with native audio — dialogue, SFX and music generated together with the picture — plus multi-shot planning, continuation from the last frame, and natural-language editing (swap a character, restyle, adjust camera or sound). Takes up to 20 images + 5 videos + 5 audio clips as references; $0.08 per generated or input second, so a 30s take is $2.40. Limits: 720p only, no separate last-frame input, audio can't always be muted.",
+      "category": "Video Creation",
+      "fee": "Free/Paid",
+      "links": [
+        {
+          "label": "Muse",
+          "url": "https://muse-video.app/"
+        },
+        {
+          "label": "Model card",
+          "url": "https://research.meta.ai/blog/muse-video2-and-image2"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2277",
       "featured": false
     },
     {
@@ -8097,38 +8189,6 @@
       "featured": false
     },
     {
-      "name": "HyperFrames",
-      "description": "HeyGen's open-source framework for rendering deterministic MP4 video from HTML/CSS, media, and seekable animations — the first code-level \"write HTML, get video\" tool in this list. Agent-native: ships 21 skills, a /hyperframes router, and a Claude Code plugin; runs as a local CLI, agent skills, or the render core behind hosted workflows. Apache-2.0, 67k★, very actively maintained. More Info",
-      "category": "Video Creation",
-      "fee": "Free",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/heygen-com/hyperframes"
-        },
-        {
-          "label": "URL",
-          "url": "https://hyperframes.dev"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1348",
-      "featured": false
-    },
-    {
-      "name": "Higgsfield",
-      "description": "Multi-model AI video studio: one subscription fronts 15+ third-party frontier models (Seedance, Kling, Veo, Sora, Nano Banana, etc.) behind a unified credit wallet. Differentiated by 70+ deterministic cinematic camera-move presets, Soul ID cross-shot character consistency (trainable from 5+ photos), and an own Soul image model; aimed at marketers and social-content teams. More Info",
-      "category": "Video Creation",
-      "fee": "Free/Paid",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://higgsfield.ai/"
-        }
-      ],
-      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1058",
-      "featured": false
-    },
-    {
       "name": "Palmier Pro",
       "description": "macOS video editor built for AI (note: closed-source and proprietary since v0.7.6; the repo keeps only the historic GPLv3 sources). Combines professional timeline editing with AI-assisted workflows, generative image/video features using models like Seedance, Kling, and Nano Banana, plus MCP integration so agents such as Claude Code, Codex, Cursor, or the in-app agent can control the editing timeline. Apple Silicon Mac only.",
       "category": "Video Creation",
@@ -8257,8 +8317,22 @@
       "featured": true
     },
     {
+      "name": "OpenRouter",
+      "description": "A unified API gateway for 500+ AI models (OpenAI, Anthropic, Google, DeepSeek, etc. across 80+ providers) behind a single OpenAI-compatible API key. Pass-through pricing with a 5.5% credit-purchase fee; smart routing with automatic failover, free :free models, and BYOK. Processes 10+ trillion tokens/day; being acquired by Stripe (2026). More Info",
+      "category": "AI Infrastructure Platform",
+      "fee": "Free/Paid",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://openrouter.ai/"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/990",
+      "featured": true
+    },
+    {
       "name": "Google Colab",
-      "description": "Google's hosted Jupyter notebook environment — the de facto standard free GPU runtime for ML/AI work: the free tier includes GPU (T4-class) and TPU access with zero setup, Google Drive/GitHub integration, and shareable notebooks. Free-tier limits: ~15–30 dynamic GPU hours/week, sessions up to ~12 hours, 90-minute idle timeout, no availability guarantee. Paid Pro/Pro+ tiers unlock stronger GPUs and longer sessions. The first choice for running, fine-tuning and demoing models when you don't own hardware.",
+      "description": "Google's hosted Jupyter notebook environment — the de facto standard free GPU runtime for ML/AI work: the free tier includes GPU (T4-class) and TPU access with zero setup, Google Drive/GitHub integration, and shareable notebooks. Free-tier limits: ~15–30 dynamic GPU hours/week, sessions up to ~12 hours, 90-minute idle timeout, no availability guarantee. Paid Pro/Pro+ tiers unlock stronger GPUs and longer sessions. The first choice for running, fine-tuning and demoing models when you don't own hardware. More Info",
       "category": "AI Infrastructure Platform",
       "fee": "Free/Paid",
       "links": [
@@ -8267,8 +8341,8 @@
           "url": "https://colab.research.google.com/"
         }
       ],
-      "more": "",
-      "featured": false
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2235",
+      "featured": true
     },
     {
       "name": "Kaggle",
@@ -8300,7 +8374,7 @@
     },
     {
       "name": "together.ai",
-      "description": "The AI Acceleration Cloud. Train, fine-tune-and run inference on AI models blazing fast, at low cost, and at production scale.",
+      "description": "AI cloud purpose-built for open-source generative models: serverless inference endpoints for mainstream open models, fine-tuning, and on-demand GPU clusters, with an OpenAI-compatible API for low-cost, no-ops adoption.",
       "category": "AI Infrastructure Platform",
       "fee": "Free/Paid",
       "links": [
@@ -8309,7 +8383,7 @@
           "url": "https://www.together.ai/"
         }
       ],
-      "more": "",
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2282",
       "featured": false
     },
     {
@@ -8616,7 +8690,7 @@
     },
     {
       "name": "whisper",
-      "description": "OpenAPI open source robust speech recognition model through large-scale weak supervision",
+      "description": "OpenAPI open source robust speech recognition model through large-scale weak supervision More Info",
       "category": "Speech Recognition & Subtitles",
       "fee": "Free",
       "links": [
@@ -8625,8 +8699,8 @@
           "url": "https://github.com/openai/whisper"
         }
       ],
-      "more": "",
-      "featured": false
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/1574",
+      "featured": true
     },
     {
       "name": "MAI-Transcribe",
@@ -8699,6 +8773,34 @@
       "featured": false
     },
     {
+      "name": "SeedTTS (Volcano Engine)",
+      "description": "ByteDance Volcano Engine's speech-synthesis model family. SeedTTS 3.0 (Dec 2026) offers thousands of voices across 100+ languages and dialects, with emotion control, voice cloning (including dialect cloning), and instruction-driven delivery; SeedTTS 2.0 ranks #1 on the SuperCLUE TTS arena, leading in Chinese prosody and emotional expression. Web playground plus API with free trial quota; suits short-video narration, audiobooks, and voice agents.",
+      "category": "Text to Speech (TTS)",
+      "fee": "Free quota/Paid",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://www.volcengine.com/product/tts"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2198",
+      "featured": true
+    },
+    {
+      "name": "elevenlabs",
+      "description": "The benchmark for multilingual text-to-speech. Its flagship Eleven v4 (90+ languages) reads tone, pacing, and emotion from context, follows inline audio tags like [whispers], and handles multi-speaker dialogue; v4 Turbo (~100 ms) targets real-time agents. Professional voice cloning, Dubbing v2, Voice Design text-to-voice, and Lipsync round out a one-stop spoken-audio stack; #1 on the Artificial Analysis TTS ranking.",
+      "category": "Text to Speech (TTS)",
+      "fee": "Free/Paid",
+      "links": [
+        {
+          "label": "URL",
+          "url": "https://elevenlabs.io/"
+        }
+      ],
+      "more": "https://github.com/ikaijua/Awesome-AITools/discussions/2199",
+      "featured": true
+    },
+    {
       "name": "IndexTTS",
       "description": "Bilibili's open-source industrial-grade controllable zero-shot text-to-speech system. Current flagship: IndexTTS-2.5 supports Chinese, English, Japanese, Spanish, and Arabic with emotion control, speaking-speed control, and Pinyin/CMU/Japanese-Kana pronunciation control. Faster inference than 2.0; deployable via vLLM. Online Demo: https://huggingface.co/spaces/IndexTeam/IndexTTS-2.5-Demo Paper: https://arxiv.org/abs/2601.03888",
       "category": "Text to Speech (TTS)",
@@ -8735,20 +8837,6 @@
         {
           "label": "URL",
           "url": "https://www.hailuo.ai/audio"
-        }
-      ],
-      "more": "",
-      "featured": false
-    },
-    {
-      "name": "elevenlabs",
-      "description": "Multilingual text-to-speech service. Its flagship Eleven v4 supports expressive speech and multi-speaker dialogue.",
-      "category": "Text to Speech (TTS)",
-      "fee": "Free/Paid",
-      "links": [
-        {
-          "label": "URL",
-          "url": "https://elevenlabs.io/"
         }
       ],
       "more": "",
