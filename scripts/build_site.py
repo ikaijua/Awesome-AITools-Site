@@ -307,12 +307,15 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), 
     other = "en" if zh else "zh"
     page = replace_content(page, "language", "English" if zh else "中文")
     page = re.sub(r'(<a id="language" href=")[^"]*', lambda m: m[1] + relative(HOMES[other], current), page)
-    doc_url = "https://b23.tv/8VR80yb" if zh else "https://x.com/gaven4/status/2137226207485980788?s=19"
+    doc_url = "https://b23.tv/8VR80yb" if zh else "https://x.com/gaven4/status/2137564084698861775"
     for anchor_id in ("docBanner", "docCta"):
         page, n = re.subn(rf'(<a\b[^>]*\bid="{anchor_id}"[^>]*\bhref=")[^"]*(")', lambda m: m[1] + doc_url + m[2], page)
         if n != 1:
             raise ValueError(f"Expected one anchor #{anchor_id}, got {n}")
     if not zh:
+        page, n = re.subn(r'(<a class="sponsor-banner" id="docBanner"[^>]*><img src=")[^"]*(")', lambda m: m[1] + "assets/sponsors/earth-do-you-copy-cover.jpg" + m[2], page)
+        if n != 1:
+            raise ValueError(f"Expected one docBanner image, got {n}")
         page = page.replace('data-i18n="explore">工具目录', 'data-i18n="explore">Directory').replace('data-i18n="news">AI 周刊 ↗', 'data-i18n="news">AI News ↗').replace('data-i18n="practices">最佳实践', 'data-i18n="practices">Best Practices ↗')
         page = page.replace('placeholder="搜索工具、功能或关键词…" aria-label="搜索工具"', 'placeholder="Search tools, features, or keywords…" aria-label="Search tools"')
         page = replace_content(page, "favoritesOnly", "♡ Saved tools")
