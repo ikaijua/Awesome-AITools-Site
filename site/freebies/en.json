@@ -1,0 +1,338 @@
+{
+  "number": 1617,
+  "lang": "en",
+  "source_url": "https://github.com/ikaijua/Awesome-AITools/discussions/1617",
+  "title": "Free AI Allowances & Deals: Daily Tokens, Credits & Trials",
+  "description": "Curated free LLM allowances and limited-time deals for global users: daily, monthly and new-user credits, free models and claim limits. Always check vendor terms before claiming.",
+  "intro": [
+    {
+      "type": "quote",
+      "text": "Note: This post does not recommend any single aggregator. It simply snapshots the **free programs that vendors publish themselves**, with how to claim them, how to value them, and what to avoid. All allowances come from the vendors' own pages and change constantly — **always check the vendor's current terms before claiming**. The lists below are for reference only — allowances and terms change, so rely on each vendor's live page. This is the **overseas-only** companion to the broader Chinese-language guide on this repo (which also covers China-based tools — see #1616). Vendor names in parentheses after each program indicate who publishes it."
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "1. Latest Deals",
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "Recently highlighted free trials, promotions and discounts; expired offers are removed. Check the vendor's current terms before claiming."
+        },
+        {
+          "type": "subhead",
+          "text": "AWS Quick free plan and new-user trial (AWS)"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Offer: new accounts receive a 30-day Plus trial; a Free plan is also available.",
+            "How to claim: sign up at the [official site](https://aws.amazon.com/quick/) with email or a social account; individual signup requires no AWS account or credit card.",
+            "Limits: in-product use only; check your account for trial and Free plan limits and available models. A fixed 10 hours per month on Free is not confirmed; excluded from cash valuation.",
+            "After the trial: choose Free or a paid plan; check your plan and billing settings.",
+            "Official sources: [pricing](https://aws.amazon.com/quick/pricing/) · [FAQ](https://aws.amazon.com/quick/faqs/)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "2. What \"free allowance\" looks like",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Once you use AI you don't go back, but running out of tokens is the norm. The problem isn't \"is there free allowance\" — it's \"do you know what's claimable today.\""
+        },
+        {
+          "type": "p",
+          "text": "These programs live in three places:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Vendor websites / official client announcement pages",
+            "The vendors' own social accounts",
+            "Screenshots passed around in various groups"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A single allowance is often small (200 credits, 2,000 points, 10k calls), but there are many of them. Added together and valued at official rates, the recurring free credit from these overseas tools runs on the order of a few to ~$15/month (e.g., Drex $5/mo, Zed $10/yr for students), plus free daily generations from Cloudflare and fal. For someone who just wants to start at zero cost without topping up immediately, that's real savings."
+        },
+        {
+          "type": "p",
+          "text": "By cadence, basically these types:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Type",
+            "Typical mechanic",
+            "Trait"
+          ],
+          "rows": [
+            [
+              "Daily",
+              "Client check-in, daily grant",
+              "High frequency, small per claim, manual"
+            ],
+            [
+              "Weekly",
+              "Some platforms' weekly perk",
+              "Mid-size"
+            ],
+            [
+              "Monthly",
+              "Monthly coupon / monthly grant",
+              "Larger, often identity-gated"
+            ],
+            [
+              "New-user pack",
+              "Granted on signup",
+              "One-time, new accounts only"
+            ],
+            [
+              "Limited-time free",
+              "A model at $0 for a window",
+              "Ends at deadline, easiest to miss"
+            ]
+          ],
+          "master": false
+        },
+        {
+          "type": "p",
+          "text": "An unavoidable fact: **many \"daily\" grants require opening the official client / logging in** — you can't claim from the web. So \"install a few clients, tap through every morning\" is the standard move. Tedious but effective."
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title": "3. What's claimable today (core)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Below is a snapshot of free programs the vendors themselves publish on their sites / official clients, compiled from vendors' published terms. It's here so you know what the \"wool\" looks like and at what scale — **specific thresholds, amounts, and validity are always per the vendor's page at the moment**. Each product is merged into one row, with daily / monthly / limited-time & new-user in separate columns; within the table, better-known tools are listed first."
+        },
+        {
+          "type": "subhead",
+          "text": "3.1 What's claimable today (one master table: daily / monthly / limited-time & new-user per product)"
+        },
+        {
+          "type": "quote",
+          "text": "Each product is merged into one row; daily / monthly / limited-time & new-user each occupy a column, and a \"—\" means no such item."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Program",
+            "Daily",
+            "Monthly",
+            "Limited-time & New-user",
+            "Thresholds / notes"
+          ],
+          "rows": [
+            [
+              "[AWS Quick](https://aws.amazon.com/quick/) (AWS)",
+              "—",
+              "Free plan; allowance shown in account",
+              "30-day Plus trial for new users",
+              "Personal signup needs no AWS account or credit card · in-product only · Free plan available after trial · check account for limits and models · excluded from cash valuation"
+            ],
+            [
+              "Cloudflare Workers AI (Cloudflare)",
+              "10,000 Neurons",
+              "—",
+              "—",
+              "Free plan stops when exceeded · resets daily at 00:00 UTC · open-source, GitHub"
+            ],
+            [
+              "Qoder Free plan (Alibaba / Qoder)",
+              "—",
+              "—",
+              "14-day Pro trial with 300 Credits for eligible new users (once per user)",
+              "Free plan gives basic models with daily/monthly limits · in-product · desktop client / IDE / mobile · BYOK"
+            ],
+            [
+              "ElevenLabs Free tier (ElevenLabs)",
+              "—",
+              "10,000 credits",
+              "—",
+              "No card required · resets each billing cycle, unused credits expire · non-commercial · public release must attribute · no video gen"
+            ],
+            [
+              "Zed (Zed Industries)",
+              "—",
+              "—",
+              "14-day trial $5 (GPT-6 Luna)",
+              "In-product · desktop only · shares trial balance with Delta · no credit card · ends after 14 days or when $5 is used · auto-converts to Free"
+            ],
+            [
+              "Drex (Nace.AI)",
+              "—",
+              "$5 model-call credit (unused credit cleared on next monthly grant)",
+              "new user $5 model credit (valid 3 months)",
+              "Account 1+ month old for monthly grant · Google / 30d+ GitHub login (or card check, no charge) · stops when used up, no auto-billing · free grants capped"
+            ],
+            [
+              "OpenCode limited-time free (Anomaly, open-source)",
+              "—",
+              "—",
+              "**11 free models, no account**",
+              "Limited-time · OpenCode client only · see 3.2"
+            ]
+          ],
+          "master": true
+        },
+        {
+          "type": "quote",
+          "text": "Pattern: the \"daily\" column basically all requires \"open the client / log in,\" and most are marked \"in-product use only\" / \"no Pro.\" Reset times aren't unified across vendors — follow the vendor."
+        },
+        {
+          "type": "quote",
+          "text": "The biggest single amounts often have deadlines (end of year, end of month) — **they end on the dot** and are the easiest to miss and the most worth claiming first. Thresholds and validity follow each vendor's current page."
+        }
+      ]
+    },
+    {
+      "id": "sec-4",
+      "title": "3.2 OpenCode: free coding models with no account",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most grants above need a real-name check, a client download, and a daily tap. OpenCode is one of the few that needs **no account and no check-in** — install a client and the free models are available (fal also allows no-login generation). The difference: it gives you a full set of coding models."
+        },
+        {
+          "type": "subhead",
+          "text": "Free models: 11 right now, free for a limited time"
+        },
+        {
+          "type": "p",
+          "text": "On desktop, terminal, or mobile, use `/models`:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "DeepSeek V4.1 Flash 1214 Free, Hy4.1 flash Free, MiMo-V2.6-Flash Free",
+            "Muse Ember 1.1 Free, Tidepool Alpha Free, Flint 1.1 Free",
+            "Hidden models Big Pickle and Iceman Free, Jev 1.13 Free",
+            "Nemotron 3.5 Lightning / Super VL Free"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The site says these are offered for feedback. The list can change at any time — free today doesn't mean free tomorrow."
+        },
+        {
+          "type": "subhead",
+          "text": "Catches to know"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**OpenCode only**: Claude Code, Codex and other tools can't call these free models.",
+            "**Regional and usage limits**: Muse Ember 1.1 Free is only available in certain regions; the two Nemotron 3.5 models are for trial/testing only — do not submit personal or confidential data.",
+            "**Data training & retention**: Big Pickle, Tidepool Alpha, Iceman and Flint 1.1 may use collected data to improve the model (Flint 1.1 retains data for 30 days); Muse Ember 1.1 Free retains data for 30 days and does not use it for training. Check the privacy table before sending sensitive code. Hy4.1 flash Free and DeepSeek V4.1 Flash 1214 Free are marked zero-retention and are not used for training."
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "Go is not a free deal, but it's worth knowing"
+        },
+        {
+          "type": "p",
+          "text": "From $10/mo (Go Plus $40/mo; Go Teams $20/member/mo, 2-member minimum), a single model can be used for up to about $100 of usage at public list prices."
+        },
+        {
+          "type": "p",
+          "text": "But ignore the \"10x\" framing: that's **a usage ceiling, not cash, and it doesn't roll over**. Token unit prices match direct access. The real edge is a bundled allowance, one key for 31 tested models, and a predictable bill. Public list prices are the high end; against OpenRouter's cheapest providers the real gap is about 3x."
+        },
+        {
+          "type": "p",
+          "text": "See the Costs floor in the [OpenCode detailed introduction](https://github.com/ikaijua/Awesome-AITools/discussions/1439)."
+        }
+      ]
+    },
+    {
+      "id": "sec-5",
+      "title": "4. How to tell if a \"deal\" is legit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A good roundup does three things; a bad one just dumps a screenshot. Three layers:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Cast wide (radar)**: scan with very broad keywords (free, credits, tokens, grant, giveaway, plus the English free / credits) hourly — better to over-include than miss one. When filtering, have the model first judge: is it a deal? a relay, a rebate, or just for paying users?",
+            "**Trust official only (verify)**: only claim when the vendor's own account said it, or two+ independent sources corroborate, or the post links directly to the vendor page. **Verify only via the vendor's official path** (from the homepage or official account into the campaign page). Fake campaign pages that look exactly like the real one — skip them all.",
+            "**Keep patrolling (reconcile)**: on listing, copy the vendor's own wording (how much, how to claim, until when); then check daily; if the page shows \"paused / ended,\" delist."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Hard blocklist signals** (whoever posts them):"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Rebate links, invite-code commissions (vendor-official platforms like OpenRouter don't count)",
+            "API relay stations (non-vendor official access platforms)",
+            "Secondhand points, shared accounts, SMS-verification multi-account farming",
+            "\"Top up first to get the gift,\" or \"only for paying users\"",
+            "\"Universal credits\" with no clear list of usable models",
+            "Only runs very old models (ones that pad the totals with stale models)"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "One line: **only touch the ops campaigns vendors publish themselves; stay away from any gray market.**"
+        }
+      ]
+    },
+    {
+      "id": "sec-6",
+      "title": "5. Pitfalls you must know",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "**\"You can claim $X today\" is an estimate, not cash.** Only gift credits and vouchers are spendable; don't treat it as a balance.",
+            "**It won't claim for you.** Client check-ins are manual; automating means writing your own script.",
+            "**Claim state usually lives only in your local browser** — switch device / clear cache and it resets.",
+            "**No expiry reminder** — you have to check often; reset times differ by vendor (e.g., Cloudflare resets daily UTC).",
+            "**Campaigns always end; free allowance always runs out.** Treat it as a door-opener, not your main supply.",
+            "**Small-team aggregator sites can go silent** — key info should come from the vendor.",
+            "**Don't top up or buy accounts just to farm** — not worth it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-7",
+      "title": "6. Who it's for / not for",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**For**: people who want to try models at zero cost first; those running agents / coding assistants / image & video gen who want to save; people helping friends get started.",
+            "**Not for**: those with high productivity / content-creation needs who require stable SLA — for them a paid API is more reliable (e.g., a capable cheap frontier or open-weights model for everyday coding is plenty)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-8",
+      "title": "7. Wrap-up",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Free allowance solves an **information gap**, not a way to do nothing. Permanent free compute doesn't exist; campaigns end; allowances run out. Its value: let you push the first door open without spending a cent. Once it's open, you'll judge for yourself whether paying is worth it."
+        },
+        {
+          "type": "p",
+          "text": "If you know of a public perk not listed here, add it in the comments (vendor + claim entry + verification date) and we'll flatten the information gap together."
+        }
+      ]
+    }
+  ]
+}

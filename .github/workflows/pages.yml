@@ -38,6 +38,7 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p 'test_*.py'
           node --check site/app.js
+          node --check site/freebies.js
           python3 - <<'PY'
           import json, pathlib
           root = pathlib.Path('site')

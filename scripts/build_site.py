@@ -20,6 +20,8 @@ WEEKLY_DIR = ROOT / "site" / "weekly"
 WEEKLY_INDEX = "zh/weekly/"
 BEST_PRACTICES_DIR = ROOT / "site" / "best-practices"
 BEST_PRACTICES_INDEX = "zh/best-practices/"
+FREEBIES_DIR = ROOT / "site" / "freebies"
+FREEBIES_PATHS = {"zh": "zh/freebies/", "en": "en/freebies/"}
 HOMES = {"zh": "", "en": "en/"}
 LANG_CODES = {"zh": "zh-CN", "en": "en"}
 
@@ -383,6 +385,13 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), 
             f'<a href="{escape(practices_external_url)}" target="_blank" rel="noopener" id="hotBestPractices">{escape(labels["hotBestPractices"][index])}</a>',
             page,
         )
+    page, hot_count = re.subn(
+        r'<a\b[^>]*\bid="hotFreebies"[^>]*>.*?</a>',
+        f'<a href="{relative(FREEBIES_PATHS[lang], current)}" id="hotFreebies">{escape(labels["hotFreebies"][index])}</a>',
+        page,
+    )
+    if hot_count != 1:
+        raise ValueError(f"Expected one anchor #hotFreebies, got {hot_count}")
     if not zh:
         page = page.replace('CONTRIBUTING-CN.md', 'CONTRIBUTING.md')
     page = page.replace('style.css?v=sponsors-full-20261006', 'style.css?v=best-practices-v2').replace('app.js?v=static-directory-v1', 'app.js?v=best-practices-v1')
@@ -1069,6 +1078,151 @@ def best_practice_article_page(article, articles, base):
 <footer><a class="brand" href="{home}">Awesome AI Tools</a><p>目录来源：<a href="{REPO}">Awesome-AITools</a> · <a href="{REPO}/blob/main/LICENSE">CC BY 4.0</a></p><a href="#">回到顶部 ↑</a></footer></body></html>'''
 
 
+def load_freebies():
+    docs = {}
+    for lang in ("zh", "en"):
+        path = FREEBIES_DIR / f"{lang}.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if doc.get("lang") != lang or not doc.get("sections"):
+            raise ValueError(f"Invalid freebies JSON: {path}")
+        serialized = json.dumps(doc, ensure_ascii=False).lower()
+        if "aihot" in serialized:
+            raise ValueError(f"AIHOT reference is not allowed in freebies JSON: {path}")
+        masters = 0
+        for section in doc["sections"]:
+            for block in section.get("blocks", []):
+                if block.get("type") == "table":
+                    width = len(block.get("headers", []))
+                    if not width:
+                        raise ValueError(f"Empty table headers in {path}")
+                    for row in block.get("rows", []):
+                        if len(row) != width:
+                            raise ValueError(f"Table row width mismatch in {path}: {row}")
+                    if block.get("master"):
+                        masters += 1
+        if masters != 1:
+            raise ValueError(f"Expected exactly one master table in {path}, got {masters}")
+        docs[lang] = doc
+    return docs
+
+
+def render_freebies_inline(text):
+    parts = []
+    pos = 0
+    for match in _INLINE_RE.finditer(text):
+        if match.start() > pos:
+            parts.append(escape(text[pos:match.start()]))
+        if match.group(1) is not None:
+            parts.append(f"<code>{escape(match.group(1))}</code>")
+        elif match.group(2) is not None:
+            parts.append(f"<strong>{escape(match.group(2))}</strong>")
+        else:
+            parts.append(f'<a href="{escape(match.group(4))}" target="_blank" rel="noopener">{escape(match.group(3))}</a>')
+        pos = match.end()
+    if pos < len(text):
+        parts.append(escape(text[pos:]))
+    return "".join(parts)
+
+
+def _render_freebies_table(block, lang):
+    master = bool(block.get("master"))
+    head_html = "<thead><tr>" + "".join(f"<th scope=\"col\">{render_freebies_inline(h)}</th>" for h in block["headers"]) + "</tr></thead>"
+    rows_html = []
+    for row in block["rows"]:
+        cells = "".join(f"<td>{render_freebies_inline(cell)}</td>" for cell in row)
+        rows_html.append(f"<tr>{cells}</tr>")
+    classes = "freebies-table" + ("" if master else " freebies-table-compact")
+    table_html = f'<div class="freebies-table-wrap"><table class="{classes}"{" data-freebies-table" if master else ""}>{head_html}<tbody>{"".join(rows_html)}</tbody></table></div>'
+    if not master:
+        return table_html
+    zh = lang == "zh"
+    total = len(block["rows"])
+    filters = [
+        ("all", "全部" if zh else "All"),
+        ("daily", "每天可领" if zh else "Daily"),
+        ("monthly", "每月可领" if zh else "Monthly"),
+        ("new", "新人·限时" if zh else "New & limited"),
+    ]
+    buttons = "".join(
+        f'<button type="button" data-freebies-filter="{key}" class="{"active" if key == "all" else ""}" aria-pressed="{"true" if key == "all" else "false"}">{escape(label)}</button>'
+        for key, label in filters
+    )
+    initial_count = f"共 {total} 项" if zh else f"{total} items"
+    empty_text = "没有匹配的条目，换个关键词试试。" if zh else "No matching offers. Try another keyword."
+    search_label = "搜索产品、额度或门槛…" if zh else "Search product, allowance or terms…"
+    tools = (
+        f'<div class="freebies-table-tools"><label class="freebies-search"><span aria-hidden="true">⌕</span>'
+        f'<input type="search" data-freebies-search placeholder="{escape(search_label)}" aria-label="{escape(search_label)}"></label>'
+        f'<div class="freebies-filters" role="group" aria-label="{"按领取频率筛选" if zh else "Filter by cadence"}">{buttons}</div>'
+        f'<span class="freebies-count" data-freebies-count aria-live="polite">{initial_count}</span></div>'
+    )
+    empty_html = f'<p class="freebies-empty" data-freebies-empty hidden>{escape(empty_text)}</p>'
+    return f'<div class="freebies-table-box" data-freebies-box data-lang="{lang}">{tools}{table_html}{empty_html}</div>'
+
+
+def render_freebies_blocks(blocks, lang):
+    html = []
+    for block in blocks:
+        kind = block["type"]
+        if kind == "p":
+            html.append(f'<p>{render_freebies_inline(block["text"])}</p>')
+        elif kind == "subhead":
+            html.append(f'<h3>{render_freebies_inline(block["text"])}</h3>')
+        elif kind == "quote":
+            html.append(f'<blockquote class="freebies-note"><p>{render_freebies_inline(block["text"])}</p></blockquote>')
+        elif kind in {"ul", "ol"}:
+            items = "".join(f"<li>{render_freebies_inline(item)}</li>" for item in block["items"])
+            tag = "ul" if kind == "ul" else "ol"
+            cls = "freebies-list" if kind == "ul" else "freebies-list freebies-ol"
+            html.append(f'<{tag} class="{cls}">{items}</{tag}>')
+        elif kind == "table":
+            html.append(_render_freebies_table(block, lang))
+        else:
+            raise ValueError(f"Unsupported freebies block type: {kind}")
+    return "\n".join(html)
+
+
+def freebies_page(doc, base):
+    lang = doc["lang"]
+    zh = lang == "zh"
+    path = FREEBIES_PATHS[lang]
+    other_lang = "en" if zh else "zh"
+    other_href = relative(FREEBIES_PATHS[other_lang], path)
+    home = relative(HOMES[lang], path)
+    assets = relative("", path)
+    title = doc["title"]
+    description = doc["description"]
+    seo = head(
+        title, description, path, FREEBIES_PATHS, base, lang,
+        breadcrumb=[("工具目录" if zh else "Directory", HOMES[lang]), ("免费羊毛" if zh else "Freebies", path)],
+        image=f"og/{lang}.png",
+    )
+    intro_html = render_freebies_blocks(doc.get("intro", []), lang)
+    sections_html = []
+    toc_items = []
+    for section in doc["sections"]:
+        anchor = section["id"]
+        toc_items.append(f'<li><a href="#{escape(anchor)}">{escape(section["title"])}</a></li>')
+        sections_html.append(
+            f'<section class="freebies-section" id="{escape(anchor)}"><h2>{escape(section["title"])}</h2>{render_freebies_blocks(section["blocks"], lang)}</section>'
+        )
+    source_url = escape(doc["source_url"])
+    nav_dir = "工具目录" if zh else "Directory"
+    nav_freebies = "免费羊毛" if zh else "Freebies"
+    cta_text = "查看 GitHub 原帖与最新讨论 ↗" if zh else "View GitHub discussion & replies ↗"
+    toc_title = "本页目录" if zh else "On this page"
+    foot_note = ("内容整理自社区维护的 GitHub Discussion（CC BY 4.0），所有额度、价格与活动规则请以厂商当前页面为准。" if zh
+                 else "Compiled from our community-maintained GitHub Discussion (CC BY 4.0). Allowances and terms are governed by each vendor's current page.")
+    other_label = "English" if zh else "中文"
+    return f'''<!doctype html><html lang="{"zh-CN" if zh else "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description)}"><title>{escape(title)}</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23262523'/%3E%3Ctext x='22' y='72' font-size='70' fill='%23d9fc73'%3E✳%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="{assets}style.css?v=freebies-v1">{seo}</head><body class="category-page freebies-body">
+<header><a class="brand" href="{home}"><span class="mark">✳</span> Awesome AI Tools</a><nav><a href="{home}#directory">{nav_dir}</a><a href="{relative(path, path)}" aria-current="page">{nav_freebies}</a><a class="freebies-github" href="{source_url}" target="_blank" rel="noopener">GitHub ↗</a><a id="language" href="{other_href}">{other_label}</a></nav></header>
+<main class="freebies-shell"><nav class="breadcrumbs" aria-label="{"当前位置" if zh else "Breadcrumb"}"><a href="{home}">{nav_dir}</a><span aria-hidden="true"> / </span><span aria-current="page">{nav_freebies}</span></nav>
+<section class="freebies-hero"><span class="freebies-badge">{"FREE ALLOWANCES" if zh else "FREE TOKENS & CREDITS"}</span><h1>{escape(title)}</h1>{intro_html}<div class="freebies-actions"><a class="primary" href="{source_url}" target="_blank" rel="noopener">{cta_text}</a><a class="subtle" href="{other_href}">{"English version →" if zh else "中文版本 →"}</a></div></section>
+<div class="freebies-layout"><aside class="freebies-aside"><nav class="freebies-toc" aria-label="{toc_title}"><p class="aside-title">{toc_title}</p><ul>{"".join(toc_items)}</ul></nav></aside><div class="freebies-content">{"".join(sections_html)}</div></div>
+<p class="freebies-foot">{escape(foot_note)} <a href="{source_url}" target="_blank" rel="noopener">GitHub Discussions ↗</a></p></main>
+<footer><span class="brand"><span class="mark">✳</span> Awesome AI Tools</span><a href="{home}">{nav_dir}</a></footer><script src="{assets}freebies.js?v=freebies-v1" defer></script></body></html>'''
+
+
 def build(output, base):
     parsed = urlsplit(base)
     if parsed.scheme not in {"https", "http"} or not parsed.netloc or parsed.query or parsed.fragment:
@@ -1083,7 +1237,7 @@ def build(output, base):
         shutil.rmtree(output)
     output.mkdir(parents=True)
     for entry in source.iterdir():
-        if entry.name in {"index.html", "labels.json", "tool_pages.json", "weekly", "best-practices"}:
+        if entry.name in {"index.html", "labels.json", "tool_pages.json", "weekly", "best-practices", "freebies"}:
             continue
         if entry.is_dir():
             shutil.copytree(entry, output / entry.name)
@@ -1143,6 +1297,12 @@ def build(output, base):
                 raise ValueError(f"Duplicate page path: {article_path}")
             pages[article_path] = best_practice_article_page(article, practices, base)
             page_lastmods[article_path] = article["date"]
+    freebies = load_freebies()
+    for lang in ("zh", "en"):
+        freebies_path = FREEBIES_PATHS[lang]
+        if freebies_path in pages:
+            raise ValueError(f"Duplicate page path: {freebies_path}")
+        pages[freebies_path] = freebies_page(freebies[lang], base)
     for path, body in pages.items():
         destination = output / path / "index.html"
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -1155,7 +1315,7 @@ def build(output, base):
         ET.SubElement(url, ns + "loc").text = base + path
         ET.SubElement(url, ns + "lastmod").text = page_lastmods.get(path, snapshot)
     ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
-    (output / "llms.txt").write_text(llms_txt(data, routes, base, issues, practices), encoding="utf-8")
+    (output / "llms.txt").write_text(llms_txt(data, routes, base, issues, practices, freebies), encoding="utf-8")
     (output / "llms-full.txt").write_text(llms_full_txt(data, routes, base), encoding="utf-8")
     (output / ".nojekyll").touch()
     # robots.txt is only honoured at the origin root. On a project subpath it is
@@ -1183,7 +1343,7 @@ def build(output, base):
     return {"base_url": base, "pages": len(pages), "categories": {lang: len(group) for lang, group in routes.items()}, "weekly": len(issues), "best_practices": len(practices)}
 
 
-def llms_txt(data, routes, base, issues=(), practices=()):
+def llms_txt(data, routes, base, issues=(), practices=(), freebies=None):
     """A concise plain-text summary for AI answer engines and their crawlers."""
     lines = ["# Awesome AI Tools", ""]
     lines.append(f"> Bilingual (Chinese/English) directory of {len(data['zh'])} curated AI tools and open-source projects, maintained by the [Awesome-AITools]({REPO}) community.")
@@ -1217,6 +1377,12 @@ def llms_txt(data, routes, base, issues=(), practices=()):
         lines.append(f"- Archive: [最佳实践]({base}{BEST_PRACTICES_INDEX})")
         for article in practices[:20]:
             lines.append(f"- [{article['date']} · {article['title']}]({base}{BEST_PRACTICES_INDEX}{article['slug']}/)")
+        lines.append("")
+    if freebies:
+        lines.append("## Free allowances")
+        lines.append("")
+        lines.append(f"- [大模型免费额度与薅羊毛指南]({base}{FREEBIES_PATHS['zh']})")
+        lines.append(f"- [Free AI Allowances & Deals]({base}{FREEBIES_PATHS['en']})")
         lines.append("")
     lines.append("## Full catalog")
     lines.append("")

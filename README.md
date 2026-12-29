@@ -71,6 +71,16 @@ python3 -m http.server 8000 --directory dist
 - 中文首页：`/`；英文首页：`/en/`。
 - AI 周刊：归档页 `/zh/weekly/`、单期页 `/zh/weekly/<slug>/`。每期内容存放在 `site/weekly/<YYYY-MM-DD>.json`，配套封面图放在 `site/assets/weekly/`；新增 JSON 文件后运行 `python3 scripts/build_site.py` 即可自动生成周刊列表、详情页、锚点目录、`NewsArticle` 结构化数据与 `sitemap.xml` 收录。
 - 最佳实践：归档页 `/zh/best-practices/`、单篇精读页 `/zh/best-practices/<slug>/`。每篇内容存放在 `site/best-practices/<slug>.json`，配套图解放在 `site/assets/best-practices/`；新增 JSON 文件后运行 `python3 scripts/build_site.py` 即可自动生成列表页、带目录与图解的精读页、`TechArticle` 结构化数据、`llms.txt` 与 `sitemap.xml` 收录。
+- 免费羊毛页：中文 `/zh/freebies/`（对应 Discussion #1616）、英文 `/en/freebies/`（对应海外版 Discussion #1617），两页互相切换并带双向 `hreflang`。内容快照分别存放在 `site/freebies/zh.json` 与 `site/freebies/en.json`，`build_site.py` 离线生成带锚点目录的总表页；主表支持纯前端关键词搜索与「每天 / 每月 / 新人·限时」筛选（`site/freebies.js`，不执行 JS 时展示完整表格）。首页「热门资源」中的羊毛贴入口指向这两个站内页面。
+- 同步羊毛贴数据：从 Discussion 更新 `site/freebies/*.json` 需要读取讨论正文的 GitHub Token（构建本身仍离线）：
+
+  ```bash
+  GITHUB_TOKEN=... python3 scripts/sync_freebies.py          # 拉取 #1616/#1617 更新 zh.json / en.json
+  GITHUB_TOKEN=... python3 scripts/sync_freebies.py --check   # 校验快照是否最新，不写文件
+  python3 scripts/build_site.py                               # 重新生成静态页面
+  ```
+
+  同步脚本会自动跳过估值/算价钱章节、校验表格列数，并拒绝把 AIHOT 名称或链接写入快照。
 - 分类页：`/zh/categories/<slug>/`、`/en/categories/<slug>/`。分类页直接包含该语言全部工具说明与链接，不依赖点击或执行 JavaScript。
 - 工具详情页：`/zh/tools/<slug>/`、`/en/tools/<slug>/`。只给 `site/tool_pages.json` 白名单里的工具建页（当前约 90 个高搜索量条目），页面含介绍、费用、官网链接、同类工具与常见问题，并带 SoftwareApplication / FAQPage 结构化数据。白名单是刻意设计的门槛：为全部 306 个条目自动建页会产生大量近重复内容，新增条目时按搜索需求人工补充即可，构建器会校验白名单名称与目录一致。
 - 首页预先渲染首批工具与完整分类导航；JavaScript 为首页补充搜索、费用筛选、收藏与弹窗。
