@@ -503,3 +503,8 @@ body:has(.compare-bar:not([hidden])) footer{padding-bottom:84px}
   .compare-bar{padding:8px 12px}
   .compare-bar-actions{width:100%;margin-left:0;justify-content:flex-end}
 }
+
+/* Keep Hot Resources and Sponsors in their original positions above Hero */
+.sponsors{margin:20px 54px 24px}
+@media(max-width:1100px){.sponsors{margin-left:32px;margin-right:32px}}
+@media(max-width:760px){.sponsors{margin:18px 20px 20px}}

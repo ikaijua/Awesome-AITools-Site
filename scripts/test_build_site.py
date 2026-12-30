@@ -325,10 +325,16 @@ class BuiltSiteTests(unittest.TestCase):
         self.assertIn('href="https://example.com/?a=1&amp;b=2"', rendered)
         self.assertNotIn('<script>', rendered)
 
-    def test_homepage_puts_directory_before_sponsors_without_loading_or_inline_banner_height(self):
+    def test_homepage_keeps_hot_resources_and_sponsors_in_original_top_positions(self):
         for home_path in ('index.html', 'en/index.html'):
             html = (self.output / home_path).read_text()
-            self.assertLess(html.index('id="directory"'), html.index('class="sponsors"'), home_path)
+            pos_hot = html.index('class="hot-resources"')
+            pos_sponsors = html.index('class="sponsors"')
+            pos_hero = html.index('<section class="hero">')
+            pos_dir = html.index('id="directory"')
+            self.assertLess(pos_hot, pos_sponsors, home_path)
+            self.assertLess(pos_sponsors, pos_hero, home_path)
+            self.assertLess(pos_hero, pos_dir, home_path)
             self.assertNotIn('>loading<', html, home_path)
             self.assertNotIn('max-height:360px', html, home_path)
 
