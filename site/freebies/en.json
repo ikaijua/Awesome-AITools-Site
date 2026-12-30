@@ -8,6 +8,10 @@
     {
       "type": "quote",
       "text": "Note: This post does not recommend any single aggregator. It simply snapshots the **free programs that vendors publish themselves**, with how to claim them, how to value them, and what to avoid. All allowances come from the vendors' own pages and change constantly — **always check the vendor's current terms before claiming**. The lists below are for reference only — allowances and terms change, so rely on each vendor's live page. This is the **overseas-only** companion to the broader Chinese-language guide on this repo (which also covers China-based tools — see #1616). Vendor names in parentheses after each program indicate who publishes it."
+    },
+    {
+      "type": "quote",
+      "text": "Prefer a cleaner web view? [Open the Free Allowances web page](https://ikaijua.github.io/Awesome-AITools-Site/en/freebies/) — searchable, filterable by daily / monthly / new-user offers, and easy to read on mobile."
     }
   ],
   "sections": [
