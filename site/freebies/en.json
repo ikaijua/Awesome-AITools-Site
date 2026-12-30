@@ -143,42 +143,42 @@
               "Personal signup needs no AWS account or credit card · in-product only · Free plan available after trial · check account for limits and models · excluded from cash valuation"
             ],
             [
-              "Cloudflare Workers AI (Cloudflare)",
+              "[Cloudflare Workers AI (Cloudflare)](https://developers.cloudflare.com/workers-ai/platform/pricing/)",
               "10,000 Neurons",
               "—",
               "—",
               "Free plan stops when exceeded · resets daily at 00:00 UTC · open-source, GitHub"
             ],
             [
-              "Qoder Free plan (Alibaba / Qoder)",
+              "[Qoder Free plan (Alibaba / Qoder)](https://docs.qoder.com/account/pricing)",
               "—",
               "—",
               "14-day Pro trial with 300 Credits for eligible new users (once per user)",
               "Free plan gives basic models with daily/monthly limits · in-product · desktop client / IDE / mobile · BYOK"
             ],
             [
-              "ElevenLabs Free tier (ElevenLabs)",
+              "[ElevenLabs Free tier (ElevenLabs)](https://elevenlabs.io/pricing)",
               "—",
               "10,000 credits",
               "—",
               "No card required · resets each billing cycle, unused credits expire · non-commercial · public release must attribute · no video gen"
             ],
             [
-              "Zed (Zed Industries)",
+              "[Zed (Zed Industries)](https://zed.dev/docs/account/plans-and-pricing)",
               "—",
               "—",
               "14-day trial $5 (GPT-6 Luna)",
               "In-product · desktop only · shares trial balance with Delta · no credit card · ends after 14 days or when $5 is used · auto-converts to Free"
             ],
             [
-              "Drex (Nace.AI)",
+              "[Drex (Nace.AI)](https://console.nace.ai/docs/drex/reference/pricing)",
               "—",
               "$5 model-call credit (unused credit cleared on next monthly grant)",
               "new user $5 model credit (valid 3 months)",
               "Account 1+ month old for monthly grant · Google / 30d+ GitHub login (or card check, no charge) · stops when used up, no auto-billing · free grants capped"
             ],
             [
-              "OpenCode limited-time free (Anomaly, open-source)",
+              "[OpenCode limited-time free (Anomaly, open-source)](https://opencode.ai/docs/console/models/)",
               "—",
               "—",
               "**11 free models, no account**",
