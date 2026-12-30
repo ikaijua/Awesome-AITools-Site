@@ -9,12 +9,16 @@
 ## 功能
 
 - 中文默认，支持切换英文
-- 按分类浏览、关键词搜索和费用筛选
-- 收藏工具（保存在当前浏览器）
+- 按分类浏览、关键词搜索（关键词高亮）和费用筛选，空结果可一键重置
+- 搜索与筛选状态同步到网址参数（`?q=`、`?fee=`、`?fav=1`），刷新或分享链接不丢状态
+- 收藏工具（保存在当前浏览器，跨标签页同步；弹窗内也可收藏）
 - 完整说明弹窗、官网与 GitHub Discussions 链接
 - 手机和电脑自适应布局
 - 中英文首页与完整静态分类页，无需 JavaScript 也可浏览
-- 每页独立标题、摘要、canonical、语言对应链接与站点地图
+- 每页独立标题、摘要、favicon、canonical、语言对应链接与站点地图
+- 全站统一响应式导航（含「免费羊毛」入口），移动端横向滚动不隐藏入口
+- 首页优先展示搜索与工具目录，热门资源为紧凑胶囊标签，赞助商卡片紧凑且不裁切封面文字
+- 生成品牌化 `404.html`（`noindex`、不收入站点地图，使用绝对 `<base>` 适配任意深层错误网址，支持直接跳转搜索）
 - Open Graph / Twitter 大图分享卡片（中英文各一张，`site/og/`）
 - 构建时输出 `llms.txt`，便于 AI 检索引擎理解站点结构
 - 分类页带面包屑与 ItemList 结构化数据，首页标注 WebSite
@@ -44,6 +48,7 @@ python3 scripts/sync_upstream.py --source ../Awesome-AITools --ref origin/main
 python3 scripts/sync_upstream.py --source ../Awesome-AITools --ref origin/main --check
 python3 -m unittest discover -s scripts -p 'test_*.py'
 node --check site/app.js
+node scripts/test_app_js.js
 ```
 
 提交这次数据更新后，现有 Pages 工作流即可发布。脚本遇到无法解析的条目会报错，避免静默漏掉工具；同步命令本身不提交、不推送，也不设置定时任务。
@@ -83,7 +88,8 @@ python3 -m http.server 8000 --directory dist
   同步脚本会自动跳过估值/算价钱章节、校验表格列数，并拒绝把 AIHOT 名称或链接写入快照。
 - 分类页：`/zh/categories/<slug>/`、`/en/categories/<slug>/`。分类页直接包含该语言全部工具说明与链接，不依赖点击或执行 JavaScript。
 - 工具详情页：`/zh/tools/<slug>/`、`/en/tools/<slug>/`。只给 `site/tool_pages.json` 白名单里的工具建页（当前约 90 个高搜索量条目），页面含介绍、费用、官网链接、同类工具与常见问题，并带 SoftwareApplication / FAQPage 结构化数据。白名单是刻意设计的门槛：为全部 306 个条目自动建页会产生大量近重复内容，新增条目时按搜索需求人工补充即可，构建器会校验白名单名称与目录一致。
-- 首页预先渲染首批工具与完整分类导航；JavaScript 为首页补充搜索、费用筛选、收藏与弹窗。
+- 首页预先渲染首批工具与完整分类导航；JavaScript 为首页补充搜索、费用筛选、收藏与弹窗，支持通过 `?q=关键词&fee=free` 直接打开筛选结果（`fee` 可选 `all/free/mixed/paid/unknown`，`fav=1` 表示只看收藏）。
+- 未知网址由 `dist/404.html` 兜底，页面内搜索表单分别跳转到中英文首页并带上 `?q=`。
 - 每页有独立标题、摘要、canonical 和可用语言的双向 hreflang；仅中文存在的分类不会指向不存在的英文页面。
 - `sitemap.xml` 自动列出全部页面，`lastmod` 取 `site/data.json` 的数据快照日期（每次上游同步都会真实更新页面内容）。
 - 分类页使用真实内容的面包屑与 ItemList 结构化数据，首页标注 WebSite；不添加虚构评分或排名保证。

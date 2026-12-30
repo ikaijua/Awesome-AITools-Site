@@ -315,6 +315,65 @@ class BuiltSiteTests(unittest.TestCase):
         self.assertIn('href="https://example.com/?a=1&amp;b=2"', rendered)
         self.assertNotIn('<script>', rendered)
 
+    def test_homepage_puts_directory_before_sponsors_without_loading_or_inline_banner_height(self):
+        for home_path in ('index.html', 'en/index.html'):
+            html = (self.output / home_path).read_text()
+            self.assertLess(html.index('id="directory"'), html.index('class="sponsors"'), home_path)
+            self.assertNotIn('>loading<', html, home_path)
+            self.assertNotIn('max-height:360px', html, home_path)
+
+    def test_all_pages_carry_favicon_and_freebies_nav(self):
+        for url, page in self.pages.items():
+            raw = (self.output / (url.removeprefix(self.base) or 'index.html') / 'index.html').read_text() \
+                if url != self.base else (self.output / 'index.html').read_text()
+            self.assertIn('rel="icon"', raw, url)
+            freebies_target = self.base + ('zh/freebies/' if page.language.startswith('zh') else 'en/freebies/')
+            resolved = {urljoin(url, href) for href in page.links}
+            self.assertIn(freebies_target, resolved, url)
+
+    def test_clean_description_strips_reference_tails(self):
+        cases = [
+            ('开源的 Python 库。 更多介绍 对比', '开源的 Python 库。'),
+            ('开源工具，支持本地运行, 更多介绍', '开源工具，支持本地运行'),
+            ('Well suited for ads. More Info / Skills', 'Well suited for ads.'),
+            ('Open-source library. More Info Comparison', 'Open-source library.'),
+            ('Runs locally. More Info', 'Runs locally.'),
+            ('OpenAI model for video. Detailed introduction (Chinese)', 'OpenAI model for video.'),
+        ]
+        for raw, expected in cases:
+            self.assertEqual(build_site.clean_description(raw), expected)
+
+    def test_category_cards_clean_tails_labels_and_faq_alignment(self):
+        cat_url = self.base + 'zh/categories/ai-assistants/'
+        raw = (self.output / 'zh/categories/ai-assistants/index.html').read_text()
+        self.assertNotIn('>URL ↗<', raw)
+        self.assertNotIn('更多介绍</p>', raw)
+        en_raw = (self.output / 'en/categories/ai-assistants/index.html').read_text() \
+            if (self.output / 'en/categories/ai-assistants/index.html').exists() else ''
+        self.assertNotIn('>URL ↗<', en_raw)
+        self.assertLess(raw.index('class="results"'), raw.index('category-faq'))
+        self.assertLess(raw.index('category-faq'), raw.index('</main>'))
+        self.assertIn(cat_url, self.pages)
+
+    def test_404_page_is_standalone_noindex_and_excluded_from_sitemap(self):
+        not_found = self.output / '404.html'
+        self.assertTrue(not_found.is_file())
+        html = not_found.read_text()
+        self.assertIn(f'<base href="{self.base}">', html)
+        self.assertIn('noindex', html)
+        self.assertIn('rel="icon"', html)
+        sitemap = (self.output / 'sitemap.xml').read_text()
+        self.assertNotIn('404', sitemap)
+        self.assertNotIn('/404/', {u for u in self.pages if '404' in u})
+
+    def test_static_asset_urls_share_content_hash_version(self):
+        versions = set()
+        for name in ('index.html', 'zh/categories/ai-assistants/index.html', 'zh/freebies/index.html'):
+            html = (self.output / name).read_text()
+            versions.update(re.findall(r'(?:style|app|freebies)\.(?:css|js)\?v=([0-9a-f]{12})', html))
+        self.assertEqual(len(versions), 1, versions)
+        self.assertNotIn('?v=best-practices', (self.output / 'index.html').read_text())
+
     def test_invalid_base_url_is_rejected(self):
         for value in ('relative/path', 'javascript:alert(1)', 'https://example.org/?key=value'):
             with self.subTest(value=value), self.assertRaises(ValueError):
