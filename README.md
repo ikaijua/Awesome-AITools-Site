@@ -9,12 +9,16 @@
 ## 功能
 
 - 中文默认，支持切换英文
-- 按分类浏览、关键词搜索和费用筛选
-- 收藏工具（保存在当前浏览器）
+- 按分类浏览、关键词搜索（关键词高亮）和费用筛选，空结果可一键重置
+- 搜索与筛选状态同步到网址参数（`?q=`、`?fee=`、`?fav=1`），刷新或分享链接不丢状态
+- 收藏工具（保存在当前浏览器，跨标签页同步；弹窗内也可收藏）
 - 完整说明弹窗、官网与 GitHub Discussions 链接
 - 手机和电脑自适应布局
 - 中英文首页与完整静态分类页，无需 JavaScript 也可浏览
-- 每页独立标题、摘要、canonical、语言对应链接与站点地图
+- 每页独立标题、摘要、favicon、canonical、语言对应链接与站点地图
+- 全站统一响应式导航（含「免费羊毛」入口），移动端横向滚动不隐藏入口
+- 首页优先展示搜索与工具目录，热门资源为紧凑胶囊标签，赞助商卡片紧凑且不裁切封面文字
+- 生成品牌化 `404.html`（`noindex`、不收入站点地图，使用绝对 `<base>` 适配任意深层错误网址，支持直接跳转搜索）
 - Open Graph / Twitter 大图分享卡片（中英文各一张，`site/og/`）
 - 构建时输出 `llms.txt`，便于 AI 检索引擎理解站点结构
 - 分类页带面包屑与 ItemList 结构化数据，首页标注 WebSite
@@ -44,6 +48,9 @@ python3 scripts/sync_upstream.py --source ../Awesome-AITools --ref origin/main
 python3 scripts/sync_upstream.py --source ../Awesome-AITools --ref origin/main --check
 python3 -m unittest discover -s scripts -p 'test_*.py'
 node --check site/app.js
+node scripts/test_app_js.js
+node --check site/compare.js
+node scripts/test_compare_js.js
 ```
 
 提交这次数据更新后，现有 Pages 工作流即可发布。脚本遇到无法解析的条目会报错，避免静默漏掉工具；同步命令本身不提交、不推送，也不设置定时任务。
@@ -82,8 +89,12 @@ python3 -m http.server 8000 --directory dist
 
   同步脚本会自动跳过估值/算价钱章节、校验表格列数，并拒绝把 AIHOT 名称或链接写入快照。
 - 分类页：`/zh/categories/<slug>/`、`/en/categories/<slug>/`。分类页直接包含该语言全部工具说明与链接，不依赖点击或执行 JavaScript。
-- 工具详情页：`/zh/tools/<slug>/`、`/en/tools/<slug>/`。只给 `site/tool_pages.json` 白名单里的工具建页（当前约 90 个高搜索量条目），页面含介绍、费用、官网链接、同类工具与常见问题，并带 SoftwareApplication / FAQPage 结构化数据。白名单是刻意设计的门槛：为全部 306 个条目自动建页会产生大量近重复内容，新增条目时按搜索需求人工补充即可，构建器会校验白名单名称与目录一致。
-- 首页预先渲染首批工具与完整分类导航；JavaScript 为首页补充搜索、费用筛选、收藏与弹窗。
+- 工具详情页：`/zh/tools/<slug>/`、`/en/tools/<slug>/`。目录中每个唯一工具名称都有独立静态详情页，首页与分类页卡片点击（标题/卡片主体）都会进入对应详情页（收藏、对比、官网外链按钮独立点击不跳转）。`site/tool_pages.json` 白名单里的精选工具（当前 88 个 slug）保持原有 URL、允许收录（index）并写入 sitemap；其余新详情页设 `noindex,follow` 且不写入 sitemap，避免近重复模板页稀释搜索权重。白名单名称由构建器校验。
+- 优缺点要点：工具详情页与对比页中的「优势与特点 / 限制与注意」摘自 `site/tool_details.json`（来自 Awesome-AITools 项目里该工具对应的 GitHub Discussion 详细介绍页正文与关联楼层，未摘录到的条目不虚构，附原帖链接）。同步命令：`python3 scripts/sync_tool_details.py`（支持 `GITHUB_TOKEN` 提升配额，本地缓存与增量拉取，离线构建不需要 Token）。
+- 模型鹈鹕测试：模型类工具详情页展示 Simon Willison 的「鹈鹕骑自行车 SVG 测试」结果（直接解析 `simonwillison.net` 标签页下博文中链接的画廊表格单元格与原文图片，来自 `simonwillison.net` / `static.simonwillison.net`，SVG 经白名单净化并以 `<img>` 展示，图片下载到 `site/assets/pelicans/` 本地托管并标注原帖/画廊链接与推理档位）。来源映射在 `site/pelican_sources.json`，运行 `python3 scripts/sync_pelicans.py` 更新本地快照。
+- 同类工具对比：首页、分类页和工具详情页的卡片带「+ 对比」按钮，最多选 3 个工具（选第 4 个给出提示，不自动替换），底部悬浮栏可移除/清空并进入 `/zh/compare/` 或 `/en/compare/`（也可用 `?tools=slug1,slug2,slug3` 分享组合）。对比页并排展示费用、分类、优缺点要点、链接、简介；所选工具含模型时额外并排展示鹈鹕测试结果。选择状态按语言保存在浏览器 localStorage。
+- 首页预先渲染首批工具与完整分类导航；JavaScript 为首页补充搜索、费用筛选、收藏与弹窗，支持通过 `?q=关键词&fee=free` 直接打开筛选结果（`fee` 可选 `all/free/mixed/paid/unknown`，`fav=1` 表示只看收藏）。
+- 未知网址由 `dist/404.html` 兜底，页面内搜索表单分别跳转到中英文首页并带上 `?q=`。
 - 每页有独立标题、摘要、canonical 和可用语言的双向 hreflang；仅中文存在的分类不会指向不存在的英文页面。
 - `sitemap.xml` 自动列出全部页面，`lastmod` 取 `site/data.json` 的数据快照日期（每次上游同步都会真实更新页面内容）。
 - 分类页使用真实内容的面包屑与 ItemList 结构化数据，首页标注 WebSite；不添加虚构评分或排名保证。

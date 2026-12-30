@@ -18,8 +18,10 @@ class Page(HTMLParser):
         self.feeds = []
         self.ids, self.names = set(), []
         self.description = ""
+        self.robots = ""
         self.language = ""
         self.title = ""
+        self.h1 = ""
         self.h1_count = 0
         self.active = None
         self.feed(text)
@@ -45,9 +47,11 @@ class Page(HTMLParser):
             self.alternates[a['hreflang']] = a['href']
         if tag == 'meta' and a.get('name') == 'description':
             self.description = a.get('content', '')
+        if tag == 'meta' and a.get('name') == 'robots':
+            self.robots = a.get('content', '')
         if tag == 'meta':
             self.meta.append((a.get('name') or a.get('property'), a))
-        if tag in {'title', 'h3'} or tag == 'script' and a.get('type') in {'application/json', 'application/ld+json'}:
+        if tag in {'title', 'h3', 'h1'} or tag == 'script' and a.get('type') in {'application/json', 'application/ld+json'}:
             self.active = [tag, a.get('type'), '']
 
     def handle_data(self, value):
@@ -60,6 +64,8 @@ class Page(HTMLParser):
                 self.names.append(self.active[2])
             elif tag == 'title':
                 self.title = self.active[2]
+            elif tag == 'h1':
+                self.h1 = self.active[2]
             elif tag == 'script':
                 self.scripts.append(json.loads(self.active[2]))
             self.active = None
@@ -113,7 +119,11 @@ class BuiltSiteTests(unittest.TestCase):
     def test_sitemap_and_page_canonicals_match_exactly(self):
         tree = ET.parse(self.output / 'sitemap.xml')
         urls = [element.text for element in tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-        self.assertCountEqual(urls, self.pages)
+        indexable_urls = {u for u, page in self.pages.items() if 'noindex' not in page.robots}
+        noindex_urls = set(self.pages) - indexable_urls
+        self.assertCountEqual(urls, indexable_urls)
+        self.assertFalse(noindex_urls & set(urls))
+        self.assertTrue(noindex_urls, 'Expected non-whitelist tool pages to carry noindex')
         self.assertEqual(len(set(urls)), len(urls))
         for url, page in self.pages.items():
             self.assertEqual(page.canonicals, [url])
@@ -314,6 +324,99 @@ class BuiltSiteTests(unittest.TestCase):
         self.assertIn('&lt;script&gt;x&lt;/script&gt;', rendered)
         self.assertIn('href="https://example.com/?a=1&amp;b=2"', rendered)
         self.assertNotIn('<script>', rendered)
+
+    def test_homepage_puts_directory_before_sponsors_without_loading_or_inline_banner_height(self):
+        for home_path in ('index.html', 'en/index.html'):
+            html = (self.output / home_path).read_text()
+            self.assertLess(html.index('id="directory"'), html.index('class="sponsors"'), home_path)
+            self.assertNotIn('>loading<', html, home_path)
+            self.assertNotIn('max-height:360px', html, home_path)
+
+    def test_all_pages_carry_favicon_and_freebies_nav(self):
+        for url, page in self.pages.items():
+            raw = (self.output / (url.removeprefix(self.base) or 'index.html') / 'index.html').read_text() \
+                if url != self.base else (self.output / 'index.html').read_text()
+            self.assertIn('rel="icon"', raw, url)
+            freebies_target = self.base + ('zh/freebies/' if page.language.startswith('zh') else 'en/freebies/')
+            resolved = {urljoin(url, href) for href in page.links}
+            self.assertIn(freebies_target, resolved, url)
+
+    def test_clean_description_strips_reference_tails(self):
+        cases = [
+            ('开源的 Python 库。 更多介绍 对比', '开源的 Python 库。'),
+            ('开源工具，支持本地运行, 更多介绍', '开源工具，支持本地运行'),
+            ('Well suited for ads. More Info / Skills', 'Well suited for ads.'),
+            ('Open-source library. More Info Comparison', 'Open-source library.'),
+            ('Runs locally. More Info', 'Runs locally.'),
+            ('OpenAI model for video. Detailed introduction (Chinese)', 'OpenAI model for video.'),
+        ]
+        for raw, expected in cases:
+            self.assertEqual(build_site.clean_description(raw), expected)
+
+    def test_category_cards_clean_tails_labels_and_faq_alignment(self):
+        cat_url = self.base + 'zh/categories/ai-assistants/'
+        raw = (self.output / 'zh/categories/ai-assistants/index.html').read_text()
+        self.assertNotIn('>URL ↗<', raw)
+        self.assertNotIn('更多介绍</p>', raw)
+        en_raw = (self.output / 'en/categories/ai-assistants/index.html').read_text() \
+            if (self.output / 'en/categories/ai-assistants/index.html').exists() else ''
+        self.assertNotIn('>URL ↗<', en_raw)
+        self.assertLess(raw.index('class="results"'), raw.index('category-faq'))
+        self.assertLess(raw.index('category-faq'), raw.index('</main>'))
+        self.assertIn(cat_url, self.pages)
+
+    def test_404_page_is_standalone_noindex_and_excluded_from_sitemap(self):
+        not_found = self.output / '404.html'
+        self.assertTrue(not_found.is_file())
+        html = not_found.read_text()
+        self.assertIn(f'<base href="{self.base}">', html)
+        self.assertIn('noindex', html)
+        self.assertIn('rel="icon"', html)
+        sitemap = (self.output / 'sitemap.xml').read_text()
+        self.assertNotIn('404', sitemap)
+        self.assertNotIn('/404/', {u for u in self.pages if '404' in u})
+
+    def test_static_asset_urls_share_content_hash_version(self):
+        versions = set()
+        for name in ('index.html', 'zh/categories/ai-assistants/index.html', 'zh/freebies/index.html'):
+            html = (self.output / name).read_text()
+            versions.update(re.findall(r'(?:style|app|freebies)\.(?:css|js)\?v=([0-9a-f]{12})', html))
+        self.assertEqual(len(versions), 1, versions)
+        self.assertNotIn('?v=best-practices', (self.output / 'index.html').read_text())
+
+    def test_every_unique_tool_gets_a_detail_page_and_non_whitelist_cards_link_there(self):
+        for lang in ('zh', 'en'):
+            expected = len({t['name'] for t in self.data[lang]})
+            tool_urls = [u for u in self.pages if f'/{lang}/tools/' in u]
+            self.assertEqual(len(tool_urls), expected, lang)
+        spec = json.loads((build_site.ROOT / 'site/tool_pages.json').read_text())
+        wl_zh = {v['zh'] for v in spec.values()}
+        non_wl = next(t for t in self.data['zh'] if t['name'] not in wl_zh)
+        cat_path = build_site.category_routes(self.data)['zh'][non_wl['category']]
+        cat_url = self.base + cat_path
+        cat_html = (self.output / cat_path / 'index.html').read_text()
+        self.assertIn('data-tool-href', cat_html)
+        resolved = {urljoin(cat_url, href) for href in self.pages[cat_url].links}
+        found = [u for u in resolved if u in self.pages and self.pages[u].h1 == non_wl['name']]
+        self.assertTrue(found, (non_wl['name'], cat_url))
+        self.assertIn('noindex', self.pages[found[0]].robots)
+        self.assertNotIn('noindex', (self.output / 'zh/tools/chatgpt/index.html').read_text())
+
+    def test_compare_pages_render_with_payload_and_presets(self):
+        for lang, path in (('zh', 'zh/compare/'), ('en', 'en/compare/')):
+            url = self.base + path
+            self.assertIn(url, self.pages)
+            page = self.pages[url]
+            self.assertEqual(page.h1_count, 1)
+            self.assertIn('noindex', page.robots)
+            raw = (self.output / path / 'index.html').read_text()
+            self.assertIn('id="compareApp"', raw)
+            payloads = [s for s in page.scripts if isinstance(s, dict) and 'tools' in s]
+            self.assertEqual(len(payloads), 1)
+            self.assertGreaterEqual(len(payloads[0]['tools']), 250)
+        # sitemap must not include compare page (noindex)
+        sm = (self.output / 'sitemap.xml').read_text()
+        self.assertNotIn('compare/', sm)
 
     def test_invalid_base_url_is_rejected(self):
         for value in ('relative/path', 'javascript:alert(1)', 'https://example.org/?key=value'):

@@ -1,0 +1,320 @@
+{
+  "meta": {
+    "prompt": "Generate an SVG of a pelican riding a bicycle",
+    "author": "Simon Willison",
+    "blog": "https://simonwillison.net",
+    "tagUrl": "https://simonwillison.net/tags/pelican-riding-a-bicycle/",
+    "noteZh": "来源：Simon Willison 个人博客（simonwillison.net）中的鹈鹕骑自行车 SVG 测试。这是定性趣味测试，不代表模型综合能力排名。",
+    "noteEn": "Source: Simon Willison's blog (simonwillison.net) — the informal pelican-on-a-bicycle SVG prompt. Qualitative fun test, not an overall model ranking."
+  },
+  "specimens": {
+    "gpt63-astra-xhigh": {
+      "model": "GPT-6.3 Astra",
+      "effort": "xhigh",
+      "image": "assets/pelicans/gpt63-astra-xhigh.webp",
+      "alt": "GPT-6.3 Astra pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+      "postDate": "2026-12-11",
+      "galleryUrl": ""
+    },
+    "gpt-6-2-astra-high": {
+      "model": "GPT-6.2 Astra",
+      "effort": "high",
+      "image": "assets/pelicans/gpt-6-2-astra-high.svg",
+      "alt": "gpt-6.2-astra high pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "16 input · 2,885 output tokens 11.55¢",
+      "postUrl": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+      "postDate": "2026-12-11",
+      "galleryUrl": "https://static.simonwillison.net/static/2026/openai-pelicans-november-2026.html"
+    },
+    "claude-sonnet-5-6-max": {
+      "model": "Claude Sonnet 5.6",
+      "effort": "max",
+      "image": "assets/pelicans/claude-sonnet-5-6-max.webp",
+      "alt": "Claude Sonnet 5.6 pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "postDate": "2026-12-21",
+      "galleryUrl": ""
+    },
+    "claude-opus-5-6-max": {
+      "model": "Claude Opus 5.6",
+      "effort": "max",
+      "image": "assets/pelicans/claude-opus-5-6-max.webp",
+      "alt": "Claude Opus 5.6 pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "postDate": "2026-12-21",
+      "galleryUrl": ""
+    },
+    "gemini-4-carbon-high": {
+      "model": "Gemini 4 Carbon",
+      "effort": "high",
+      "image": "assets/pelicans/gemini-4-carbon-high.svg",
+      "alt": "gemini-4-carbon high pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "40 input tokens, 20,305 output = 20.31 cents · 4m 11s",
+      "postUrl": "",
+      "postDate": "",
+      "galleryUrl": "https://static.simonwillison.net/static/2026/gemini-4-pelicans.html"
+    },
+    "gemini-4-argon-high": {
+      "model": "Gemini 4 Argon",
+      "effort": "high",
+      "image": "assets/pelicans/gemini-4-argon-high.svg",
+      "alt": "gemini-4-argon high pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "40 input tokens, 17,158 output = 17.17 cents · 2m 29s",
+      "postUrl": "",
+      "postDate": "",
+      "galleryUrl": "https://static.simonwillison.net/static/2026/gemini-4-pelicans.html"
+    },
+    "deepseek-v4-pro": {
+      "model": "DeepSeek V4 Pro",
+      "effort": "",
+      "image": "assets/pelicans/deepseek-v4-pro.png",
+      "alt": "DeepSeek V4 Pro pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Apr/24/deepseek-v4/",
+      "postDate": "2026-04-24",
+      "galleryUrl": ""
+    },
+    "deepseek-v4-flash": {
+      "model": "DeepSeek V4 Flash",
+      "effort": "",
+      "image": "assets/pelicans/deepseek-v4-flash.png",
+      "alt": "DeepSeek V4 Flash pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Apr/24/deepseek-v4/",
+      "postDate": "2026-04-24",
+      "galleryUrl": ""
+    },
+    "qwen-3-8-max": {
+      "model": "Qwen 3.8 Max",
+      "effort": "",
+      "image": "assets/pelicans/qwen-3-8-max.png",
+      "alt": "Qwen 3.8 Max pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Jul/20/afraid-of-chinese-models/",
+      "postDate": "2026-07-20",
+      "galleryUrl": ""
+    },
+    "kimi-k2-5": {
+      "model": "Kimi K2.5",
+      "effort": "",
+      "image": "assets/pelicans/kimi-k2-5.png",
+      "alt": "Kimi K2.5 pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Jan/27/kimi-k25/",
+      "postDate": "2026-01-27",
+      "galleryUrl": ""
+    },
+    "glm-5-4-max-svg": {
+      "model": "GLM-5.4",
+      "effort": "Max",
+      "image": "assets/pelicans/glm-5-4-max-svg.svg",
+      "alt": "GLM-5.4 Max pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Nov/23/glm-54/",
+      "postDate": "2026-11-23",
+      "galleryUrl": "https://static.simonwillison.net/static/2026/glm-pelican-comparison.html"
+    },
+    "glm-5-4-max-webp": {
+      "model": "GLM-5.4",
+      "effort": "max",
+      "image": "assets/pelicans/glm-5-4-max-webp.webp",
+      "alt": "GLM-5.4 pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Nov/23/glm-54/",
+      "postDate": "2026-11-23",
+      "galleryUrl": ""
+    },
+    "minimax-m2": {
+      "model": "MiniMax M2",
+      "effort": "",
+      "image": "assets/pelicans/minimax-m2.png",
+      "alt": "MiniMax M2 pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2025/Oct/29/minimax-m2/",
+      "postDate": "2025-10-29",
+      "galleryUrl": ""
+    },
+    "grok-4": {
+      "model": "Grok 4",
+      "effort": "",
+      "image": "assets/pelicans/grok-4.png",
+      "alt": "Grok 4 pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2025/Jul/10/grok-4/",
+      "postDate": "2025-07-10",
+      "galleryUrl": ""
+    },
+    "muse-spark-1-2": {
+      "model": "Muse Spark 1.2",
+      "effort": "",
+      "image": "assets/pelicans/muse-spark-1-2.png",
+      "alt": "Muse Spark 1.2 pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Aug/5/muse-code-and-muse-spark-12/",
+      "postDate": "2026-08-05",
+      "galleryUrl": ""
+    },
+    "mistral-large-4": {
+      "model": "Mistral Large 4",
+      "effort": "",
+      "image": "assets/pelicans/mistral-large-4.webp",
+      "alt": "Mistral Large 4 pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Oct/6/le-chonk/",
+      "postDate": "2026-10-06",
+      "galleryUrl": ""
+    },
+    "gemma-4-26b": {
+      "model": "Gemma 4 26B-A4B",
+      "effort": "",
+      "image": "assets/pelicans/gemma-4-26b.png",
+      "alt": "Gemma 4 26B-A4B pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2026/Apr/2/gemma-4/",
+      "postDate": "2026-04-02",
+      "galleryUrl": ""
+    },
+    "phi-4": {
+      "model": "Phi-4",
+      "effort": "",
+      "image": "assets/pelicans/phi-4.svg",
+      "alt": "Phi-4 pelican riding a bicycle (Simon Willison SVG test)",
+      "caption": "",
+      "postUrl": "https://simonwillison.net/2025/Jan/8/phi-4/",
+      "postDate": "2025-01-08",
+      "galleryUrl": ""
+    }
+  },
+  "tools": {
+    "zh": {
+      "ChatGPT": [
+        "gpt63-astra-xhigh",
+        "gpt-6-2-astra-high"
+      ],
+      "Claude": [
+        "claude-sonnet-5-6-max",
+        "claude-opus-5-6-max"
+      ],
+      "Gemini": [
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "DeepSeek": [
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
+      ],
+      "DeepSeek 开放权重模型系列": [
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
+      ],
+      "通义千问": [
+        "qwen-3-8-max"
+      ],
+      "Qwen 开放权重模型系列": [
+        "qwen-3-8-max"
+      ],
+      "月之暗面的 Kimi Chat": [
+        "kimi-k2-5"
+      ],
+      "Kimi 开放权重模型系列": [
+        "kimi-k2-5"
+      ],
+      "智谱AI": [
+        "glm-5-4-max-svg",
+        "glm-5-4-max-webp"
+      ],
+      "GLM 开放权重模型系列": [
+        "glm-5-4-max-svg",
+        "glm-5-4-max-webp"
+      ],
+      "Minimax": [
+        "minimax-m2"
+      ],
+      "Grok": [
+        "grok-4"
+      ],
+      "Meta Muse": [
+        "muse-spark-1-2"
+      ],
+      "Muse 开放权重模型系列": [
+        "muse-spark-1-2"
+      ],
+      "Mistral 开放权重模型系列": [
+        "mistral-large-4"
+      ],
+      "Gemma 开放权重模型系列": [
+        "gemma-4-26b"
+      ],
+      "Phi 开放权重模型系列": [
+        "phi-4"
+      ]
+    },
+    "en": {
+      "ChatGPT": [
+        "gpt63-astra-xhigh",
+        "gpt-6-2-astra-high"
+      ],
+      "Claude": [
+        "claude-sonnet-5-6-max",
+        "claude-opus-5-6-max"
+      ],
+      "Gemini": [
+        "gemini-4-carbon-high",
+        "gemini-4-argon-high"
+      ],
+      "DeepSeek": [
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
+      ],
+      "DeepSeek open-weight models": [
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
+      ],
+      "Qwen": [
+        "qwen-3-8-max"
+      ],
+      "Qwen open-weight models": [
+        "qwen-3-8-max"
+      ],
+      "Kimi Chat": [
+        "kimi-k2-5"
+      ],
+      "Kimi open-weight models": [
+        "kimi-k2-5"
+      ],
+      "GLM": [
+        "glm-5-4-max-svg",
+        "glm-5-4-max-webp"
+      ],
+      "GLM open-weight models": [
+        "glm-5-4-max-svg",
+        "glm-5-4-max-webp"
+      ],
+      "MiniMax": [
+        "minimax-m2"
+      ],
+      "Grok": [
+        "grok-4"
+      ],
+      "Meta Muse": [
+        "muse-spark-1-2"
+      ],
+      "Muse open-weight models": [
+        "muse-spark-1-2"
+      ],
+      "Mistral open-weight models": [
+        "mistral-large-4"
+      ],
+      "Gemma open-weight models": [
+        "gemma-4-26b"
+      ],
+      "Phi open-weight models": [
+        "phi-4"
+      ]
+    }
+  }
+}
