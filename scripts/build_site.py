@@ -23,6 +23,9 @@ BEST_PRACTICES_DIR = ROOT / "site" / "best-practices"
 BEST_PRACTICES_INDEX = "zh/best-practices/"
 FREEBIES_DIR = ROOT / "site" / "freebies"
 FREEBIES_PATHS = {"zh": "zh/freebies/", "en": "en/freebies/"}
+COMPARE_PATHS = {"zh": "zh/compare/", "en": "en/compare/"}
+TOOL_DETAILS_PATH = ROOT / "site" / "tool_details.json"
+PELICANS_PATH = ROOT / "site" / "pelicans.json"
 HOMES = {"zh": "", "en": "en/"}
 LANG_CODES = {"zh": "zh-CN", "en": "en"}
 FAVICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' rx=\'25\' fill=\'%23262523\'/%3E%3Ctext x=\'22\' y=\'72\' font-size=\'70\' fill=\'%23d9fc73\'%3E✳%3C/text%3E%3C/svg%3E">'
@@ -99,7 +102,7 @@ def script_json(value):
 
 def asset_version():
     digest = sha256()
-    for name in ("style.css", "app.js", "freebies.js"):
+    for name in ("style.css", "app.js", "freebies.js", "compare.js"):
         digest.update((ROOT / "site" / name).read_bytes())
     return digest.hexdigest()[:12]
 
@@ -142,6 +145,7 @@ def site_nav(lang, path, active="", language_href="", has_weekly=None, has_pract
     else:
         items.append(("practices", "Best Practices ↗" if not zh else "最佳实践 ↗", practices_external or f"{REPO}/discussions", True))
     items.append(("freebies", "免费羊毛" if zh else "Freebies", relative(FREEBIES_PATHS[lang], path), False))
+    items.append(("compare", "对比" if zh else "Compare", relative(COMPARE_PATHS[lang], path), False))
     items.append(("github", "GitHub ↗", REPO, True))
     links = []
     for key, label, href, external in items:
@@ -230,6 +234,10 @@ def category_navigation(data, routes, lang, current, active=""):
     return "\n".join(result)
 
 
+def slug_of(path_value, lang):
+    return path_value.strip("/").split("/")[-1]
+
+
 def card(tool, lang, index=None, href=None):
     zh = lang == "zh"
     title = escape(tool["name"])
@@ -238,18 +246,26 @@ def card(tool, lang, index=None, href=None):
     category = escape(tool["category"])
     featured = (" · 精选" if zh else " · Featured") if tool["featured"] else ""
     icon = escape(next((c.upper() for c in tool["name"] if c.isalnum()), "✳"))
-    top = f'<span class="tool-icon" aria-hidden="true">{icon}</span><h3>' + (f'<a href="{escape(href)}">{title}</a>' if href else title) + '</h3>'
+    slug = slug_of(href, lang) if href else ""
+    cmp_btn = (f'<button type="button" class="compare-btn" data-compare-slug="{escape(slug)}" '
+               f'data-compare-name="{title}" aria-pressed="false">{"+ 对比" if zh else "+ Compare"}</button>') if slug else ""
+    top = (f'<span class="tool-icon" aria-hidden="true">{icon}</span><h3>'
+           + (f'<a class="card-link" href="{escape(href)}">{title}</a>' if href else title) + '</h3>')
     if index is not None:
-        top += f'<button class="favorite" data-save="{index}" aria-label="{escape(("收藏 " if zh else "Save ") + tool["name"])}" aria-pressed="false">♡</button>'
-        bottom = f'<button class="detail-button" data-detail="{index}">{"详情" if zh else "Details"}</button><a class="visit" href="{escape(tool["links"][0]["url"])}" target="_blank" rel="noopener">{"访问" if zh else "Visit"} ↗</a>'
-        extra = ""
+        top += f'<button type="button" class="favorite" data-save="{index}" aria-label="{escape(("收藏 " if zh else "Save ") + tool["name"])}" aria-pressed="false">♡</button>'
+        bottom = cmp_btn + f'<a class="visit" href="{escape(tool["links"][0]["url"])}" target="_blank" rel="noopener">{"访问" if zh else "Visit"} ↗</a>'
+        extra = " tool-card"
     else:
-        bottom = f'<a href="{escape(href)}">{"工具详情" if zh else "Tool page"} →</a>' if href else ""
-        bottom += "".join(f'<a href="{escape(link["url"])}" target="_blank" rel="noopener">{escape(link_label(link["label"], lang))} ↗</a>' for link in tool["links"])
+        bottom = cmp_btn + "".join(
+            f'<a href="{escape(link["url"])}" target="_blank" rel="noopener">{escape(link_label(link["label"], lang))} ↗</a>'
+            for link in tool["links"][:3])
         if tool["more"]:
             bottom += f'<a href="{escape(tool["more"])}" target="_blank" rel="noopener">{"详细介绍" if zh else "Read more"} ↗</a>'
-        extra = " static-card"
-    return f'<article class="card{extra}"><div class="card-top">{top}</div><div class="card-category">{category}{featured}</div><p class="card-desc">{description}</p><div class="card-bottom"><span class="fee">{fee}</span>{bottom}</div></article>'
+        extra = " static-card tool-card"
+    dh = f' data-tool-href="{escape(href)}"' if href else ''
+    return (f'<article class="card{extra}"{dh}><div class="card-top">{top}</div>'
+            f'<div class="card-category">{category}{featured}</div><p class="card-desc">{description}</p>'
+            f'<div class="card-bottom"><span class="fee">{fee}</span>{bottom}</div></article>')
 
 
 def load_weekly_issues():
@@ -376,6 +392,7 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), 
     practices_external_url = practices[0]["source_url"] if practices and practices[0].get("source_url") else f"{REPO}/discussions"
     other = "en" if zh else "zh"
     page = template.replace('lang="zh-CN"', f'lang="{LANG_CODES[lang]}"', 1)
+    page = page.replace('<body>', f'<body data-compare-lang="{lang}" data-compare-href="{relative(COMPARE_PATHS[lang], current)}">', 1)
     page = re.sub(r'<title>.*?</title>', f'<title>{escape(title)}</title>', page)
     page = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{escape(description)}">', page)
     page = re.sub(
@@ -406,7 +423,6 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), 
         page = replace_content(page, "favoritesOnly", "♡ Saved tools")
         for key, value in {"all": "All pricing", "free": "Free", "mixed": "Free / Paid", "paid": "Paid", "unknown": "Unspecified"}.items():
             page = re.sub(rf'(<button\b[^>]*\bdata-filter="{key}"[^>]*>)[^<]*', lambda m: m[1] + value, page)
-        page = page.replace('aria-label="关闭"', 'aria-label="Close"')
     if zh and issues:
         latest_path = f"{WEEKLY_INDEX}{issues[0]['slug']}/"
         page, n = re.subn(
@@ -457,9 +473,9 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), 
     if hot_count != 1:
         raise ValueError(f"Expected one anchor #hotFreebies, got {hot_count}")
     page = page.replace('CONTRIBUTING-CN.md' if not zh else 'CONTRIBUTING.md', 'CONTRIBUTING.md' if not zh else 'CONTRIBUTING-CN.md')
-    page = page.replace('style.css?v=template', f'style.css?v={asset_version()}').replace('app.js?v=template', f'app.js?v={asset_version()}')
+    page = page.replace('style.css?v=template', f'style.css?v={asset_version()}').replace('app.js?v=template', f'app.js?v={asset_version()}').replace('compare.js?v=template', f'compare.js?v={asset_version()}')
     prefix = relative("", current)
-    for asset in ("style.css", "app.js", "assets/"):
+    for asset in ("style.css", "app.js", "compare.js", "assets/"):
         page = page.replace(f'="{asset}', f'="{prefix}{asset}')
     payload = {
         "data": prefix + "data.json",
@@ -515,35 +531,35 @@ def category_page(data, routes, lang, name, path, base, tool_links):
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
 {head(title, description, path, alternates, base, lang, [("工具目录" if zh else "Directory", HOMES[lang]), (display, path)], image=f"og/{lang}/categories/{slug}.png", items=tools)}
 <script type="application/ld+json">{script_json(faq_schema)}</script>
-{stylesheet_tag(assets)}</head><body class="category-page">
+{stylesheet_tag(assets)}</head><body class="category-page" data-compare-lang="{lang}" data-compare-href="{relative(COMPARE_PATHS[lang], path)}">
 {site_nav(lang, path, language_href=language_href)}
 <main><section class="category-intro"><nav class="breadcrumbs" aria-label="{"当前位置" if zh else "Breadcrumb"}"><a href="{home}">{"工具目录" if zh else "Directory"}</a><span aria-hidden="true"> / </span><span aria-current="page">{escape(display)}</span></nav>
 <h1>{escape(display)}</h1><p>{escape(intro)}</p><p class="category-meta">{len(tools)} {"个工具 · 内容快照：" if zh else "tools · Directory snapshot: "}{data['meta']['updatedAt']}</p></section>
-<section class="directory static-directory"><aside><h2 class="aside-title">{"浏览分类" if zh else "Browse categories"}</h2><nav aria-label="{"工具分类" if zh else "Tool categories"}">{category_navigation(data, routes, lang, path, name)}</nav></aside><div class="results"><div class="cards">{''.join(card(tool, lang, None, relative(tool_links[tool["name"]], path) if tool["name"] in tool_links else None) for tool in tools)}</div>
+<section class="directory static-directory"><aside><h2 class="aside-title">{"浏览分类" if zh else "Browse categories"}</h2><nav aria-label="{"工具分类" if zh else "Tool categories"}">{category_navigation(data, routes, lang, path, name)}</nav></aside><div class="results"><div class="cards">{''.join(card(tool, lang, None, relative(tool_links[tool["name"]], path)) for tool in tools)}</div>
 <p class="data-note">{"功能、费用与使用条款请以工具官网为准。" if zh else "Check official sites for current features, pricing, and terms."}</p><a class="subtle back-search" href="{home}#directory">{"返回完整目录与搜索 →" if zh else "Search the full directory →"}</a>
 <section class="tool-faq category-faq"><h2>{"常见问题" if zh else "Common questions"}</h2>{faq_html}</section></div></section></main>
-{site_footer(lang, path)}</body></html>'''
+{site_footer(lang, path)}<script src="{assets}compare.js?v={asset_version()}" defer></script></body></html>'''
 
 
 def tool_routes(data):
-    """Curated allowlist of tools that get their own page, keyed by stable slug.
+    """Generate detail-page routes for every unique tool name in each language.
 
-    Detail pages are opt-in on purpose: generating one page per directory entry
-    would produce hundreds of near-identical pages from the same source text.
+    Curated slugs from site/tool_pages.json keep their exact URLs. Remaining
+    entries get deterministic slugs and are marked noindex,follow (excluded from
+    sitemap.xml) so near-duplicate template pages do not dilute search quality.
     """
     spec = json.loads(TOOL_PAGES_FILE.read_text(encoding="utf-8"))
     names = {lang: {tool["name"] for tool in data[lang]} for lang in HOMES}
-    slug_routes = {}
-    slug_names = {}
+    slug_routes, slug_names = {}, {}
     name_routes = {lang: {} for lang in HOMES}
+    used_slugs = set()
+    whitelist_slugs = set()
     missing = []
     for slug, entry in spec.items():
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
             raise ValueError(f"Invalid tool slug in site/tool_pages.json: {slug!r}")
         pages = {}
         for lang in HOMES:
-            # English pages only exist when the English README lists the tool;
-            # a missing English entry is legitimate, a missing Chinese one is a typo.
             name = entry.get("en", entry["zh"]) if lang == "en" else entry["zh"]
             if name not in names[lang]:
                 if lang == "zh":
@@ -554,9 +570,35 @@ def tool_routes(data):
         if pages:
             slug_routes[slug] = pages
             slug_names[slug] = {lang: entry["en"] if lang == "en" and "en" in entry else entry["zh"] for lang in pages}
+            used_slugs.add(slug)
+            whitelist_slugs.add(slug)
     if missing:
         raise ValueError("site/tool_pages.json 指向目录中不存在的条目: " + "; ".join(missing))
-    return slug_routes, slug_names, name_routes
+
+    for lang in ("zh", "en"):
+        for tool in data[lang]:
+            name = tool["name"]
+            if name in name_routes[lang]:
+                continue
+            base_slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:50]
+            digest = sha256(name.encode("utf-8")).hexdigest()
+            if len(base_slug) < 2:
+                base_slug = "tool-" + digest[:10]
+            slug = base_slug
+            if slug in used_slugs:
+                salt = sha256(f"{lang}:{name}".encode("utf-8")).hexdigest()[:6]
+                slug = f"{base_slug[:43]}-{salt}"
+            counter = 2
+            base_candidate = slug
+            while slug in used_slugs:
+                slug = f"{base_candidate[:48]}-{counter}"
+                counter += 1
+            used_slugs.add(slug)
+            path = f"{lang}/tools/{slug}/"
+            slug_routes[slug] = {lang: path}
+            slug_names[slug] = {lang: name}
+            name_routes[lang][name] = path
+    return slug_routes, slug_names, name_routes, whitelist_slugs
 
 
 def alternative_card(tool, href, lang):
@@ -597,7 +639,7 @@ def clean_description(value):
     return text.strip()
 
 
-def tool_page(data, category_routes_, slug, lang, name, path, slug_routes, name_routes, base):
+def tool_page(data, category_routes_, slug, lang, name, path, slug_routes, name_routes, base, indexable=True, details=None, pelicans=None):
     zh = lang == "zh"
     entries = [tool for tool in data[lang] if tool["name"] == name]
     tool = entries[0]
@@ -647,6 +689,56 @@ def tool_page(data, category_routes_, slug, lang, name, path, slug_routes, name_
     ]
     faq_html = "".join(f"<details><summary>{escape(question)}</summary><p>{escape(answer)}</p></details>" for question, answer in faq)
 
+    robots_meta = "" if indexable else '<meta name="robots" content="noindex,follow">'
+    details = details or {}
+    pros = details.get("pros") or []
+    cons = details.get("cons") or []
+    detail_url = details.get("detailUrl") or tool.get("more") or ""
+    pros_html = '<ul class="pc-list pros-list">' + "".join("<li>" + escape(x) + "</li>" for x in pros) + "</ul>" if pros else ""
+    cons_html = '<ul class="pc-list cons-list">' + "".join("<li>" + escape(x) + "</li>" for x in cons) + "</ul>" if cons else ""
+    pc_inner = ""
+    if pros_html or cons_html or detail_url:
+        pc_cols = ""
+        if pros_html:
+            pc_cols += f'<div class="pc-box"><h3>{"优势与特点" if zh else "Strengths"}</h3>{pros_html}</div>'
+        if cons_html:
+            pc_cols += f'<div class="pc-box"><h3>{"限制与注意" if zh else "Limitations"}</h3>{cons_html}</div>'
+        pc_link = (f'<p class="pc-source"><a href="{escape(detail_url)}" target="_blank" rel="noopener">'
+                   + ("查看 Awesome-AITools 详细介绍原帖 ↗</a></p>" if zh else "Read the Awesome-AITools write-up ↗</a></p>")) if detail_url else ""
+        pc_caption = "摘自 Awesome-AITools 工具的详细介绍页（社区维护）" if zh else "Excerpted from the Awesome-AITools Discussion write-up"
+        pc_inner = (f'<section class="tool-section tool-pc"><h2>{"优缺点与详情页要点" if zh else "Pros, limitations & notes"}</h2>'
+                    f'<p class="pc-caption">{pc_caption}</p><div class="pc-grid">{pc_cols}</div>{pc_link}</section>')
+
+    pel_section = ""
+    if pelicans:
+        ids = pelicans.get("tools", {}).get(lang, {}).get(name, [])
+        specs = [pelicans["specimens"][i] for i in ids if i in pelicans.get("specimens", {})]
+        if specs:
+            pel_cards = []
+            for sp in specs:
+                link_bits = []
+                if sp.get("postUrl"):
+                    link_bits.append(f'<a href="{escape(sp["postUrl"])}" target="_blank" rel="noopener">' + ("Simon 原帖 ↗</a>" if zh else "Simon post ↗</a>"))
+                if sp.get("galleryUrl"):
+                    link_bits.append(f'<a href="{escape(sp["galleryUrl"])}" target="_blank" rel="noopener">' + ("对比画廊 ↗</a>" if zh else "Gallery ↗</a>"))
+                meta_line = " · ".join(x for x in (sp["model"], sp.get("effort") or "", sp.get("postDate") or "") if x)
+                cap = f'<p class="pel-caption">{escape(sp["caption"])}</p>' if sp.get("caption") else ""
+                target_url = sp.get("postUrl") or sp.get("galleryUrl") or "#"
+                pel_cards.append(
+                    f'<figure class="pel-card"><a class="pel-img-wrap" href="{escape(target_url)}" target="_blank" rel="noopener">'
+                    f'<img src="{assets}{escape(sp["image"])}" alt="{escape(sp["alt"])}" loading="lazy"></a>'
+                    f'<figcaption><div class="pel-model">{escape(meta_line)}</div>{cap}<div class="pel-links">{" · ".join(link_bits)}</div></figcaption></figure>'
+                )
+            other_names = [n for n in pelicans.get("tools", {}).get(lang, {}) if n != name][:2]
+            cmp_slugs = [slug_of(name_routes[lang][n], lang) for n in [name] + other_names if n in name_routes[lang]]
+            cmp_url = relative(COMPARE_PATHS[lang], path) + "?tools=" + ",".join(cmp_slugs)
+            note = pelicans["meta"]["noteZh" if zh else "noteEn"]
+            pel_title = "鹈鹕骑自行车测试" if zh else "Pelican on a bicycle test"
+            pel_cta = "加入同类模型对比 ↗" if zh else "Compare with peer models ↗"
+            pel_section = (f'<section class="tool-section tool-pelicans"><div class="pel-head"><h2>{pel_title}</h2>'
+                           f'<a class="pel-cmp-cta" href="{escape(cmp_url)}">{pel_cta}</a></div>'
+                           f'<p class="pel-note">{escape(note)}</p><div class="pel-grid">{"".join(pel_cards)}</div></section>')
+
     listing = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name,
                "url": base + path, "sameAs": [link["url"] for link in tool["links"]],
                "isPartOf": {"@type": "WebSite", "name": "Awesome AI Tools", "url": base}}
@@ -657,16 +749,16 @@ def tool_page(data, category_routes_, slug, lang, name, path, slug_routes, name_
     return f'''<!doctype html>
 <html lang="{LANG_CODES[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
-{head(title, description, path, alternates, base, lang, [("工具目录" if zh else "Directory", HOMES[lang]), (category, category_path), (name, path)], image=f"og/{lang}/tools/{slug}.png")}
+{head(title, description, path, alternates, base, lang, [("工具目录" if zh else "Directory", HOMES[lang]), (category, category_path), (name, path)], image=(f"og/{lang}/tools/{slug}.png" if indexable else f"og/{lang}.png"))}
 <script type="application/ld+json">{script_json(listing)}</script>
 <script type="application/ld+json">{script_json(faq_schema)}</script>
-{stylesheet_tag(assets)}</head><body class="category-page tool-page-body">
+{robots_meta}{stylesheet_tag(assets)}</head><body class="category-page tool-page-body" data-compare-lang="{lang}" data-compare-href="{relative(COMPARE_PATHS[lang], path)}">
 {site_nav(lang, path, language_href=language_href)}
 <main class="tool-page"><section class="tool-hero">
 <nav class="breadcrumbs" aria-label="{"当前位置" if zh else "Breadcrumb"}"><a href="{home}">{"工具目录" if zh else "Directory"}</a><span aria-hidden="true"> / </span><a href="{relative(category_path, path)}">{escape(category)}</a><span aria-hidden="true"> / </span><span aria-current="page">{escape(name)}</span></nav>
 <div class="tool-head"><span class="tool-icon" aria-hidden="true">{escape(next((c.upper() for c in name if c.isalnum()), "✳"))}</span><div><h1>{escape(name)}</h1></div></div>
 <p class="tool-body">{escape(body)}</p>
-<div class="tool-actions">{links}{more}</div>
+<div class="tool-actions">{links}{more}<button type="button" class="compare-btn tool-compare-btn" data-compare-slug="{slug}" data-compare-name="{escape(name)}" aria-pressed="false">{"+ 加入对比" if zh else "+ Add to compare"}</button></div>
 </section>
 <dl class="tool-facts">
 <div><dt>{"分类" if zh else "Category"}</dt><dd><a href="{relative(category_path, path)}">{escape(category)}</a></dd></div>
@@ -674,10 +766,10 @@ def tool_page(data, category_routes_, slug, lang, name, path, slug_routes, name_
 <div><dt>{"收录快照" if zh else "Snapshot"}</dt><dd>{escape(snapshot)}</dd></div>
 <div><dt>{"同时收录于" if zh else "Also listed in"}</dt><dd>{also if also_cats else "—"}</dd></div>
 </dl>
-<section class="tool-section"><h2>{"「" + escape(category) + "」下的同类工具" if zh else "Alternatives in " + escape(category)}</h2><div class="alt-grid">{alt_html}</div><p class="data-note">{"查看完整分类" if zh else "Browse the full category"}：<a class="subtle" href="{relative(category_path, path)}">{escape(category)} →</a></p></section>
+{pc_inner}{pel_section}<section class="tool-section"><h2>{"「" + escape(category) + "」下的同类工具" if zh else "Alternatives in " + escape(category)}</h2><div class="alt-grid">{alt_html}</div><p class="data-note">{"查看完整分类" if zh else "Browse the full category"}：<a class="subtle" href="{relative(category_path, path)}">{escape(category)} →</a></p></section>
 <section class="tool-faq"><h2>{"常见问题" if zh else "Common questions"}</h2>{faq_html}</section>
 </main>
-{site_footer(lang, path)}</body></html>'''
+{site_footer(lang, path)}<script src="{assets}compare.js?v={asset_version()}" defer></script></body></html>'''
 
 
 def weekly_index_page(issues, base):
@@ -1295,6 +1387,145 @@ def freebies_page(doc, base):
 
 
 
+def load_tool_details():
+    if not TOOL_DETAILS_PATH.is_file():
+        return {"zh": {}, "en": {}}
+    doc = json.loads(TOOL_DETAILS_PATH.read_text(encoding="utf-8"))
+    for lang in ("zh", "en"):
+        if not isinstance(doc.get(lang), dict):
+            raise ValueError(f"Invalid tool_details.json for {lang}")
+        for name, entry in doc[lang].items():
+            if not isinstance(entry.get("pros", []), list) or not isinstance(entry.get("cons", []), list):
+                raise ValueError(f"Invalid pros/cons lists for {lang}:{name}")
+            if entry.get("detailUrl", "") and not entry["detailUrl"].startswith("https://github.com/ikaijua/Awesome-AITools/discussions/"):
+                raise ValueError(f"Unexpected detailUrl for {name}: {entry['detailUrl']}")
+    return doc
+
+
+def load_pelicans(data):
+    if not PELICANS_PATH.is_file():
+        return None
+    doc = json.loads(PELICANS_PATH.read_text(encoding="utf-8"))
+    specs = doc.get("specimens", {})
+    for sid, sp in specs.items():
+        img = sp.get("image", "")
+        if not img.startswith("assets/pelicans/") or not (ROOT / "site" / img).is_file():
+            raise ValueError(f"Pelican image missing for {sid}: {img}")
+        for url_key in ("postUrl", "galleryUrl"):
+            val = sp.get(url_key) or ""
+            if val and urlsplit(val).netloc not in {"simonwillison.net", "static.simonwillison.net"}:
+                raise ValueError(f"Unexpected pelican source URL for {sid}: {val}")
+    names = {lang: {t["name"] for t in data[lang]} for lang in HOMES}
+    for lang in ("zh", "en"):
+        for tname, ids in doc.get("tools", {}).get(lang, {}).items():
+            if tname not in names[lang]:
+                raise ValueError(f"Pelican mapping tool not in {lang} catalog: {tname}")
+            for i in ids:
+                if i not in specs:
+                    raise ValueError(f"Unknown pelican specimen id {i} for {tname}")
+    return doc
+
+
+def pelican_cards_static(specs, assets_prefix):
+    cards = []
+    for sp in specs:
+        cap = f'<p class="pel-caption">{escape(sp["caption"])}</p>' if sp.get("caption") else ""
+        meta_line = " · ".join(x for x in (sp["model"], sp.get("effort") or "", sp.get("postDate") or "") if x)
+        cards.append(
+            f'<figure class="pel-card"><div class="pel-img-wrap"><img src="{escape(assets_prefix + sp["image"])}" '
+            f'alt="{escape(sp["alt"])}" loading="lazy"></div><figcaption><div class="pel-model">{escape(meta_line)}</div>{cap}</figcaption></figure>'
+        )
+    return "".join(cards)
+
+
+def compare_page(data, routes, lang, name_routes, tool_details, pelicans, base):
+    zh = lang == "zh"
+    path = COMPARE_PATHS[lang]
+    home = relative(HOMES[lang], path)
+    assets = relative("", path)
+    title = "工具对比：最多 3 款工具优缺点与模型鹈鹕测试对比 | Awesome AI Tools" if zh else "Compare AI Tools: Up to 3 tools, pros & cons, and pelican tests | Awesome AI Tools"
+    description = ("并排对比最多 3 款 AI 工具的费用、特点、优缺点与链接；模型工具可同时对比 Simon Willison 鹈鹕骑自行车测试结果。"
+                   if zh else "Compare up to 3 AI tools side by side on pricing, strengths, limitations, links, and Simon Willison's pelican SVG test for models.")
+
+    payload_tools = {}
+    for t in data[lang]:
+        tname = t["name"]
+        if tname not in name_routes[lang]:
+            continue
+        tpath = name_routes[lang][tname]
+        slug = slug_of(tpath, lang)
+        if slug in payload_tools:
+            continue
+        det = tool_details.get(lang, {}).get(tname, {})
+        pel_list = []
+        if pelicans:
+            for sid in pelicans.get("tools", {}).get(lang, {}).get(tname, []):
+                if sid in pelicans.get("specimens", {}):
+                    sp = pelicans["specimens"][sid]
+                    pel_list.append({
+                        "model": sp["model"], "effort": sp.get("effort") or "", "image": assets + sp["image"],
+                        "alt": sp["alt"], "caption": sp.get("caption") or "", "postUrl": sp.get("postUrl") or "",
+                        "galleryUrl": sp.get("galleryUrl") or "", "postDate": sp.get("postDate") or "",
+                    })
+        payload_tools[slug] = {
+            "slug": slug, "name": tname, "fee": t["fee"] or ("未标明" if zh else "Unspecified"),
+            "category": t["category"], "featured": bool(t.get("featured")),
+            "desc": clean_description(t["description"]), "pros": det.get("pros") or [], "cons": det.get("cons") or [],
+            "detailUrl": det.get("detailUrl") or t.get("more") or "",
+            "href": relative(tpath, path),
+            "links": [{"label": link_label(l["label"], lang), "url": l["url"]} for l in t["links"][:3]],
+            "pelicans": pel_list,
+        }
+
+    # Presets with slugs guaranteed to exist in this language's payload.
+    preset_specs = [
+        ("ChatGPT", "Claude", "Gemini"),
+        ("Claude", "DeepSeek", "Gemini"),
+        ("Claude Code", "Cursor", "Codex"),
+    ]
+    presets_html = []
+    for triple in preset_specs:
+        slugs = []
+        names = []
+        for n in triple:
+            if n in name_routes[lang] and slug_of(name_routes[lang][n], lang) in payload_tools:
+                slugs.append(slug_of(name_routes[lang][n], lang))
+                names.append(n)
+        if len(slugs) >= 2:
+            presets_html.append(f'<a class="preset-chip" href="?tools={escape(",".join(slugs))}">{" vs ".join(escape(n) for n in names)}</a>')
+    presets = "".join(presets_html)
+
+    noscript_links = []
+    for slug_key in list(payload_tools)[:12]:
+        entry = payload_tools[slug_key]
+        noscript_links.append(f'<li><a href="{escape(entry["href"])}">{escape(entry["name"])}</a></li>')
+
+    h1 = "工具对比" if zh else "Compare tools"
+    intro = ("从上方预设组合开始，或在任意工具卡片上点击「+ 对比」选择最多 3 个工具。模型工具会自动并排展示 Simon Willison 的鹈鹕测试效果。"
+             if zh else "Start with a preset or click “+ Compare” on any tool card to pick up to 3 tools. Models also show Simon Willison's pelican test side by side.")
+    collection_schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": base + path, "inLanguage": LANG_CODES[lang]}
+    return f'''<!doctype html>
+<html lang="{LANG_CODES[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title><meta name="description" content="{escape(description)}"><meta name="robots" content="noindex,follow">
+{head(title, description, path, COMPARE_PATHS, base, lang, [("工具目录" if zh else "Directory", HOMES[lang]), (h1, path)], image=f"og/{lang}.png")}
+<script type="application/ld+json">{script_json(collection_schema)}</script>
+{stylesheet_tag(assets)}</head><body class="category-page compare-page-body" data-compare-lang="{lang}" data-home-href="{home}" data-compare-href="{relative(COMPARE_PATHS[lang], path)}">
+{site_nav(lang, path, active="compare", language_href=relative(COMPARE_PATHS[other_lang(lang)], path))}
+<main class="compare-shell"><nav class="breadcrumbs" aria-label="{"当前位置" if zh else "Breadcrumb"}"><a href="{home}">{"工具目录" if zh else "Directory"}</a><span aria-hidden="true"> / </span><span aria-current="page">{h1}</span></nav>
+<div class="compare-head"><div><div class="eyebrow"><span></span> SIDE BY SIDE</div><h1>{h1}</h1><p>{escape(intro)}</p></div></div>
+<div class="compare-presets"><span>{"热门对比：" if zh else "Popular comparisons:"}</span>{presets}</div>
+<noscript><p class="noscript-note">对比视图需要 JavaScript；也可以直接访问各个工具详情页：</p><ul>{"".join(noscript_links)}</ul></noscript>
+<div id="compareApp" data-lang="{lang}"></div>
+</main>
+{site_footer(lang, path)}
+<script id="compare-data" type="application/json">{script_json({"tools": payload_tools})}</script>
+<script src="{assets}compare.js?v={asset_version()}" defer></script></body></html>'''
+
+
+def other_lang(lang):
+    return "en" if lang == "zh" else "zh"
+
+
 def not_found_page(base):
     home_en = relative(HOMES["en"], "")
     top_slugs = ["ai-assistants", "ai-coding", "ai-agents", "open-source-llms", "image-ui-design", "ai-video"]
@@ -1336,7 +1567,7 @@ def build(output, base):
         shutil.rmtree(output)
     output.mkdir(parents=True)
     for entry in source.iterdir():
-        if entry.name in {"index.html", "labels.json", "tool_pages.json", "weekly", "best-practices", "freebies"}:
+        if entry.name in {"index.html", "labels.json", "tool_pages.json", "tool_details.json", "pelicans.json", "pelican_sources.json", "weekly", "best-practices", "freebies"}:
             continue
         if entry.is_dir():
             shutil.copytree(entry, output / entry.name)
@@ -1360,7 +1591,10 @@ def build(output, base):
         ]
     labels["dataNote"] = [f"内容来自项目 README · 收录快照：{data['meta']['updatedAt'].replace('-', '.')} · 功能与费用请以工具官网为准", f"Source: project README · Snapshot: {data['meta']['updatedAt']} · Check official sites for current features and pricing"]
     routes = category_routes(data)
-    slug_routes, slug_names, name_routes = tool_routes(data)
+    slug_routes, slug_names, name_routes, whitelist_slugs = tool_routes(data)
+    tool_details = load_tool_details()
+    pelicans = load_pelicans(data)
+    noindex_paths = set()
     template = (source / "index.html").read_text(encoding="utf-8")
     pages = {}
     page_lastmods = {}
@@ -1376,8 +1610,12 @@ def build(output, base):
             page_lastmods[path] = snapshot
     for slug, targets in slug_routes.items():
         for lang, path in targets.items():
-            pages[path] = tool_page(data, routes, slug, lang, slug_names[slug][lang], path, slug_routes, name_routes, base)
+            indexable = slug in whitelist_slugs
+            pages[path] = tool_page(data, routes, slug, lang, slug_names[slug][lang], path, slug_routes, name_routes, base,
+                                    indexable=indexable, details=tool_details.get(lang, {}).get(slug_names[slug][lang]), pelicans=pelicans)
             page_lastmods[path] = snapshot
+            if not indexable:
+                noindex_paths.add(path)
     if issues:
         pages[WEEKLY_INDEX] = weekly_index_page(issues, base)
         page_lastmods[WEEKLY_INDEX] = issues[0]["date"]
@@ -1403,6 +1641,11 @@ def build(output, base):
             raise ValueError(f"Duplicate page path: {freebies_path}")
         pages[freebies_path] = freebies_page(freebies[lang], base)
     (output / "404.html").write_text(not_found_page(base), encoding="utf-8")
+    for lang in ("zh", "en"):
+        cmp_path = COMPARE_PATHS[lang]
+        pages[cmp_path] = compare_page(data, routes, lang, name_routes, tool_details, pelicans, base)
+        page_lastmods[cmp_path] = snapshot
+        noindex_paths.add(cmp_path)
     for path, body in pages.items():
         destination = output / path / "index.html"
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -1411,6 +1654,8 @@ def build(output, base):
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     sitemap = ET.Element(ns + "urlset")
     for path in pages:
+        if path in noindex_paths:
+            continue
         url = ET.SubElement(sitemap, ns + "url")
         ET.SubElement(url, ns + "loc").text = base + path
         ET.SubElement(url, ns + "lastmod").text = page_lastmods.get(path, snapshot)

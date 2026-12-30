@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  `<title>`Pelican riding a bicycle</title>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe6ff" />
+      <stop offset="1" stop-color="#eefaff" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="800" height="600" fill="url(#sky)" />
+  <circle cx="700" cy="88" r="36" fill="#ffd66b" />
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="140" cy="92" rx="42" ry="17" />
+    <ellipse cx="108" cy="101" rx="28" ry="13" />
+    <ellipse cx="172" cy="101" rx="30" ry="13" />
+    <ellipse cx="470" cy="60" rx="34" ry="13" />
+    <ellipse cx="446" cy="68" rx="22" ry="10" />
+    <ellipse cx="496" cy="68" rx="24" ry="10" />
+  </g>
+
+  
+  <rect x="0" y="498" width="800" height="102" fill="#a4d78f" />
+  <rect x="0" y="498" width="800" height="12" fill="#8ecb77" />
+  <ellipse cx="385" cy="506" rx="255" ry="12" fill="#7fb968" opacity="0.55" />
+  <g stroke="#6fae5c" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M 90 498 l -4 -14 M 96 498 l 0 -16 M 102 498 l 4 -13" />
+    <path d="M 640 498 l -4 -13 M 646 498 l 0 -15 M 652 498 l 4 -12" />
+    <path d="M 320 585 l -4 -12 M 326 585 l 0 -14 M 332 585 l 4 -11" />
+    <path d="M 540 560 l -4 -12 M 546 560 l 0 -14 M 552 560 l 4 -11" />
+  </g>
+
+  
+  <g stroke="#9fb7c6" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <line x1="60" y1="390" x2="112" y2="390" />
+    <line x1="42" y1="420" x2="106" y2="420" />
+    <line x1="66" y1="450" x2="118" y2="450" />
+  </g>
+
+  
+  <circle cx="200" cy="420" r="75" fill="none" stroke="#2d3436" stroke-width="11" />
+  <circle cx="200" cy="420" r="66" fill="none" stroke="#8395a7" stroke-width="4" />
+  <g stroke="#8395a7" stroke-width="3">
+    <line x1="200" y1="354" x2="200" y2="486" />
+    <line x1="134" y1="420" x2="266" y2="420" />
+    <line x1="153" y1="373" x2="247" y2="467" />
+    <line x1="153" y1="467" x2="247" y2="373" />
+  </g>
+  <circle cx="200" cy="420" r="11" fill="none" stroke="#636e72" stroke-width="4" />
+  <circle cx="200" cy="420" r="9" fill="#2d3436" />
+
+  
+  <circle cx="560" cy="420" r="75" fill="none" stroke="#2d3436" stroke-width="11" />
+  <circle cx="560" cy="420" r="66" fill="none" stroke="#8395a7" stroke-width="4" />
+  <g stroke="#8395a7" stroke-width="3">
+    <line x1="560" y1="354" x2="560" y2="486" />
+    <line x1="494" y1="420" x2="626" y2="420" />
+    <line x1="513" y1="373" x2="607" y2="467" />
+    <line x1="513" y1="467" x2="607" y2="373" />
+  </g>
+  <circle cx="560" cy="420" r="9" fill="#2d3436" />
+
+  
+  <g stroke="#57606f" stroke-width="3.5" stroke-dasharray="6 4">
+    <line x1="330" y1="400" x2="200" y2="409" />
+    <line x1="330" y1="441" x2="200" y2="431" />
+  </g>
+
+  
+  <line x1="330" y1="420" x2="295" y2="388" stroke="#2d3436" stroke-width="6" stroke-linecap="round" />
+  <rect x="280" y="383" width="30" height="9" rx="3" fill="#2d3436" />
+  <path d="M 272 240 L 252 330 L 293 380" fill="none" stroke="#2d3436" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 272 240 L 252 330 L 293 380" fill="none" stroke="#d97b1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 279 376 L 312 378 L 305 391 Q 293 395 283 390 Z" fill="#d97b1f" stroke="#2d3436" stroke-width="3" stroke-linejoin="round" />
+
+  
+  <g stroke="#d63031" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 200 420 L 330 420 L 295 305 Z" />
+    <path d="M 295 305 L 495 300 L 505 372 L 330 420" />
+    <path d="M 505 372 C 525 392 545 408 560 420" />
+  </g>
+
+  
+  <line x1="495" y1="300" x2="490" y2="266" stroke="#2d3436" stroke-width="7" stroke-linecap="round" />
+  <path d="M 490 266 C 492 248 478 240 456 247" fill="none" stroke="#2d3436" stroke-width="7" stroke-linecap="round" />
+  <circle cx="455" cy="248" r="6" fill="#2d3436" />
+
+  
+  <line x1="295" y1="305" x2="291" y2="272" stroke="#2d3436" stroke-width="7" />
+  <path d="M 260 268 Q 290 254 318 265 Q 292 279 260 268 Z" fill="#2d3436" />
+
+  
+  <circle cx="330" cy="420" r="22" fill="none" stroke="#2d3436" stroke-width="5" />
+  <circle cx="330" cy="420" r="6" fill="#2d3436" />
+  <line x1="330" y1="420" x2="365" y2="452" stroke="#2d3436" stroke-width="6" stroke-linecap="round" />
+  <rect x="349" y="447" width="32" height="9" rx="3" fill="#2d3436" />
+
+  
+  <path d="M 295 242 L 322 345 L 363 450" fill="none" stroke="#2d3436" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 295 242 L 322 345 L 363 450" fill="none" stroke="#f0932b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 346 440 L 385 443 L 377 456 Q 364 461 352 455 Z" fill="#f0932b" stroke="#2d3436" stroke-width="3" stroke-linejoin="round" />
+
+  
+  <path d="M 250 170 L 193 138 L 215 175 L 185 170 L 222 205 Z" fill="#f8f9fa" stroke="#2d3436" stroke-width="4" stroke-linejoin="round" />
+
+  
+  <path d="M 315 182 C 348 172 366 148 377 108" fill="none" stroke="#2d3436" stroke-width="34" stroke-linecap="round" />
+  <path d="M 315 182 C 348 172 366 148 377 108" fill="none" stroke="#f8f9fa" stroke-width="26" stroke-linecap="round" />
+
+  
+  <ellipse cx="285" cy="205" rx="62" ry="52" transform="rotate(-10 285 205)" fill="#f8f9fa" stroke="#2d3436" stroke-width="4" />
+
+  
+  <path d="M 374 70 Q 360 54 364 44 Q 375 54 380 64 Z" fill="#f8f9fa" stroke="#2d3436" stroke-width="3" stroke-linejoin="round" />
+  <path d="M 381 66 Q 375 48 382 40 Q 389 52 388 62 Z" fill="#f8f9fa" stroke="#2d3436" stroke-width="3" stroke-linejoin="round" />
+
+  
+  <circle cx="390" cy="92" r="26" fill="#f8f9fa" stroke="#2d3436" stroke-width="4" />
+  <circle cx="399" cy="84" r="4.5" fill="#2d3436" />
+  <circle cx="401" cy="82" r="1.6" fill="#ffffff" />
+
+  
+  <path d="M 400 93 C 403 130 438 155 474 126 C 486 116 494 111 500 109 C 466 102 430 96 400 93 Z" fill="#f6b93b" stroke="#2d3436" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M 404 77 C 440 79 480 92 507 103 C 510 107 505 111 499 110 C 465 104 428 95 402 92 Z" fill="#f0932b" stroke="#2d3436" stroke-width="3.5" stroke-linejoin="round" />
+
+  
+  <path d="M 306 172 C 380 148 446 198 460 243 Q 464 254 451 254 Q 436 257 428 242 Q 418 253 406 236 Q 396 247 384 228 C 352 208 326 196 304 190 Z" fill="#e9eef2" stroke="#2d3436" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 330 190 C 372 188 412 208 438 236" fill="none" stroke="#b7c3cc" stroke-width="2.5" stroke-linecap="round" />
+</svg>

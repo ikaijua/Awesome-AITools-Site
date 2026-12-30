@@ -1,0 +1,324 @@
+{
+  "specimens": [
+    {
+      "id": "gpt63-astra-xhigh",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026/astra-6.3-xhigh.webp",
+      "model": "GPT-6.3 Astra",
+      "effort": "xhigh",
+      "postUrl": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+      "postDate": "2026-12-11",
+      "tools": {
+        "zh": [
+          "ChatGPT"
+        ],
+        "en": [
+          "ChatGPT"
+        ]
+      }
+    },
+    {
+      "id": "gpt-6-2-astra-high",
+      "kind": "gallery_cell",
+      "galleryUrl": "https://static.simonwillison.net/static/2026/openai-pelicans-november-2026.html",
+      "model": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "effort": "high",
+      "postUrl": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+      "postDate": "2026-12-11",
+      "tools": {
+        "zh": [
+          "ChatGPT"
+        ],
+        "en": [
+          "ChatGPT"
+        ]
+      }
+    },
+    {
+      "id": "claude-sonnet-5-6-max",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026/sonnet-max.webp",
+      "model": "Claude Sonnet 5.6",
+      "effort": "max",
+      "postUrl": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "postDate": "2026-12-21",
+      "tools": {
+        "zh": [
+          "Claude"
+        ],
+        "en": [
+          "Claude"
+        ]
+      }
+    },
+    {
+      "id": "claude-opus-5-6-max",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026/opus-max.webp",
+      "model": "Claude Opus 5.6",
+      "effort": "max",
+      "postUrl": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "postDate": "2026-12-21",
+      "tools": {
+        "zh": [
+          "Claude"
+        ],
+        "en": [
+          "Claude"
+        ]
+      }
+    },
+    {
+      "id": "gemini-4-carbon-high",
+      "kind": "gallery_cell",
+      "galleryUrl": "https://static.simonwillison.net/static/2026/gemini-4-pelicans.html",
+      "model": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "effort": "high",
+      "tools": {
+        "zh": [
+          "Gemini"
+        ],
+        "en": [
+          "Gemini"
+        ]
+      }
+    },
+    {
+      "id": "gemini-4-argon-high",
+      "kind": "gallery_cell",
+      "galleryUrl": "https://static.simonwillison.net/static/2026/gemini-4-pelicans.html",
+      "model": "gemini-4-argon",
+      "label": "Gemini 4 Argon",
+      "effort": "high",
+      "tools": {
+        "zh": [
+          "Gemini"
+        ],
+        "en": [
+          "Gemini"
+        ]
+      }
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026/deepseek-v4-pro.png",
+      "model": "DeepSeek V4 Pro",
+      "effort": "",
+      "postUrl": "https://simonwillison.net/2026/Apr/24/deepseek-v4/",
+      "postDate": "2026-04-24",
+      "tools": {
+        "zh": [
+          "DeepSeek",
+          "DeepSeek 开放权重模型系列"
+        ],
+        "en": [
+          "DeepSeek",
+          "DeepSeek open-weight models"
+        ]
+      }
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026/deepseek-v4-flash.png",
+      "model": "DeepSeek V4 Flash",
+      "effort": "",
+      "postUrl": "https://simonwillison.net/2026/Apr/24/deepseek-v4/",
+      "postDate": "2026-04-24",
+      "tools": {
+        "zh": [
+          "DeepSeek",
+          "DeepSeek 开放权重模型系列"
+        ],
+        "en": [
+          "DeepSeek",
+          "DeepSeek open-weight models"
+        ]
+      }
+    },
+    {
+      "id": "qwen-3-8-max",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026/qwen-3.8-max-pelican.png",
+      "model": "Qwen 3.8 Max",
+      "effort": "",
+      "postUrl": "https://simonwillison.net/2026/Jul/20/afraid-of-chinese-models/",
+      "postDate": "2026-07-20",
+      "tools": {
+        "zh": [
+          "通义千问",
+          "Qwen 开放权重模型系列"
+        ],
+        "en": [
+          "Qwen",
+          "Qwen open-weight models"
+        ]
+      }
+    },
+    {
+      "id": "kimi-k2-5",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026/kimi-k2.5-pelican.png",
+      "model": "Kimi K2.5",
+      "effort": "",
+      "postUrl": "https://simonwillison.net/2026/Jan/27/kimi-k25/",
+      "postDate": "2026-01-27",
+      "tools": {
+        "zh": [
+          "月之暗面的 Kimi Chat",
+          "Kimi 开放权重模型系列"
+        ],
+        "en": [
+          "Kimi Chat",
+          "Kimi open-weight models"
+        ]
+      }
+    },
+    {
+      "id": "glm-5-4-max-svg",
+      "kind": "gallery_cell",
+      "galleryUrl": "https://static.simonwillison.net/static/2026/glm-pelican-comparison.html",
+      "model": "GLM-5.4",
+      "label": "GLM-5.4",
+      "effort": "Max",
+      "postUrl": "https://simonwillison.net/2026/Nov/23/glm-54/",
+      "postDate": "2026-11-23",
+      "tools": {
+        "zh": [
+          "智谱AI",
+          "GLM 开放权重模型系列"
+        ],
+        "en": [
+          "GLM",
+          "GLM open-weight models"
+        ]
+      }
+    },
+    {
+      "id": "glm-5-4-max-webp",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026/glm-5.4-max.webp",
+      "model": "GLM-5.4",
+      "effort": "max",
+      "postUrl": "https://simonwillison.net/2026/Nov/23/glm-54/",
+      "postDate": "2026-11-23",
+      "tools": {
+        "zh": [
+          "智谱AI",
+          "GLM 开放权重模型系列"
+        ],
+        "en": [
+          "GLM",
+          "GLM open-weight models"
+        ]
+      }
+    },
+    {
+      "id": "minimax-m2",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2025/m2-pelican.png",
+      "model": "MiniMax M2",
+      "effort": "",
+      "postUrl": "https://simonwillison.net/2025/Oct/29/minimax-m2/",
+      "postDate": "2025-10-29",
+      "tools": {
+        "zh": [
+          "Minimax"
+        ],
+        "en": [
+          "MiniMax"
+        ]
+      }
+    },
+    {
+      "id": "grok-4",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2025/grok4-pelican.png",
+      "model": "Grok 4",
+      "effort": "",
+      "postUrl": "https://simonwillison.net/2025/Jul/10/grok-4/",
+      "postDate": "2025-07-10",
+      "tools": {
+        "zh": [
+          "Grok"
+        ],
+        "en": [
+          "Grok"
+        ]
+      }
+    },
+    {
+      "id": "muse-spark-1-2",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026/muse-spark-1.2.png",
+      "model": "Muse Spark 1.2",
+      "effort": "",
+      "postUrl": "https://simonwillison.net/2026/Aug/5/muse-code-and-muse-spark-12/",
+      "postDate": "2026-08-05",
+      "tools": {
+        "zh": [
+          "Meta Muse",
+          "Muse 开放权重模型系列"
+        ],
+        "en": [
+          "Meta Muse",
+          "Muse open-weight models"
+        ]
+      }
+    },
+    {
+      "id": "mistral-large-4",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026-10-06/mistral-large-4-pelican.webp",
+      "model": "Mistral Large 4",
+      "effort": "",
+      "postUrl": "https://simonwillison.net/2026/Oct/6/le-chonk/",
+      "postDate": "2026-10-06",
+      "tools": {
+        "zh": [
+          "Mistral 开放权重模型系列"
+        ],
+        "en": [
+          "Mistral open-weight models"
+        ]
+      }
+    },
+    {
+      "id": "gemma-4-26b",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2026/gemma-4-26b-pelican.png",
+      "model": "Gemma 4 26B-A4B",
+      "effort": "",
+      "postUrl": "https://simonwillison.net/2026/Apr/2/gemma-4/",
+      "postDate": "2026-04-02",
+      "tools": {
+        "zh": [
+          "Gemma 开放权重模型系列"
+        ],
+        "en": [
+          "Gemma open-weight models"
+        ]
+      }
+    },
+    {
+      "id": "phi-4",
+      "kind": "image",
+      "url": "https://static.simonwillison.net/static/2025/phi4-pelican.svg",
+      "model": "Phi-4",
+      "effort": "",
+      "postUrl": "https://simonwillison.net/2025/Jan/8/phi-4/",
+      "postDate": "2025-01-08",
+      "tools": {
+        "zh": [
+          "Phi 开放权重模型系列"
+        ],
+        "en": [
+          "Phi open-weight models"
+        ]
+      }
+    }
+  ]
+}

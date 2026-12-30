@@ -1,0 +1,1422 @@
+{
+  "meta": {
+    "source": "Awesome-AITools GitHub Discussions (更多介绍 / More Info)",
+    "syncedAt": "2026-12-30",
+    "licenseNote": "Pros/cons bullets are excerpts from each tool's linked Awesome-AITools Discussion detail page."
+  },
+  "zh": {
+    "ChatGPT": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1079",
+      "pros": [
+        "自带 GPT Image 系列，图像生成能力最强。",
+        "旗舰模型：GPT-6 Astra 与 Claude、Gemini 的最强模型同处第一梯队、略逊于 Opus 5.5。",
+        "Codex：按任务切换模型档位，用中档模型跑复杂编码任务，成本约为旗舰档的五分之一。",
+        "地区可用性：Claude 风控比较晚严，曾按本地时区与代理域名识别中国用户，ChatGPT 主要看账号与支付行为，合规自用相对更少受波及；政策随时会变。",
+        "多轮对话：上下文理解强，能追问、修正、反复迭代。"
+      ],
+      "cons": [
+        "免费/Plus 对话默认会被用于模型改进（可关闭）；Team/Enterprise 提供不用于训练、更长数据保留和审计能力。敏感信息建议脱敏处理。",
+        "官网 chatgpt.com 在国内无法直接访问，需要解决网络问题；OpenAI 暂未在中国大陆提供服务。",
+        "轻度使用（日常问答、简单写作）够用；但高峰时段可能排队，编程、复杂任务、大量图片生成建议 Plus。"
+      ],
+      "commentCount": 33
+    },
+    "豆包": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/944",
+      "pros": [
+        "日常问答与联网搜索：基础对话和全网检索不限次数，回答可带来源。",
+        "写作与翻译：邮件、报告、文案、论文大纲、小说；中英互译、长文改写。",
+        "长文档 / 附件阅读：上传 PDF、Word、图片或网页链接，做摘要、信息提取、问答和格式转换。",
+        "AI PPT / AI 表格：一句话生成可编辑的演示文稿与表格，用于汇报、经营分析。",
+        "图像生成：文生图、图生图、局部编辑，做产品图、海报、插画。"
+      ],
+      "cons": [],
+      "commentCount": 10
+    },
+    "Claude": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1104",
+      "pros": [
+        "模型能力业界最强：推理、长上下文、代码质量在主流评测与真实任务中长期领先，是许多专业用户的首选底座。",
+        "Agent 能力尤为突出：Claude Code 将\"模型 + 工具调用 + 长程自主执行\"打磨到极致，复杂多步任务与代码库级修改领先同类。",
+        "安全与合规成熟：企业级数据控制、审计、不用于训练的选项完善。",
+        "工程化生态：Skills / Hooks / 子代理等扩展机制，适合把 AI 编入工作流。",
+        "编程：多语言代码编写、审查、调试，配合 Claude Code 可自主完成跨文件修改"
+      ],
+      "cons": [
+        "地区限制大幅收紧：官方明确将中国大陆列为不支持地区，且限制从「账号所在地」扩到「注册地 / 控制关系」三类禁用情形——① 人处在不支持地区（美国人来华出差同样受限）；",
+        "封号规模惊人：Anthropic 披露 2026 上半年封禁约 1140 万账号，申诉 39.8 万、约 4.2 万恢复。",
+        "新增「虐待模型」禁令：持续、无谓地辱骂 / 虐待 Claude 可能被限流乃至封号（正常反驳、测试、创作不受影响，主要执行方式是 Claude 直接结束对话）；",
+        "禁止欺骗性造势：用虚假账号、水军、伪造站点操纵舆论（无论政治或商业）被明文禁止；武器控制软件、未经同意的监控、自主硬件须有人员监督等也有明确限制。",
+        "实名验证：系统会识别来自不支持地区、未经授权转售等风险信号并要求身份验证，验证失败即封号；即便通过，账号仍可能因地区原因被禁用。"
+      ],
+      "commentCount": 20
+    },
+    "Gemini": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1108",
+      "pros": [
+        "Google 生态整合最深：Gmail、Docs、Drive、Search、Maps 原生打通，办公与检索场景无缝。",
+        "超长上下文（最高 1M+ token）：整本书、长代码库、长视频一次性喂入。",
+        "多模态原生：文本 / 图像 / 音频 / 视频 / 代码统一建模，前沿模型（如 Gemini 4 Carbon）持续刷新 SOTA。",
+        "免费额度慷慨：相比 ChatGPT，免费层可用能力更多。",
+        "原生多模态：理解并生成文本、图像、音频、视频，单一模型处理"
+      ],
+      "cons": [
+        "中国大陆不可用：Gemini 在支持地区外无法直连；官方对来自 VPN/代理/数据中心 IP 的流量会主动拦截",
+        "账号风控真实存在：账号地区、注册地区、IP 不一致时，Google 会拦截服务；切换地区通常也救不回来，只能等官方",
+        "免费额度有限：所谓「免费」是限量的，重度使用会频繁触顶",
+        "历史争议：Gemini 曾在图像生成（2024 年种族争议）和 AI Overviews 回答质量上翻过车，说明它并非无短板",
+        "企业数据承诺：Workspace 企业版数据不用于训练，个人版注意隐私设置"
+      ],
+      "commentCount": 12
+    },
+    "月之暗面的 Kimi Chat": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1413",
+      "pros": [],
+      "cons": [],
+      "commentCount": 4
+    },
+    "通义千问": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1656",
+      "pros": [
+        "免费入口能用于真实的前端原型任务：独立测试者 noclipepe 用 Qwen4-Max-Preview 重做 Chrome 小恐龙，报告用时 32 分 12 秒、在 Qwen Chat 免费完成；",
+        "与中文工作沟通衔接更直接：千问办公可连接钉钉、飞书、微信等，让任务结果回到原聊天窗口；桌面端可查看、接管任务。对工作主要发生在这些工具中的人，这是比“也能写文案”更具体的选择理由。",
+        "同一模型家族有云端与自部署路径：先用助手试任务，开发者再选云 API 或指定的开放权重型号，便于继续做自己的应用。"
+      ],
+      "cons": [],
+      "commentCount": 10
+    },
+    "Meta Muse": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1010",
+      "pros": [
+        "首个登顶 App Store 的个人 AI 智能体：消费级 AI 助手 / 智能体品类中少见的高排名。",
+        "主动式个人助理：能主动提醒、安排、跨 App 执行，而非被动问答。",
+        "移动端原生：深度整合手机通知、日历、相册等，贴合日常。",
+        "记忆与个性化：长期记住用户习惯，越用越顺手。",
+        "最透明的安全设计：隔离 VM + 替代令牌 + 主机侧审批卡（Sentinel）+ eBPF 数据流追踪 + 一次性支付卡，支付/发消息等敏感动作一律停审批卡。"
+      ],
+      "cons": [],
+      "commentCount": 1
+    },
+    "DeepSeek 开放权重模型系列": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1107",
+      "pros": [
+        "开源权重标杆：MIT 许可，可免费商用、自部署，国产与全球开发者首选底座之一。",
+        "1M 上下文：长文档、长代码库一次喂入，长任务不掉链。",
+        "混合专家 + 混合注意力（CSA+HCA）：1.6T 总参、稀疏激活，长上下文推理更省算力与 KV 缓存。",
+        "多推理档位：Non-think / Think High / Think Max 覆盖快与强，Pro-Max 编程与智能体领先。"
+      ],
+      "cons": [
+        "文本与长材料。 官方 API 列出 1M 上下文容量，可容纳较长的材料；容量上限不保证长文中每个细节都能被准确利用。",
+        "代码与项目。 V4.1-Flash-1017 重点改进项目开发与智能体任务；实际交付仍需要运行代码、检查结果。",
+        "图像理解。 当前 Flash 可处理图文输入，适合截图、文字识别与图表分析；Pro 的官方 API 不支持视觉。",
+        "工具调用。 模型可以提出工具调用，由接入程序执行。真正的浏览器操作、文件修改或外部访问能力，还取决于工具和权限配置。",
+        "输出能力。 不把「支持图像输入」写成「能生成图像、视频」；本帖核对的官方文档不能支持原帖那句全面的多模态生成描述。"
+      ],
+      "commentCount": 11
+    },
+    "Kimi 开放权重模型系列": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1110",
+      "pros": [
+        "国产第一梯队、本土可达：国内直接访问，中文与长上下文能力强，无需翻墙。",
+        "长上下文领先：K3.1 Pro 支持 100 万 token 上下文，长文档、长代码库、长对话一次喂入。",
+        "代码 / 3D / 金融专项升级：K3.1 Pro 在代码、3D、金融推理上大幅增强。",
+        "免费额度慷慨：相比 GPT / Claude，国内用户免费可用能力强。",
+        "超大规模：2.8T 总参数，采用混合专家（MoE）架构。"
+      ],
+      "cons": [],
+      "commentCount": 5
+    },
+    "Jev": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/996",
+      "pros": [
+        "彻底不做文本生成：不逐 token 生成，单次并行计算直接输出预定义选项的概率分布，所以延迟 70–500ms、输出 token 免费。",
+        "类型安全、零类型错误：数学上保证返回类型正确（0% 类型错误），直接给结构化值，而非「生成文本再解析」。",
+        "置信度经过校准（RLCD）：报 80% ≈ 实际 80% 正确，可据此设计自动化阈值（80% 以上自动通过、以下转人工）。",
+        "成本极低：输入 $0.042/百万 token，输出免费；官方称比前沿 LLM 快 20–200 倍、便宜 1/40–1/400。",
+        "定位是 LLM 流水线的「条件分支节点」：适合审核分流、工单路由、风险评分、Agent 输出二次校验，而非替代聊天模型。"
+      ],
+      "cons": [
+        "不可验证：未发布权重、未发布研究论文，架构只有高层描述，外部无法复现任何数字。所有性能对比都是自家基准。",
+        "\"永不幻觉\"是营销话术：Jev 消灭的是类型错误和生成幻觉，但语义错误依然存在——选错选项不会有任何报错，只是概率分布偏了。校准性本身也没有第三方验证。",
+        "适用面窄：只能在被预先定义的有界选项内工作。现实决策的难点往往在于\"选项集本身设计得对不对\"，这仍是人的活。",
+        "估值赌注：杰文斯悖论式押注假设\"决策调用量会像能源消耗一样随降价膨胀\"，这个类比未经证实；福布斯 2 亿美元估值对应的是叙事，不是收入。",
+        "厂商锁定的反面：接口简单意味着可替代性也强——如果大厂把\"校准分类头\"做成 LLM 的标准组件（function calling 的进化方向），独立决策模型的窗口可能收窄。"
+      ]
+    },
+    "LMArena (Chatbot Arena)": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1156",
+      "pros": [],
+      "cons": [],
+      "commentCount": 11
+    },
+    "Artificial Analysis": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1433",
+      "pros": [],
+      "cons": [],
+      "commentCount": 12
+    },
+    "Claude Code": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1104",
+      "pros": [
+        "模型能力业界最强：推理、长上下文、代码质量在主流评测与真实任务中长期领先，是许多专业用户的首选底座。",
+        "Agent 能力尤为突出：Claude Code 将\"模型 + 工具调用 + 长程自主执行\"打磨到极致，复杂多步任务与代码库级修改领先同类。",
+        "安全与合规成熟：企业级数据控制、审计、不用于训练的选项完善。",
+        "工程化生态：Skills / Hooks / 子代理等扩展机制，适合把 AI 编入工作流。",
+        "编程：多语言代码编写、审查、调试，配合 Claude Code 可自主完成跨文件修改"
+      ],
+      "cons": [
+        "地区限制大幅收紧：官方明确将中国大陆列为不支持地区，且限制从「账号所在地」扩到「注册地 / 控制关系」三类禁用情形——① 人处在不支持地区（美国人来华出差同样受限）；",
+        "封号规模惊人：Anthropic 披露 2026 上半年封禁约 1140 万账号，申诉 39.8 万、约 4.2 万恢复。",
+        "新增「虐待模型」禁令：持续、无谓地辱骂 / 虐待 Claude 可能被限流乃至封号（正常反驳、测试、创作不受影响，主要执行方式是 Claude 直接结束对话）；",
+        "禁止欺骗性造势：用虚假账号、水军、伪造站点操纵舆论（无论政治或商业）被明文禁止；武器控制软件、未经同意的监控、自主硬件须有人员监督等也有明确限制。",
+        "实名验证：系统会识别来自不支持地区、未经授权转售等风险信号并要求身份验证，验证失败即封号；即便通过，账号仍可能因地区原因被禁用。"
+      ],
+      "commentCount": 20
+    },
+    "Codex": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1079",
+      "pros": [
+        "自带 GPT Image 系列，图像生成能力最强。",
+        "旗舰模型：GPT-6 Astra 与 Claude、Gemini 的最强模型同处第一梯队、略逊于 Opus 5.5。",
+        "Codex：按任务切换模型档位，用中档模型跑复杂编码任务，成本约为旗舰档的五分之一。",
+        "地区可用性：Claude 风控比较晚严，曾按本地时区与代理域名识别中国用户，ChatGPT 主要看账号与支付行为，合规自用相对更少受波及；政策随时会变。",
+        "多轮对话：上下文理解强，能追问、修正、反复迭代。"
+      ],
+      "cons": [
+        "免费/Plus 对话默认会被用于模型改进（可关闭）；Team/Enterprise 提供不用于训练、更长数据保留和审计能力。敏感信息建议脱敏处理。",
+        "官网 chatgpt.com 在国内无法直接访问，需要解决网络问题；OpenAI 暂未在中国大陆提供服务。",
+        "轻度使用（日常问答、简单写作）够用；但高峰时段可能排队，编程、复杂任务、大量图片生成建议 Plus。"
+      ],
+      "commentCount": 33
+    },
+    "WorkBuddy": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1073",
+      "pros": [],
+      "cons": []
+    },
+    "Antigravity": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1468",
+      "pros": [],
+      "cons": [],
+      "commentCount": 8
+    },
+    "Kimi Code": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/975",
+      "pros": [
+        "原生 Kimi 模型：默认走月之暗面 Kimi 系列。",
+        "Kimi Work 桌面工作面的独特配套：CLI 之外还有独立桌面「知识工作」界面。",
+        "模型可换：可配置其他兼容模型供应商。",
+        "中文与本土生态友好：中文提示与国内网络适配更好。",
+        "价格友好：CLI 本身 MIT 开源。"
+      ],
+      "cons": [],
+      "commentCount": 12
+    },
+    "Hermes Agent": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1460",
+      "pros": [
+        "模型不绑定：可选支持的供应商或自建端点，模型费与软件许可分开算。",
+        "执行位置可换：local、Docker、SSH 与云沙箱，换后端不必搬动消息网关和模型。",
+        "长期工作方式：记忆、技能、消息入口与定时任务在同一套运行时里协作。",
+        "适合谁：希望通过终端或消息平台持续使用个人 Agent，并愿意配置模型和执行环境的用户。",
+        "许可与费用：MIT 软件免费；推理、服务器、沙箱与工具服务分别计费。"
+      ],
+      "cons": []
+    },
+    "DeepSeek Harness": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1112",
+      "pros": [
+        "一切皆插件（Cordis 架构）：连「智能体循环」本身都是可替换插件。",
+        "完全开源 + 模型无关：MIT 协议，可接任意厂商模型。",
+        "四大运行模式 + 子代理收编：能把 Claude Code / Codex 收编为子代理。",
+        "全程可追踪：append-only 会话日志可审计、可复现。",
+        "社区评价：被称「Agent 领域的 Linux 时刻」。"
+      ],
+      "cons": []
+    },
+    "OpenCode": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1438",
+      "pros": [
+        "开源、可自托管：MIT 许可、代码公开的编程智能体，可私有部署与审计；22 万+ GitHub star、1000+ 贡献者。",
+        "模型无关、不锁定：经 Models.dev 接入 200+ 供应商（含本地模型）；可自带订阅，或用免账户的免费模型。",
+        "四端覆盖：桌面（macOS/Windows/Linux）、终端 TUI、手机（iOS TestFlight / Android）与 SDK，可在自己的脚本和 CI 中驱动。",
+        "面向并行工作：同一项目跑多个会话；支持自定义 Agent、技能（SKILL.md）、插件、MCP 服务器与斜杠命令。",
+        "可选低价订阅（OpenCode Go）： $10/月最高可换约 $100 的公开标价模型用量（Go Plus 更高）——固定月费、预算可预测，31 个实测模型共用一个 key，还开放 API 供其它 agent 调用。"
+      ],
+      "cons": [],
+      "commentCount": 8
+    },
+    "Manus": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1113",
+      "pros": [
+        "通用自主 Agent：把任务交给它，自行规划、调工具、跑浏览器 / 代码，交付成品而非建议。",
+        "云上独立运行：任务在云端虚拟机执行，关电脑也继续，结果可回看。",
+        "多模态交付：报告、表格、网页、图表等可直接产出。",
+        "少配置上手：自然语言提需求即可，适合非工程用户。"
+      ],
+      "cons": [],
+      "commentCount": 11
+    },
+    "Grok Bot": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1536",
+      "pros": [],
+      "cons": []
+    },
+    "Pi": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1440",
+      "pros": [],
+      "cons": []
+    },
+    "oh-my-pi": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1442",
+      "pros": [],
+      "cons": []
+    },
+    "mu": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1444",
+      "pros": [],
+      "cons": []
+    },
+    "Grok build": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1446",
+      "pros": [],
+      "cons": []
+    },
+    "Devin": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1464",
+      "pros": [],
+      "cons": [],
+      "commentCount": 8
+    },
+    "OpenClaw": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/326",
+      "pros": [],
+      "cons": []
+    },
+    "OpenWorker": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1448",
+      "pros": [],
+      "cons": []
+    },
+    "autoresearch": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1450",
+      "pros": [],
+      "cons": []
+    },
+    "DeepTutor": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1456",
+      "pros": [],
+      "cons": []
+    },
+    "potpie-ai/potpie": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1462",
+      "pros": [],
+      "cons": []
+    },
+    "msitarzewski/agency-agents": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1454",
+      "pros": [],
+      "cons": []
+    },
+    "CLI-Anything": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1458",
+      "pros": [],
+      "cons": []
+    },
+    "Cursor": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1106",
+      "pros": [
+        "AI 原生 IDE：基于 VS Code 深度定制，代码补全、跨文件编辑、自然语言改代码体验最成熟，而非 IDE 插件。",
+        "全仓库上下文（@Codebase）：基于索引理解整个项目，跨文件回答与改动更准。",
+        "多模型可切换：GPT / Claude / Gemini / Grok / Composer 随心换，不被单一厂商绑定。",
+        "Agent 与 Tab 补全领先：后台常驻 Agent 与预测性补全大幅提效。",
+        "Agent 模式：自主规划、多文件编辑、执行终端命令，长任务可跑上百步"
+      ],
+      "cons": [
+        "模型接入在收窄：OpenAI 将退出 Cursor；被 Grok 母公司收购后，第三方模型中立性需要时间检验",
+        "价格不算便宜：Pro $20/月只是起点，第三方模型按量计费，重度使用账单可能明显上浮",
+        "市场份额下滑：一年从 41% 降到 26%，说明竞争加剧（Claude Code、Codex、Windsurf 等），别只看名气",
+        "Agent 也有坑：自主模式会改文件、跑命令，建议先开确认模式；涉及敏感操作用沙箱和 hooks 兜底",
+        "信息以官方为准：收购与模型接入条款在变动期，订阅前查最新公告"
+      ],
+      "commentCount": 10
+    },
+    "Trae": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1115",
+      "pros": [
+        "国产 AI IDE、本土可达：国内直接访问，中文界面与社区友好。",
+        "Builder / Chat 双模式：对话改代码 + 从自然语言搭应用的 Builder 模式。",
+        "多模型可切换：国内外模型随心换，含 Claude / GPT 与国产模型。",
+        "字节生态联动：与豆包、即梦等字节产品协同。"
+      ],
+      "cons": [],
+      "commentCount": 8
+    },
+    "GitHub Copilot": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1466",
+      "pros": [
+        "原生集成 VS Code / Visual Studio：IDE 内补全、Chat、Agent 零配置上手。",
+        "GitHub 生态绑定最深：PR 摘要、Copilot Workspace、代码审查、Issues 联动。",
+        "企业级合规：数据驻留、审计、SSO、IP 免责承诺成熟。",
+        "多模型可选：GPT / Claude / Gemini 等官方接入。"
+      ],
+      "cons": [],
+      "commentCount": 8
+    },
+    "Qoder": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1117",
+      "pros": [],
+      "cons": []
+    },
+    "Bolt.new": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1470",
+      "pros": [],
+      "cons": [],
+      "commentCount": 8
+    },
+    "OpenDots": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1212",
+      "pros": [
+        "开源 + 可自托管：MIT 协议，跑在自己机器/服务器上——相较闭源、托管的 OpenAI Dots 是真正可用的开源替代，无厂商锁定。",
+        "Specialist Dot + 独立计算机：每个 Dot 有独立角色、工具权限，并可经 OpenBot 获得隔离的浏览器/文件系统/终端；",
+        "默认人工审批：Dots 在执行非只读操作前暂停等待批准，并留审计记录——比完全自主的代理更安全。",
+        "基于 CopilotKit 技术栈：AG-UI 流式、持久化 Threads、开箱即用的 Slack/语音通道。",
+        "自带模型：兼容任意 OpenAI 兼容模型，不被单一厂商绑定。"
+      ],
+      "cons": []
+    },
+    "Paperclip": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2236",
+      "pros": [],
+      "cons": []
+    },
+    "Orca": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2238",
+      "pros": [],
+      "cons": []
+    },
+    "Paseo": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1216",
+      "pros": [
+        "一个界面统管多个智能体：在单一客户端中驱动 Claude Code、Codex、GitHub Copilot、OpenCode、Pi、Antigravity、Muse Code，不必在多个 CLI 间复制上下文。",
+        "隔离 worktree 并行智能体：针对同一任务并行跑多个智能体并各自比对 diff，而非一次只跑一个。",
+        "跨设备：原生 iOS/Android 应用，外加桌面、Web、CLI；桌面开工、手机审批。",
+        "内置编排：智能体可创建 worktree、启动其他智能体，并跨 provider 互通消息。",
+        "隐私优先 + 开源：Apache-2.0，无遥测、不强制登录；智能体跑在你的机器上、用你的凭证。"
+      ],
+      "cons": []
+    },
+    "Multica": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1828",
+      "pros": [],
+      "cons": []
+    },
+    "Orchestrator": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1635",
+      "pros": [],
+      "cons": []
+    },
+    "LangGraph": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1367",
+      "pros": [
+        "有状态、可循环 Agent 编排：用图（节点 + 边 + 状态）描述多步、可回溯、可人工介入的智能体流程。",
+        "可控性强：断点续跑、人工审批、状态持久化，适合生产级 Agent。",
+        "与 LangChain 生态协同：复用链、工具、模型，迁移成本低。",
+        "可观测：内置检查点、追踪，便于调试长流程。"
+      ],
+      "cons": []
+    },
+    "AX": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1050",
+      "pros": [],
+      "cons": []
+    },
+    "browser-use": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1424",
+      "pros": [
+        "AI 原生浏览器操作：把网页当作可交互环境，Agent 读懂 DOM、点击、填表、翻页。",
+        "自然语言驱动：一句话让 Agent 完成跨站点任务，无需写选择器脚本。",
+        "与 LLM 解耦：可接任意模型，不绑定厂商。",
+        "生态活跃：开源、社区示例与集成（如 LangChain）丰富。"
+      ],
+      "cons": [
+        "开发者 / 会 Python 的玩家，想要最大灵活性的浏览器自动化",
+        "技术团队做可负担的规模化网页抓取与数据抽取",
+        "任何需要让 AI 产品与网站交互的场景",
+        "预算有限的副业运营，做竞品研究、比价、重复网页任务。",
+        "不会 Python 且不想学（开源库会把你挡在门外）"
+      ],
+      "commentCount": 7
+    },
+    "Cua": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1863",
+      "pros": [],
+      "cons": []
+    },
+    "ARTEMIS": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1052",
+      "pros": [],
+      "cons": []
+    },
+    "Firecrawl": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1619",
+      "pros": [],
+      "cons": []
+    },
+    "SemiAnalysis": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1173",
+      "pros": [
+        "供应链级一手数据：自营加速器/HBM、数据中心、ClusterMAX、InferenceX 等数据模型，挖出厂商不愿披露的真实产能与成本。",
+        "方法被行业最高认可：黄仁勋在 GTC 2026 点名展示其基准，是科技巨头与投资圈最常引用的一手信源。",
+        "覆盖全产业链：制程、GPU 供需、数据中心、模型推理成本一把抓。",
+        "订阅 + 机构双轨：个人 $500/年，机构数据产品单独报价。"
+      ],
+      "cons": []
+    },
+    "REA": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1252",
+      "pros": [
+        "编排而非反汇编：把 Hopper / Ghidra / IDA / JADX / pwntools 等专业逆向工具包成智能体可直接调用的工具，每条结论都带证据与已知限制——而不是另造一个反汇编器。",
+        "本地 + 开源 + MIT：TypeScript 写的本地 MCP 服务 + CLI，免费；深度原生分析才需配 Hopper（商业）或 Ghidra（免费）。",
+        "热度极高：GitHub 约 41.7 万星、10.4 万 fork（2026-11-01 读数），npm 周下载 39.3 万次，曾登 GitHub trending 榜首。",
+        "面向 Agent 的工作流：拆解 → 追线 → 重建三步循环，最适合「让 AI 编程助手逆向某个功能」。"
+      ],
+      "cons": []
+    },
+    "PentAGI": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1265",
+      "pros": [],
+      "cons": [],
+      "commentCount": 14
+    },
+    "ollama": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1567",
+      "pros": [
+        "一行命令跑模型：ollama run llama3 自动拉取 GGUF 并启动，无需编译、无需写配置。",
+        "比 llama.cpp 更易用：在 llama.cpp 之上封装友好的 CLI、模型库与生命周期管理，零门槛上手。",
+        "OpenAI 兼容 API：内置 /api/generate、/api/chat REST 端点，现有应用几乎零改动切到本地模型。",
+        "官方模型库 + 自定义：内置 Llama 3、Qwen、Phi、Mistral 等数百模型；支持导入自有 GGUF 与 Modelfile 定制提示与参数。",
+        "本地优先、隐私可控：推理全在本地，数据不出机；开源可自审计。"
+      ],
+      "cons": [],
+      "commentCount": 7
+    },
+    "GPT Image": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/959",
+      "pros": [],
+      "cons": [],
+      "commentCount": 6
+    },
+    "Nano Banana": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1160",
+      "pros": [
+        "与 Gemini / Google 生态打通：对话里直接出图、改图，工作流无缝。",
+        "文字与版式渲染强：图中文字、海报、带字设计稳定，优于多数竞品。",
+        "写实质感高：人物、产品、风景写实度领先，适合商业出图。",
+        "多模态一体化：文生图、图生图、编辑在 Gemini 内闭环。",
+        "文生图 / 图生图：纯文字生成，或带参考图修改"
+      ],
+      "cons": [],
+      "commentCount": 10
+    },
+    "Muse Image 2": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2280",
+      "pros": [
+        "任意比例直出精确像素。 要 2848×1600 的 16:9，出来就是 2848×1600，不用事后裁——横幅、封面、固定图位都省一步。",
+        "单次最多 10 张，一套同风格系列可以一次出完。",
+        "最多 10 张参考图，在提示词里用 @Image1、@Image2 引用，\"把 @Image2 的外套穿到 @Image1 的人身上\"这类指令不含歧义，且尽量保留你没要求改的部分。",
+        "多图合成是强项。 单图纯生成绩一般，但 Arena 多图编辑第四（1480），其中人像细分排到第二——正好是分镜、lookbook 这类活最需要的。",
+        "每张 $0.01。 与上一代同价、质量更高：1 万张商品图约 100 美元，而比它 Arena 高 8–10 分的模型大约要 240–340 美元。"
+      ],
+      "cons": [
+        "没有 4K。 约 460 万像素是上限，大幅面印刷需要再放大。",
+        "纯文生图不是榜顶（发布时第七）。若单张主图的重要性高于成本，选排名更高的模型更划算。",
+        "文字渲染一般。 信息图类内容需要多轮迭代。",
+        "上一代的联网搜索与制图/代码工具在这一版未见说明，依赖前先自行验证。",
+        "API 无状态。 服务端不保留多轮编辑上下文。"
+      ]
+    },
+    "Flux": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1166",
+      "pros": [
+        "开源可控：权重开放（FLUX.1 多档，含 dev / schnell），可自部署、微调，商用授权清晰。",
+        "提示遵循与细节强：人体结构、手部、文字细节明显优于多数开源模型。",
+        "推理快：schnell 等蒸馏版可在消费级显卡跑，延迟低。",
+        "生态繁荣：ComfyUI / diffusers 一等支持，社区 LoRA 与工作流丰富。",
+        "[max]：性能天花板。编辑一致性最高、prompt 跟随最强、支持带实时网页上下文的 grounded generation"
+      ],
+      "cons": [],
+      "commentCount": 9
+    },
+    "Seedance": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1111",
+      "pros": [
+        "实测综合第一梯队，且是\"原生音视频同生成\"的全球首个大规模可用模型：截至 2026-11，Seedance 2.5 在 Megaton 综合视频榜（Video Index 87，全球第 1）、Artificial An…",
+        "画质与运动一致性国际一线：人物、动作、镜头连贯性对标 Kling / Runway / Veo，多镜头叙事与角色一致性处于同类最前列（Kling 4.0 在演员表演 / 电影感、Veo 3 在物理写实某些维度更强，属各…",
+        "原生音效 + 长镜头：2.5 单次可生成最长 30 秒、带同步音效的成片，多轮延长可到数分钟。",
+        "多模态参考与局部编辑：单次最多 50 个参考（30 图 + 10 视频 + 10 音频），支持区域级 / 时间戳局部修改，不必整条重渲。",
+        "与字节生态联动：豆包 / 即梦 / 小云雀产品矩阵互通，积分池共用。"
+      ],
+      "cons": [],
+      "commentCount": 14
+    },
+    "Higgsfield": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1057",
+      "pros": [],
+      "cons": []
+    },
+    "通义万相 Wan / HappyWan": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1933",
+      "pros": [],
+      "cons": []
+    },
+    "MiniMax H3": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1114",
+      "pros": [
+        "国产第一梯队、本土可达：国内直接访问，中文与多模态能力强。",
+        "音视频原生：语音、音乐、视频生成与文本模型协同，是少数全栈多模态厂商。",
+        "长上下文与 Agent 能力：支持长上下文与工具调用，工程可用。",
+        "性价比：API 价格对国内用户友好。"
+      ],
+      "cons": []
+    },
+    "HyperFrames": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1347",
+      "pros": [],
+      "cons": []
+    },
+    "Muse Video 2": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2278",
+      "pros": [
+        "音频和画面一起出来，不是后期配的。 对白、音效、音乐在同一轮生成里完成，口型、撞击声、鼓点能对上。想让人物说什么，就逐字写进提示词。",
+        "单次 30 秒，720p/24fps，且可以从上一段的最后一帧续写，接缝不可见。连续续写能到几分钟，按同样的每秒单价计费。",
+        "自然语言改片——提示词以 \"Edit\" 开头，附一段参考视频，即可改风格、改人物、改运镜或改声音，不用重拍。",
+        "单次 30 个参考文件——最多 20 张图 + 5 段视频 + 5 段音频，在提示词里用 @Image1、@Video1、@Audio1 指代，人物与音色可跨镜头保持一致。",
+        "同级里最便宜的按秒价格——生成 $0.08/秒，30 秒成片 $2.40；把这段再改一次约 $4.80。"
+      ],
+      "cons": [
+        "720p 天花板。 Seedance、Kling 已经在出 1080p 和 4K；放到大屏上会显软，而且没有更高档可买。",
+        "没有独立尾帧输入。 可以在提示词里描述结尾，但没法锁定最终构图。需要精确首尾帧时，得换支持该能力的模型。",
+        "部分入口音频不可关。 有些界面默认带声，只能靠提示词写\"无对白\"\"无音乐\"。",
+        "排名会动。 见第二节的两点说明。"
+      ]
+    },
+    "Gemini Omni": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1591",
+      "pros": [
+        "对话式迭代：用多轮指令持续修改同一片段，而不是重新写 prompt 重新出片。",
+        "Google 产品矩阵分发：一个模型同时进开发者 API、Flow、Vids、Ads，视频模型里少见。",
+        "参考素材忠实与镜头语言：官方演示中单帧风格图即可生成带准确文字、运动跟踪的多镜头成片，视觉漂移与跳切减少。",
+        "按秒计价、降幅明确：公布 720p 单价，且两代之间下调 30%。"
+      ],
+      "cons": []
+    },
+    "小云雀": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1111",
+      "pros": [
+        "实测综合第一梯队，且是\"原生音视频同生成\"的全球首个大规模可用模型：截至 2026-11，Seedance 2.5 在 Megaton 综合视频榜（Video Index 87，全球第 1）、Artificial An…",
+        "画质与运动一致性国际一线：人物、动作、镜头连贯性对标 Kling / Runway / Veo，多镜头叙事与角色一致性处于同类最前列（Kling 4.0 在演员表演 / 电影感、Veo 3 在物理写实某些维度更强，属各…",
+        "原生音效 + 长镜头：2.5 单次可生成最长 30 秒、带同步音效的成片，多轮延长可到数分钟。",
+        "多模态参考与局部编辑：单次最多 50 个参考（30 图 + 10 视频 + 10 音频），支持区域级 / 时间戳局部修改，不必整条重渲。",
+        "与字节生态联动：豆包 / 即梦 / 小云雀产品矩阵互通，积分池共用。"
+      ],
+      "cons": [],
+      "commentCount": 14
+    },
+    "Hugging Face": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1109",
+      "pros": [
+        "开源模型第一入口：全球最大的开源模型与数据集托管平台，transformers 生态事实标准。",
+        "即取即用的推理 API + Spaces：不用自建算力即可部署、演示、调用模型。",
+        "生态网络效应：论文、模型、数据集、Demo 一站式，科研与工程落地首选。",
+        "企业版可控：Hub 私有化、访问控制、企业部署。"
+      ],
+      "cons": [
+        "开放发布 = 质量参差：谁都能上传模型，无统一质检——生产使用前必须看模型卡、许可与社区反馈，评估是否有恶意代码（平台有扫描但非万能）",
+        "单一渠道风险：Hub 已成为开源模型默认分发渠道；如果平台政策/定价/条款变化，社区缺少同等规模的替代",
+        "英伟达收购的开放承诺无强制机制：黄仁勋承诺保持开放与计算无关，也写入 SEC 文件，但执行无外部约束；IBM/Red Hat 先例显示承诺可能随整合逐步稀释",
+        "算力账单容易失控：订阅便宜，GPU 按时计费且空闲照扣——不设预算的团队月初很容易烧掉月预算",
+        "厂商依赖双向：英伟达同时是 HF 最大模型贡献者（500+ 模型、250+ 开源数据集）——平台与芯片厂深度绑定，监管是否放行尚不确定"
+      ],
+      "commentCount": 11
+    },
+    "OpenRouter": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/989",
+      "pros": [
+        "统一网关：一个 API 接入数百个模型（GPT / Claude / 开源等），不必逐家对接。",
+        "按需路由与比价：按质量 / 价格 / 服务切换模型，省去多账号管理。",
+        "匿名与合规友好：可隐藏真实调用方，便于合规与企业接入。",
+        "生态工具多：很多开源项目与 Agent 默认走 OpenRouter。",
+        "一个 Key 调所有主流模型：OpenAI 兼容接口，400+ 模型 / 60+ 提供商，换模型只改一行字符串"
+      ],
+      "cons": []
+    },
+    "Google Colab": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2234",
+      "pros": [
+        "新建 Notebook，在代码单元格里输入 Python 并运行。",
+        "需要加速时，在运行时设置中选择可用的硬件类型。",
+        "通过 Google Drive 或 GitHub 保存和分享工作；检查所用数据的访问权限。"
+      ],
+      "cons": [],
+      "commentCount": 4
+    },
+    "AutoDL": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1997",
+      "pros": [],
+      "cons": []
+    },
+    "Together AI": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2281",
+      "pros": [
+        "开源模型推理（Inference）：托管主流开源模型的高性能推理端点，serverless 按 token 计费；",
+        "模型微调（Fine-tuning）：上传自有数据集对开源模型做微调，支持自定义超参数，训练完成后直接部署为专属端点。",
+        "专用 GPU 集群（Dedicated GPU）：按需租用 H100 等 GPU 集群，适合大规模训练、或对延迟/吞吐有硬性要求的生产推理。",
+        "OpenAI 兼容 API：端点兼容 OpenAI SDK 调用方式，从闭源模型迁移到开源模型时代码改动很小。",
+        "开源模型覆盖全，免运维、按量付费，试错成本低"
+      ],
+      "cons": []
+    },
+    "Featherless.ai": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1999",
+      "pros": [],
+      "cons": []
+    },
+    "llama.cpp": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2043",
+      "pros": [],
+      "cons": []
+    },
+    "vLLM": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1771",
+      "pros": [
+        "PagedAttention：分页管理 KV 缓存，把显存碎片降到接近零，同样显卡能容纳更多并发序列——论文（SOSP 2023）是现代大模型服务的基石。",
+        "连续批处理 + 分块预填充 + 前缀缓存：请求动态进出批次，长提示词分块避免队头阻塞，共享前缀复用缓存。",
+        "模型覆盖最广：200+ Hugging Face 架构——稠密 LLM、MoE、混合注意力/状态空间、多模态、嵌入/检索与奖励模型，通常无需改模型就能跑。",
+        "深度优化栈：CUDA/HIP graph、FlashAttention/FlashInfer/TRTLLM-GEN/FlashMLA/Triton 算子、CUTLASS GEMM/MoE 算子、投机解码（n-gram…",
+        "API 最完整：OpenAI 兼容服务、Anthropic Messages API、gRPC、工具调用、推理解析器与结构化输出（xgrammar/guidance）。"
+      ],
+      "cons": []
+    },
+    "SGLang": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1768",
+      "pros": [
+        "RadixAttention + 前缀缓存：用基数树自动复用共享前缀的 KV cache，多轮对话/少样本提示/agent 轨迹的公共前缀只算一次。",
+        "零开销调度器 + 连续批处理：为 LLM 服务定制的调度与 GPU 执行重叠，高并发下保持 GPU 利用率。",
+        "一套引擎覆盖最广硬件：NVIDIA、AMD Instinct、TPU、Intel、Apple Silicon、昇腾、摩尔线程，还有更多在接入中。",
+        "文本 + 多模态生成一体：SGLang Diffusion 在同一个 sglang 包里做图像/视频/音频/机器人动作生成。",
+        "RL 原生：作为 Miles、slime、AReaL、Tunix、verl 的 rollout 引擎，追求 bit-exact 的 on-policy 生成。"
+      ],
+      "cons": []
+    },
+    "DeepInfer": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1374",
+      "pros": [
+        "高吞吐、低延迟地服务 DeepSeek 系列大模型；",
+        "截至 2026-12-02 已获 27k+ GitHub Stars、3.3k+ fork，issue 与提交持续活跃。",
+        "完全免费、Apache-2.0，可自托管。",
+        "当前为离线推理首发版——完整 KV cache、Prefill/Decode 分离尚未纳入；"
+      ],
+      "cons": []
+    },
+    "Strata": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1977",
+      "pros": [],
+      "cons": []
+    },
+    "微信读书": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/77#discussioncomment-9559619",
+      "pros": [],
+      "cons": []
+    },
+    "whisper": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1573",
+      "pros": [
+        "多语种零样本：单一模型覆盖 90+ 语言转录与翻译，无需针对语种微调。",
+        "开源免费：模型权重开放，可本地离线跑，数据隐私可控。",
+        "生态庞大：whisper.cpp（端侧）、faster-whisper（提速）、whisperX（字幕对齐）等成熟衍生。",
+        "对比商业 ASR：相比 Google/Azure Speech 省去按量计费与云端依赖，可自部署。",
+        "质量稳健：对噪声、口音、多说话人场景表现优于多数开源方案。"
+      ],
+      "cons": [],
+      "commentCount": 7
+    },
+    "MAI-Transcribe": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1919",
+      "pros": [],
+      "cons": []
+    },
+    "SeedTTS（豆包语音合成）": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2200",
+      "pros": [],
+      "cons": []
+    },
+    "elevenlabs": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2201",
+      "pros": [],
+      "cons": [
+        "每月有字符额度，够做小样试听和短内容；量产需付费档。",
+        "免费档仅限个人非商用；付费档按等级放开商用许可，企业项目建议选含商用授权的档位并保留授权凭证。"
+      ],
+      "commentCount": 6
+    },
+    "豆包工作": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/944",
+      "pros": [
+        "日常问答与联网搜索：基础对话和全网检索不限次数，回答可带来源。",
+        "写作与翻译：邮件、报告、文案、论文大纲、小说；中英互译、长文改写。",
+        "长文档 / 附件阅读：上传 PDF、Word、图片或网页链接，做摘要、信息提取、问答和格式转换。",
+        "AI PPT / AI 表格：一句话生成可编辑的演示文稿与表格，用于汇报、经营分析。",
+        "图像生成：文生图、图生图、局部编辑，做产品图、海报、插画。"
+      ],
+      "cons": [],
+      "commentCount": 10
+    },
+    "suno.ai": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/63",
+      "pros": [
+        "文生音乐：从提示词生成带人声的完整曲目。",
+        "风格与情绪控制：指定流派、年代、情绪、乐器与人声类型。",
+        "歌词生成：可自动写词，也支持自定义歌词。",
+        "编辑与延展：对生成结果做裁剪、续写、remix 与版本迭代。"
+      ],
+      "cons": []
+    },
+    "Figure 03": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/61",
+      "pros": [],
+      "cons": []
+    }
+  },
+  "en": {
+    "ChatGPT": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1080",
+      "pros": [
+        "Most balanced general capability: Q&A, writing, multimodal, coding, and image generation in one place — fewer…",
+        "Most mature persistent memory / user profile: remembers your preferences and context across sessions.",
+        "Complete model ladder: flagship GPT-6 Astra + cost-efficient Sol (~1/5 API price) + fast router Luna, pick pe…",
+        "Codex local-first, cloud-optional: open-source (Apache-2.0) CLI, code and credentials stay local; hand tasks…",
+        "Resume anywhere: active sessions sync across phone, desktop, and web; keep running in the cloud after you clo…"
+      ],
+      "cons": []
+    },
+    "Claude": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1093",
+      "pros": [
+        "Best reputation for long context and code quality: long-document understanding and complex repo edits have le…",
+        "Claude Code is terminal-native and highly controllable: approval modes + sandbox finely gate file / network a…",
+        "Strong safety and compliance story: enterprise data controls, audit, and no-training options are mature.",
+        "Agent engineering ecosystem: Skills / Hooks / sub-agents make it easy to weave AI into real workflows."
+      ],
+      "cons": []
+    },
+    "Gemini": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1097",
+      "pros": [
+        "Deepest Google ecosystem integration: Gmail, Docs, Drive, Search, and Maps are natively wired together — seam…",
+        "Very long context (up to 1M+ tokens): feed a whole book, a large repo, or a long video at once.",
+        "Native multimodality: text / image / audio / video / code in one model; frontier releases (e.g. Gemini 4 Carb…",
+        "Generous free tier: more usable capability on the free layer than ChatGPT."
+      ],
+      "cons": []
+    },
+    "Meta Muse": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1011",
+      "pros": [
+        "First personal AI agent to top the App Store: a rare high ranking among consumer AI assistant / agent apps.",
+        "Proactive personal assistant: reminds, schedules, and acts across apps rather than only answering on demand.",
+        "Mobile-native: deeply integrates phone notifications, calendar, and photos for daily use.",
+        "Memory and personalization: remembers habits over time and gets better with use.",
+        "Most transparent safety design: isolated VM + surrogate tokens + host-side approval card (Sentinel) + eBPF da…"
+      ],
+      "cons": []
+    },
+    "Kimi Chat": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1415",
+      "pros": [],
+      "cons": []
+    },
+    "Qwen": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1657",
+      "pros": [],
+      "cons": []
+    },
+    "DeepSeek open-weight models": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1096",
+      "pros": [
+        "Open-weight benchmark: MIT license, free commercial use and self-hosting; a top base model for both domestic…",
+        "1M context: entire documents and codebases in one pass; long tasks stay coherent.",
+        "MoE + hybrid attention (CSA + HCA): 1.6T total params with sparse activation; cheaper long-context inference…",
+        "Multiple reasoning modes: Non-think / Think High / Think Max span fast to strong; Pro-Max leads on coding and…"
+      ],
+      "cons": []
+    },
+    "Kimi open-weight models": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1099",
+      "pros": [
+        "China's top tier, locally accessible: reachable directly in mainland China with strong Chinese and long-conte…",
+        "Leading long context: K3.1 Pro supports a 1-million-token context — whole documents, repos, and long chats at…",
+        "Upgraded code / 3D / finance: K3.1 Pro greatly improves coding, 3D, and financial reasoning.",
+        "Generous free tier: more usable capability for China-based users than GPT / Claude."
+      ],
+      "cons": []
+    },
+    "Jev": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1012",
+      "pros": [
+        "No text generation at all: a single parallel computation outputs probability distributions over predefined op…",
+        "Type-safe, zero type errors: returns typed values by construction (0% type errors) instead of \"generate text…",
+        "Calibrated confidence (RLCD): reports ~80% when ~80% correct, so you can set automation thresholds (auto-pass…",
+        "Very low cost: input $0.042/M tokens, output free; officially 20–200x faster and 1/40–1/400 cheaper than fron…",
+        "Built as a condition node in an LLM pipeline: routing, scoring, and second-opinion verification of another mo…"
+      ],
+      "cons": [
+        "Unverifiable: no weights, no research paper, architecture described only at a high level; no outsider can rep…",
+        "\"Never hallucinates\" is marketing: Jev eliminates type errors and generation hallucination, but semantic erro…",
+        "Narrow scope: works only within a predefined bounded option set. Much of real decision-making is designing th…",
+        "Valuation bet: the Jevons-paradox wager assumes decision-call volume inflates like energy consumption — unpro…",
+        "Reversibility of the moat: the API is simple, so replaceability is high. If a major lab ships a \"calibrated c…"
+      ]
+    },
+    "LMArena (Chatbot Arena)": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1158",
+      "pros": [],
+      "cons": []
+    },
+    "Artificial Analysis": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1434",
+      "pros": [],
+      "cons": []
+    },
+    "Claude Code": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1093",
+      "pros": [
+        "Best reputation for long context and code quality: long-document understanding and complex repo edits have le…",
+        "Claude Code is terminal-native and highly controllable: approval modes + sandbox finely gate file / network a…",
+        "Strong safety and compliance story: enterprise data controls, audit, and no-training options are mature.",
+        "Agent engineering ecosystem: Skills / Hooks / sub-agents make it easy to weave AI into real workflows."
+      ],
+      "cons": []
+    },
+    "Codex": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1080",
+      "pros": [
+        "Most balanced general capability: Q&A, writing, multimodal, coding, and image generation in one place — fewer…",
+        "Most mature persistent memory / user profile: remembers your preferences and context across sessions.",
+        "Complete model ladder: flagship GPT-6 Astra + cost-efficient Sol (~1/5 API price) + fast router Luna, pick pe…",
+        "Codex local-first, cloud-optional: open-source (Apache-2.0) CLI, code and credentials stay local; hand tasks…",
+        "Resume anywhere: active sessions sync across phone, desktop, and web; keep running in the cloud after you clo…"
+      ],
+      "cons": []
+    },
+    "Antigravity": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1469",
+      "pros": [],
+      "cons": []
+    },
+    "Kimi Code": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/976",
+      "pros": [
+        "Native Kimi models: defaults to Moonshot's Kimi series.",
+        "Kimi Work desktop surface: a separate desktop knowledge-work surface.",
+        "Swappable models: configurable with other compatible vendors.",
+        "China-friendly: better adapted to Chinese prompts and local network.",
+        "Low cost: the CLI is MIT-licensed."
+      ],
+      "cons": []
+    },
+    "Hermes Agent": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1461",
+      "pros": [],
+      "cons": []
+    },
+    "DeepSeek Harness": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1101",
+      "pros": [
+        "Everything is a plugin (Cordis): even the agent loop is a replaceable plugin.",
+        "Fully open-source & model-agnostic: MIT-licensed, works with any vendor.",
+        "Four runtime modes + subagent absorption: can absorb Claude Code / Codex.",
+        "Fully traceable: append-only session logs.",
+        "Reception: called \"the Linux moment of agents\"."
+      ],
+      "cons": []
+    },
+    "OpenCode": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1439",
+      "pros": [
+        "Open-source and self-hostable: a MIT-licensed coding agent with public code — private deployment and audit; 2…",
+        "Any model, no lock-in: provider-agnostic through Models.dev (200+ providers, local models included); bring yo…",
+        "Four clients, one agent: desktop (macOS/Windows/Linux), terminal TUI, mobile (iOS TestFlight / Android), and…",
+        "Built for parallel work: run multiple sessions on one project; extend with custom agents, skills (SKILL.md)…",
+        "Low-cost optional subscription (OpenCode Go): $10/mo buys up to ~$100 of model usage at public list prices (G…"
+      ],
+      "cons": []
+    },
+    "Manus": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1102",
+      "pros": [
+        "General autonomous agent: hand it a task and it plans, calls tools, drives a browser / code, and delivers a f…",
+        "Runs independently in the cloud: tasks execute in a cloud VM — keep going after you close the laptop, replaya…",
+        "Multimodal deliverables: reports, spreadsheets, web pages, and charts can be produced directly.",
+        "Low setup: just describe the need in natural language — friendly for non-engineers."
+      ],
+      "cons": []
+    },
+    "Grok Bot": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1535",
+      "pros": [],
+      "cons": []
+    },
+    "Pi": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1441",
+      "pros": [],
+      "cons": []
+    },
+    "oh-my-pi": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1443",
+      "pros": [],
+      "cons": []
+    },
+    "mu": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1445",
+      "pros": [],
+      "cons": []
+    },
+    "Grok build": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1447",
+      "pros": [],
+      "cons": []
+    },
+    "Devin": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1465",
+      "pros": [],
+      "cons": []
+    },
+    "OpenClaw": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1472",
+      "pros": [],
+      "cons": []
+    },
+    "OpenWorker": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1449",
+      "pros": [],
+      "cons": []
+    },
+    "autoresearch": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1451",
+      "pros": [],
+      "cons": []
+    },
+    "DeepTutor": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1457",
+      "pros": [],
+      "cons": []
+    },
+    "potpie-ai/potpie": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1463",
+      "pros": [],
+      "cons": []
+    },
+    "msitarzewski/agency-agents": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1455",
+      "pros": [],
+      "cons": []
+    },
+    "CLI-Anything": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1459",
+      "pros": [],
+      "cons": []
+    },
+    "Cursor": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1095",
+      "pros": [
+        "AI-native IDE: deeply customized atop VS Code; the most mature code completion, cross-file editing, and natur…",
+        "Whole-repo context (@Codebase): index-based understanding of the entire project for more accurate answers and…",
+        "Switchable models: swap GPT / Claude / Gemini / Grok / Composer at will — not locked to one vendor.",
+        "Leading Agent / Tab completion: background agents and predictive completion boost throughput."
+      ],
+      "cons": []
+    },
+    "Trae": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1473",
+      "pros": [
+        "China's AI-native IDE, locally accessible: reachable directly in mainland China with a Chinese UI and community.",
+        "Builder / Chat dual mode: edit code by chat plus a Builder mode that scaffolds apps from natural language.",
+        "Switchable models: swap domestic and international models at will, including Claude / GPT and Chinese models.",
+        "ByteDance ecosystem tie-in: collaborates with Doubao, Dreamina, and other ByteDance products."
+      ],
+      "cons": []
+    },
+    "GitHub Copilot": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1467",
+      "pros": [
+        "Native VS Code / Visual Studio integration: in-IDE completion, Chat, and Agent with zero-config onboarding.",
+        "Deepest GitHub binding: PR summaries, Copilot Workspace, code review, and Issues linkage.",
+        "Enterprise-grade compliance: data residency, audit, SSO, and IP indemnity are mature.",
+        "Multiple models: official access to GPT / Claude / Gemini and more."
+      ],
+      "cons": []
+    },
+    "Bolt.new": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1471",
+      "pros": [],
+      "cons": []
+    },
+    "OpenDots": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1211",
+      "pros": [
+        "One surface for many agents: drives Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity, and Muse C…",
+        "Parallel agents in isolated worktrees: run several agents on the same task and compare diffs independently, r…",
+        "Cross-device: native iOS/Android apps plus desktop, web, and CLI; start on your desk, approve from your phone.",
+        "Built-in orchestration: agents can spawn worktrees, launch other agents, and message across providers.",
+        "Privacy-first & open: Apache-2.0, no telemetry, no forced log-ins; your agents run on your hardware with your…"
+      ],
+      "cons": []
+    },
+    "Paperclip": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2237",
+      "pros": [],
+      "cons": []
+    },
+    "Orca": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2239",
+      "pros": [],
+      "cons": []
+    },
+    "Paseo": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1215",
+      "pros": [
+        "Open-source & self-hosted: MIT-licensed and runs on your own machine/server — a real alternative to the close…",
+        "Specialist Dots with isolated computers: each Dot gets its own role, tools, and optional isolated browser/fil…",
+        "Human-in-the-loop by default: Dots pause for approval before non-read-only actions, with an audit trail — saf…",
+        "Built on the CopilotKit stack: AG-UI streaming, durable Threads, and a managed Slack/voice channel out of the…",
+        "Bring your own model: works with any OpenAI-compatible provider, not tied to one model vendor."
+      ],
+      "cons": []
+    },
+    "Multica": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1829",
+      "pros": [],
+      "cons": []
+    },
+    "Orchestrator": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1634",
+      "pros": [
+        "The orchestrator runs the fleet: one orchestrator agent plans the work and starts a worker per task, each in…",
+        "One board for every session: a Kanban board sorts sessions into lanes (Working, Needs you, In review, Ready t…",
+        "CI fails, the right agent fixes it: failed checks, review comments and merge conflicts go back to the worker…",
+        "Use the agent you already trust: pick the agent and model per task, then work in structured chat or the agent…",
+        "Mobile apps: iPhone and Android apps pair with your desktop, so you can check on agents, answer their questio…"
+      ],
+      "cons": []
+    },
+    "LangGraph": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1366",
+      "pros": [
+        "Stateful, cyclic agent orchestration: describe multi-step, resumable, human-in-the-loop agent flows as a grap…",
+        "Strong control: breakpoints, human approval, and state persistence make it fit for production agents.",
+        "LangChain ecosystem synergy: reuse chains, tools, and models; low migration cost.",
+        "Observable: built-in checkpoints and tracing ease long-flow debugging."
+      ],
+      "cons": []
+    },
+    "AX": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1051",
+      "pros": [
+        "Define agent workloads with declarative YAML manifests instead of imperative code.",
+        "Runs each agent task inside a sandbox with resource isolation and CPU/memory limits.",
+        "Lifecycle controls: ax suspend/resume for pausing long-running tasks, ax ssh to drop into a sandbox for debug…"
+      ],
+      "cons": []
+    },
+    "browser-use": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1425",
+      "pros": [
+        "AI-native browser control: treats the web page as an interactive environment — the agent reads the DOM, click…",
+        "Natural-language driven: one sentence gets the agent across sites; no selector scripts to write.",
+        "LLM-agnostic: works with any model; not locked to a vendor.",
+        "Active ecosystem: open-source with rich community examples and integrations (e.g. LangChain)."
+      ],
+      "cons": []
+    },
+    "Cua": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1864",
+      "pros": [],
+      "cons": []
+    },
+    "ARTEMIS": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1053",
+      "pros": [
+        "Executes cross-app tasks on Android from plain natural-language instructions.",
+        "Achieves 99%+ completion on the AndroidWorld benchmark (20+ apps, 100+ multi-step tasks).",
+        "Targets UI elements multimodally: element indexing + coordinates + vision, and supports Compose, Flutter, and…"
+      ],
+      "cons": []
+    },
+    "Firecrawl": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1620",
+      "pros": [],
+      "cons": []
+    },
+    "SemiAnalysis": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1174",
+      "pros": [
+        "Supply-chain primary data: proprietary models (Accelerator/HBM, datacenter, ClusterMAX, InferenceX) surface r…",
+        "Method cited at the highest level: Jensen Huang showcased its benchmarks at GTC 2026; a first-hand source mos…",
+        "Full vertical coverage: process nodes, GPU supply/demand, datacenters, and model inference cost in one place.",
+        "Subscription + institutional tiers: ~$500/yr individual; institutional data products quoted separately.",
+        "Company official: SemiAnalysis (x@SemiAnalysis_)"
+      ],
+      "cons": []
+    },
+    "REA": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1261",
+      "pros": [
+        "Orchestration, not a disassembler: wraps Hopper, Ghidra, IDA, JADX, pwntools into tools an agent can call dir…",
+        "Local, open-source, MIT: a TypeScript local MCP server + CLI, free; only deep native analysis needs Hopper (c…",
+        "Huge traction: roughly 149k GitHub stars and 35k forks (reading 2026-10-13), ~133k npm weekly downloads, HN 7…",
+        "Agent-ready workflow: decompile → trace → recreate three-step loop — purpose-built for \"have your coding agen…"
+      ],
+      "cons": []
+    },
+    "PentAGI": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1266",
+      "pros": [],
+      "cons": [
+        "It is not a BAS. PentAGI is an autonomous and assistant-guided penetration-testing platform, not a CALDERA-st…",
+        "There is no \"agent writes its own attack scripts\" feature. BAS-like agent-authored attack scripts should be t…",
+        "Report export has no JSON. Flows reports support a web view, clipboard, Markdown and PDF. JSON export is not…",
+        "Provider flexibility today comes from built-in providers plus custom / OpenAI-compatible endpoints."
+      ]
+    },
+    "ollama": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1568",
+      "pros": [],
+      "cons": []
+    },
+    "GPT Image": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1162",
+      "pros": [
+        "One with ChatGPT: generate, edit, and restyle images right inside the chat — no tool switching.",
+        "Strong prompt adherence and text rendering: complex prompts, in-image text, and layout control beat most rivals.",
+        "Editing loop: inpainting, outpainting, and style transfer in one click.",
+        "Ecosystem reach: usable on the free tier (with limits)."
+      ],
+      "cons": []
+    },
+    "Nano Banana": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1161",
+      "pros": [
+        "Wired into Gemini / Google ecosystem: generate and edit images right inside the chat — seamless workflow.",
+        "Strong text and layout rendering: in-image text, posters, and typeset designs are stable — beats most rivals.",
+        "High photoreal quality: people, products, and landscapes lead on realism — good for commercial output.",
+        "Multimodal in one loop: text-to-image, image-to-image, and editing close the loop inside Gemini."
+      ],
+      "cons": []
+    },
+    "Muse Image 2": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2279",
+      "pros": [
+        "Exact pixel sizes, any ratio. Ask for 2848×1600 at 16:9 and that is what you get — no cropping after the fact…",
+        "Up to 10 images per request, so a whole series can come out of one prompt with consistent style.",
+        "Up to 10 reference images, cited as @Image1, @Image2 in the prompt — \"put the jacket from @Image2 on the pers…",
+        "Strong at composition across several references. It is mid-table on raw text-to-image fidelity but ranks #4 i…",
+        "$0.01 per image. Same rate as the previous generation, at noticeably better quality: 10,000 catalogue images…"
+      ],
+      "cons": []
+    },
+    "Flux": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1167",
+      "pros": [
+        "Open and controllable: open weights across FLUX.1 tiers (dev / schnell) — self-host, fine-tune, clear commerc…",
+        "Strong prompt adherence and detail: anatomy, hands, and text detail clearly beat most open models.",
+        "Fast inference: distilled builds like schnell run on consumer GPUs with low latency.",
+        "Rich ecosystem: first-class ComfyUI / diffusers support; abundant community LoRAs and workflows."
+      ],
+      "cons": []
+    },
+    "Seedance": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1100",
+      "pros": [
+        "Top-tier globally, and the world's first widely-available model that generates native synced audio + video to…",
+        "Quality and motion consistency at the international front tier: character, motion, and camera coherence rival…",
+        "Native audio + long shot: 2.5 generates up to 30 seconds of finished footage with synced audio in one pass; m…",
+        "Multimodal references and region editing: up to 50 references per request (30 images + 10 video + 10 audio)…",
+        "Tied into the ByteDance ecosystem: Jimeng / Doubao / Xiaoyunqe share an integrated product matrix and a commo…"
+      ],
+      "cons": []
+    },
+    "Higgsfield": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1058",
+      "pros": [],
+      "cons": []
+    },
+    "Wan / HappyWan": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1933",
+      "pros": [],
+      "cons": []
+    },
+    "MiniMax H3": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1103",
+      "pros": [
+        "China's top tier, locally accessible: reachable directly in mainland China with strong Chinese and multimodal…",
+        "Native audio / video: speech, music, and video generation work alongside the text model — a rare full-stack m…",
+        "Long context and agent ability: long context and tool calling make it engineering-ready.",
+        "Cost-effective: API pricing is friendly to China-based users."
+      ],
+      "cons": []
+    },
+    "HyperFrames": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1348",
+      "pros": [],
+      "cons": []
+    },
+    "Muse Video 2": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2277",
+      "pros": [
+        "Audio is generated with the picture, not dubbed on later. Dialogue, sound effects and music come out of the s…",
+        "30 seconds in one take at 720p/24fps, and a clip can be continued from its last frame without a visible cut.…",
+        "Video-to-video editing in plain language — start the prompt with \"Edit\", attach one reference clip, and chang…",
+        "30 reference files per request — up to 20 images + 5 videos + 5 audio clips, addressed as @Image1, @Video1, @…",
+        "Cheapest frontier option per second — $0.08 per generated second: $2.40 for 30 seconds, and $4.80 to re-edit…"
+      ],
+      "cons": []
+    },
+    "Gemini Omni": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1590",
+      "pros": [
+        "Conversation-native iteration: edit the same clip across turns with dialogue-style instructions rather than r…",
+        "Google product distribution: one model reaches developer APIs, Flow, Vids and Ads — rare for a video model.",
+        "Reference fidelity and camera language: official demos show multi-shot clips with accurate on-screen text and…",
+        "Transparent per-second pricing: a published 720p rate that dropped 30% between releases."
+      ],
+      "cons": []
+    },
+    "Hugging Face": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1098",
+      "pros": [
+        "The front door for open models: the world's largest open-model and dataset hub, the de-facto standard of the…",
+        "Inference API + Spaces out of the box: deploy, demo, and call models without building your own infra.",
+        "Network effects: papers, models, datasets, and demos in one place — first stop for research and engineering.",
+        "Controlled enterprise tier: Hub privatization, access control, and enterprise deployment."
+      ],
+      "cons": []
+    },
+    "OpenRouter": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/990",
+      "pros": [
+        "Unified gateway: one API reaches hundreds of models (GPT / Claude / open ones) — no per-vendor integration.",
+        "Route and compare on demand: switch models by quality / price / availability; skip multi-account management.",
+        "Privacy and compliance friendly: can hide the real caller, easing compliance and enterprise onboarding.",
+        "Rich ecosystem: many open-source projects and agents default to OpenRouter."
+      ],
+      "cons": []
+    },
+    "Google Colab": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2235",
+      "pros": [],
+      "cons": []
+    },
+    "AutoDL": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1996",
+      "pros": [],
+      "cons": []
+    },
+    "together.ai": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2282",
+      "pros": [
+        "Broad open-model coverage, no ops burden, pay-as-you-go",
+        "OpenAI-compatible API keeps migration cost low",
+        "A complete upgrade path from serverless to fine-tuning to dedicated clusters."
+      ],
+      "cons": []
+    },
+    "Featherless.ai": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1998",
+      "pros": [],
+      "cons": []
+    },
+    "llama.cpp": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2044",
+      "pros": [],
+      "cons": []
+    },
+    "vLLM": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1770",
+      "pros": [
+        "PagedAttention: paged KV-cache management cuts fragmentation to near zero, so the same GPU can hold far more…",
+        "Continuous batching + chunked prefill + prefix caching: requests join/leave the batch dynamically, long promp…",
+        "Widest model coverage: 200+ Hugging Face architectures — dense LLMs, MoE, hybrid attention/state-space, multi…",
+        "Deep optimization stack: CUDA/HIP graphs, FlashAttention/FlashInfer/TRTLLM-GEN/FlashMLA/Triton kernels, CUTLA…",
+        "Most complete API surface: OpenAI-compatible server, Anthropic Messages API, gRPC, tool calling, reasoning pa…"
+      ],
+      "cons": []
+    },
+    "SGLang": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1767",
+      "pros": [
+        "RadixAttention + prefix caching: a radix tree automatically reuses the KV cache of shared prefixes across req…",
+        "Zero-overhead scheduler & continuous batching: a scheduler built for LLM serving keeps GPUs busy under high c…",
+        "Broadest hardware matrix in one engine: NVIDIA, AMD Instinct, Google TPU, Intel GPU/Xeon, Apple Silicon (Meta…",
+        "One framework for text, multimodal and diffusion: SGLang Diffusion adds image, video, audio and robot-action…",
+        "RL-native: integrated as the rollout engine for Miles, slime, AReaL, Tunix and verl — bit-exact on-policy rol…"
+      ],
+      "cons": []
+    },
+    "DeepInfer": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1375",
+      "pros": [
+        "A real production engine, open-sourced: not a toy — the same engine that powers DeepSeek's large-scale online…",
+        "DeepSeek's operator stack: integrates FlashMLA, DeepGEMM, DeepEP, TileLang and production-grade features like…",
+        "Clear lineage: official acknowledgments state it is \"primarily built on vLLM\" with inspiration from SGLang an…",
+        "Free, Apache-2.0, self-hostable."
+      ],
+      "cons": []
+    },
+    "Strata": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1978",
+      "pros": [],
+      "cons": []
+    },
+    "whisper": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1574",
+      "pros": [],
+      "cons": []
+    },
+    "MAI-Transcribe": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/1920",
+      "pros": [],
+      "cons": [
+        "Microsoft's December 3, 2026 announcement lists a 2.5 public-preview price of $0.10 per audio hour. Check cur…",
+        "Audio is generally sent to a cloud provider. Check data handling, retention, location, and permissions before…",
+        "This entry describes a hosted service. Whisper and whisper.cpp provide local deployment options for users who…",
+        "Speech recognition and speaker labels can be wrong. Manually verify important names, numbers, and medical, le…"
+      ]
+    },
+    "SeedTTS (Volcano Engine)": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2198",
+      "pros": [],
+      "cons": []
+    },
+    "elevenlabs": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/2199",
+      "pros": [],
+      "cons": []
+    },
+    "suno.ai": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/63",
+      "pros": [
+        "文生音乐：从提示词生成带人声的完整曲目。",
+        "风格与情绪控制：指定流派、年代、情绪、乐器与人声类型。",
+        "歌词生成：可自动写词，也支持自定义歌词。",
+        "编辑与延展：对生成结果做裁剪、续写、remix 与版本迭代。"
+      ],
+      "cons": []
+    },
+    "Figure 03": {
+      "detailUrl": "https://github.com/ikaijua/Awesome-AITools/discussions/61",
+      "pros": [],
+      "cons": []
+    }
+  }
+}

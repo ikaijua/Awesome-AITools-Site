@@ -131,7 +131,6 @@
   var filter = initialState.filter;
   var onlyFavorites = initialState.onlyFavorites;
   var limit = PAGE_SIZE;
-  var lastDetailTrigger = null;
 
   var searchInput = $('#search');
   searchInput.value = initialState.q;
@@ -184,21 +183,20 @@
 
   function cardHtml(tool, idx, terms) {
     var path = toolPath(tool.name);
+    var slug = path ? path.split('/').filter(Boolean).pop() : '';
     var saved = favorites.has(keyOf(tool));
     var icon = (tool.name.match(/[\p{L}\p{N}]/u) || ['✳'])[0].toUpperCase();
     var title = esc(tool.name);
     var href = path ? esc(path) : '';
-    var detail = path
-      ? '<a class="detail-button" href="' + href + '">' + t('详情', 'Details') + '</a>'
-      : '<button type="button" class="detail-button" data-detail="' + idx + '">' + t('详情', 'Details') + '</button>';
-    return '<article class="card">' +
+    return '<article class="card tool-card"' + (href ? ' data-tool-href="' + href + '"' : '') + '>' +
       '<div class="card-top"><span class="tool-icon" aria-hidden="true">' + esc(icon) + '</span><h3>' +
-      (path ? '<a href="' + href + '">' + highlight(tool.name, terms) + '</a>' : highlight(tool.name, terms)) +
+      (path ? '<a class="card-link" href="' + href + '">' + highlight(tool.name, terms) + '</a>' : highlight(tool.name, terms)) +
       '</h3><button type="button" class="favorite ' + (saved ? 'selected' : '') + '" data-save="' + idx + '" aria-label="' +
       esc((saved ? t('取消收藏 ', 'Unsave ') : t('收藏 ', 'Save ')) + tool.name) + '" aria-pressed="' + saved + '">' + (saved ? '♥' : '♡') + '</button></div>' +
       '<div class="card-category">' + highlight(tool.category, terms) + (tool.featured ? t(' · 精选', ' · Featured') : '') + '</div>' +
       '<p class="card-desc">' + highlight(cleanDescription(tool.description), terms) + '</p>' +
-      '<div class="card-bottom"><span class="fee">' + esc(tool.fee || t('未标明', 'Unspecified')) + '</span>' + detail +
+      '<div class="card-bottom"><span class="fee">' + esc(tool.fee || t('未标明', 'Unspecified')) + '</span>' +
+      (slug ? '<button type="button" class="compare-btn" data-compare-slug="' + esc(slug) + '" data-compare-name="' + title + '" aria-pressed="false">' + t('+ 对比', '+ Compare') + '</button>' : '') +
       '<a class="visit" href="' + esc(tool.links[0].url) + '" target="_blank" rel="noopener">' + t('访问', 'Visit') + ' ↗</a></div></article>';
   }
 
@@ -235,6 +233,7 @@
     $('#favoritesOnly').setAttribute('aria-pressed', onlyFavorites ? 'true' : 'false');
     $('#clearSearch').hidden = !searchInput.value;
     syncUrl();
+    window.dispatchEvent(new Event('compare:refresh'));
   }
 
   function saveFavorites() {
@@ -245,32 +244,6 @@
     if (favorites.has(toolKey)) favorites.delete(toolKey);
     else favorites.add(toolKey);
     saveFavorites();
-  }
-
-  function renderDialogFavorite(tool, idx) {
-    var btn = $('#detailContent [data-dialog-save]');
-    if (!btn) return;
-    var saved = favorites.has(keyOf(tool));
-    btn.textContent = saved ? t('♥ 已收藏', '♥ Saved') : t('♡ 收藏工具', '♡ Save tool');
-    btn.classList.toggle('selected', saved);
-    btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
-  }
-
-  function openDetails(tool, idx) {
-    var path = toolPath(tool.name);
-    var links = tool.links.map(function (l) {
-      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(linkLabel(l.label, lang)) + ' ↗</a>';
-    }).join('');
-    if (tool.more) links += '<a href="' + esc(tool.more) + '" target="_blank" rel="noopener">' + t('详细介绍', 'Read more') + ' ↗</a>';
-    if (path) links += '<a class="internal-page-link" href="' + esc(path) + '">' + t('完整工具页', 'Tool page') + ' →</a>';
-    $('#detailContent').innerHTML =
-      '<div class="eyebrow">' + esc(tool.category) + '</div><h2 id="detailTitle">' + esc(tool.name) + '</h2>' +
-      '<span class="fee">' + esc(tool.fee || t('未标明', 'Unspecified')) + '</span>' +
-      '<p>' + esc(cleanDescription(tool.description)) + '</p>' +
-      '<div class="detail-actions"><button type="button" class="dialog-fav" data-dialog-save="' + idx + '"></button></div>' +
-      '<div class="detail-links">' + links + '</div>';
-    renderDialogFavorite(tool, idx);
-    if (!$('#details').open) $('#details').showModal();
   }
 
   searchInput.addEventListener('input', function () { limit = PAGE_SIZE; render(); });
@@ -326,36 +299,11 @@
       render();
       return;
     }
-    var detail = e.target.closest('[data-detail]');
-    if (detail) {
-      lastDetailTrigger = detail;
-      var idx = Number(detail.dataset.detail);
-      openDetails(data[lang][idx], idx);
-    }
-  });
 
-  $('#detailContent').addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-dialog-save]');
-    if (!btn) return;
-    var idx = Number(btn.dataset.dialogSave);
-    var tool = data[lang][idx];
-    toggleFavorite(keyOf(tool));
-    renderDialogFavorite(tool, idx);
-    render();
-  });
-
-  $('#closeDetails').addEventListener('click', function () { $('#details').close(); });
-  $('#details').addEventListener('close', function () {
-    if (lastDetailTrigger && document.contains(lastDetailTrigger)) lastDetailTrigger.focus();
-  });
-  $('#details').addEventListener('click', function (e) {
-    if (e.target !== this) return;
-    var r = this.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) this.close();
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && ['INPUT', 'TEXTAREA'].indexOf(document.activeElement.tagName) === -1 && !$('#details').open) {
+    if (e.key === '/' && ['INPUT', 'TEXTAREA'].indexOf(document.activeElement.tagName) === -1) {
       e.preventDefault();
       searchInput.focus();
     }
