@@ -41,7 +41,13 @@ def parse_coding_plan_discussion(number, body, comments, lang, source_updated_at
         and "English version" not in l
     ]
     intro_set = set(intro_quotes)
-    q_lines = [l for l in lines[q_start + 1:toc_idx] if l.strip() != "---" and l.strip() not in intro_set]
+    q_lines = [
+        l for l in lines[q_start + 1:toc_idx]
+        if l.strip() != "---"
+        and l.strip() not in intro_set
+        and "网页版更好逛" not in l
+        and "Prefer a cleaner web view" not in l
+    ]
     quick_picks = [
         b for b in parse_markdown_blocks("\n".join(q_lines))
         if b["type"] in {"p", "quote", "ul", "ol", "subhead"}

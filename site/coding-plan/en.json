@@ -31,10 +31,6 @@
     {
       "type": "quote",
       "text": "🚨 **Always check the vendor's live checkout page before buying.** Intro prices are not renewal prices, most plans are **non-refundable** and **forbid using plan API keys for automated scripts/backends**, and using Claude from an unsupported region carries real account-ban risk."
-    },
-    {
-      "type": "quote",
-      "text": "Prefer a cleaner web view? [Open the Coding Plan comparison web page](https://ikaijua.github.io/Awesome-AITools-Site/en/coding-plan/) — keyword search plus filters for no-5h-limit plans, multimodal and promos."
     }
   ],
   "sections": [
