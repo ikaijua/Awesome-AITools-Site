@@ -7,6 +7,7 @@ from functools import lru_cache
 from hashlib import sha256
 from html import escape
 import json
+import os
 from pathlib import Path
 import posixpath
 import re
@@ -107,6 +108,29 @@ def asset_version():
     for name in ("style.css", "app.js", "freebies.js", "coding-plan.js", "compare.js"):
         digest.update((ROOT / "site" / name).read_bytes())
     return digest.hexdigest()[:12]
+
+
+def resolve_cf_token(config):
+    return (os.environ.get("CF_WEB_ANALYTICS_TOKEN") or config.get("cloudflareWebAnalyticsToken") or "").strip()
+
+
+def analytics_tag(token):
+    token = (token or "").strip()
+    if not token:
+        return ""
+    if not re.fullmatch(r"[A-Za-z0-9]{8,64}", token):
+        raise ValueError("cloudflareWebAnalyticsToken contains invalid characters")
+    payload = json.dumps({"token": token}, separators=(",", ":"))
+    return (f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+            f"data-cf-beacon='{payload}'></script>")
+
+
+def inject_analytics(html_text, tag):
+    if not tag:
+        return html_text
+    if html_text.count("</body>") != 1:
+        raise ValueError("Expected exactly one </body> when injecting analytics")
+    return html_text.replace("</body>", tag + "</body>", 1)
 
 
 def stylesheet_tag(assets=""):
@@ -1816,7 +1840,8 @@ def build(output, base):
         if cp_path in pages:
             raise ValueError(f"Duplicate page path: {cp_path}")
         pages[cp_path] = coding_plan_page(coding_plan[lang], base)
-    (output / "404.html").write_text(not_found_page(base), encoding="utf-8")
+    cf_analytics_tag = analytics_tag(resolve_cf_token(json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))))
+    (output / "404.html").write_text(inject_analytics(not_found_page(base), cf_analytics_tag), encoding="utf-8")
     for lang in ("zh", "en"):
         cmp_path = COMPARE_PATHS[lang]
         pages[cmp_path] = compare_page(data, routes, lang, name_routes, tool_details, pelicans, base)
@@ -1825,7 +1850,7 @@ def build(output, base):
     for path, body in pages.items():
         destination = output / path / "index.html"
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(body, encoding="utf-8")
+        destination.write_text(inject_analytics(body, cf_analytics_tag), encoding="utf-8")
     ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     sitemap = ET.Element(ns + "urlset")

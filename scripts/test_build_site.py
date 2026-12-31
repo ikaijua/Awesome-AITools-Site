@@ -430,5 +430,35 @@ class BuiltSiteTests(unittest.TestCase):
                 build_site.build(self.output, value)
 
 
+class AnalyticsTagTests(unittest.TestCase):
+    def test_empty_token_outputs_nothing(self):
+        self.assertEqual(build_site.analytics_tag(""), "")
+        self.assertEqual(build_site.analytics_tag(None), "")
+        self.assertEqual(build_site.analytics_tag("   "), "")
+        self.assertEqual(build_site.inject_analytics("<html><body>x</body></html>", ""), "<html><body>x</body></html>")
+
+    def test_valid_token_renders_safe_beacon_tag(self):
+        tag = build_site.analytics_tag("abc123def4567890")
+        self.assertIn("https://static.cloudflareinsights.com/beacon.min.js", tag)
+        self.assertIn('data-cf-beacon=\'{"token":"abc123def4567890"}\'', tag)
+        page = "<html><body><p>hi</p></body></html>"
+        out = build_site.inject_analytics(page, tag)
+        self.assertTrue(out.endswith("</body></html>"))
+        self.assertIn(tag, out)
+
+    def test_unsafe_token_rejected(self):
+        for bad in ("x'><script>alert(1)</script>", "token with spaces", "token\"quote"):
+            with self.assertRaises(ValueError):
+                build_site.analytics_tag(bad)
+
+    def test_env_overrides_config(self):
+        import unittest.mock as mock
+        with mock.patch.dict("os.environ", {"CF_WEB_ANALYTICS_TOKEN": "envtoken123"}):
+            self.assertEqual(build_site.resolve_cf_token({"cloudflareWebAnalyticsToken": "cfgtoken456"}), "envtoken123")
+        with mock.patch.dict("os.environ", {}, clear=True):
+            self.assertEqual(build_site.resolve_cf_token({"cloudflareWebAnalyticsToken": "cfgtoken456"}), "cfgtoken456")
+            self.assertEqual(build_site.resolve_cf_token({}), "")
+
+
 if __name__ == '__main__':
     unittest.main()

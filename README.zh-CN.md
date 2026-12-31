@@ -149,6 +149,15 @@ python3 scripts/build_site.py --base-url https://ikaijua.github.io/Awesome-AIToo
 
 部署成功后，在 [Google Search Console](https://search.google.com/search-console/) 中添加网址前缀资源 `https://ikaijua.github.io/Awesome-AITools-Site/` 并验证所有权（可以把 Google 的 HTML 验证文件放进 `site/`，构建时会原样复制到 `dist/`；或把验证 meta 标签加入 `site/index.html` 的 `<head>`）。提交 `https://ikaijua.github.io/Awesome-AITools-Site/sitemap.xml`，再用「网址检查」查看页面抓取结果。所有权验证和提交需在站长自己的 Google 账号完成。
 
+## 访问量统计（Cloudflare Web Analytics）
+
+内置了可选的 Cloudflare Web Analytics 支持（默认关闭：不填 Token 时页面不含任何第三方统计脚本）：
+
+1. 在 `site.config.json` 中填写 `cloudflareWebAnalyticsToken`，或在 CI 构建时设置环境变量 `CF_WEB_ANALYTICS_TOKEN`（环境变量优先于配置文件）。
+2. 运行 `python3 scripts/build_site.py`。
+
+Token 有效时，`build_site.py` 会把 Cloudflare 轻量统计脚本注入到**全部**生成的 HTML 页面（首页、分类页、所有工具详情页、周刊、最佳实践、免费羊毛、编程套餐、对比页以及 `404.html`）。Token 仅允许 `[A-Za-z0-9]{8,64}`（防 HTML 注入校验），非法 Token 会让构建直接报错。Token 留空即恢复为完全不输出统计脚本。
+
 ## 内容与许可
 
 工具目录来自 [ikaijua/Awesome-AITools](https://github.com/ikaijua/Awesome-AITools)，由 ikaijua 与贡献者维护，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本项目将列表改编为可搜索的双语网页并保留来源及许可链接。工具功能、费用与介绍属于上游收录内容，当前状态请以各工具官网为准。

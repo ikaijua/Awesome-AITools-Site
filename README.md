@@ -149,6 +149,15 @@ python3 scripts/build_site.py --base-url https://ikaijua.github.io/Awesome-AIToo
 
 After deployment, add the URL-prefix property `https://ikaijua.github.io/Awesome-AITools-Site/` in [Google Search Console](https://search.google.com/search-console/) and verify ownership (either place Google's HTML verification file in `site/` — copied verbatim to `dist/` — or add the verification meta tag to `site/index.html` `<head>`). Submit `https://ikaijua.github.io/Awesome-AITools-Site/sitemap.xml` and inspect a few pages with URL Inspection. Verification and submission must be done in the site owner's own Google account.
 
+## Web analytics (Cloudflare Web Analytics)
+
+Cloudflare Web Analytics is supported out of the box (optional — disabled by default so no third-party script is emitted without a token):
+
+1. Add `cloudflareWebAnalyticsToken` in `site.config.json`, or set the environment variable `CF_WEB_ANALYTICS_TOKEN` during CI builds (environment variable overrides the config file).
+2. Run `python3 scripts/build_site.py`.
+
+When a valid token is present, `build_site.py` injects Cloudflare's lightweight beacon script into **every** generated HTML page (homepages, category pages, all tool pages, weekly, best practices, freebies, coding-plan, compare pages, and `404.html`). Tokens must match `[A-Za-z0-9]{8,64}` (validated to prevent HTML injection); invalid tokens fail the build. Leave the token empty to build with zero external analytics scripts.
+
 ## Content & license
 
 The tool directory comes from [ikaijua/Awesome-AITools](https://github.com/ikaijua/Awesome-AITools), maintained by ikaijua and contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This project adapts the list into a searchable bilingual website with attribution and license links. Tool features, pricing, and descriptions belong to the upstream entries — always confirm current terms on each tool's official site.
