@@ -8,7 +8,7 @@
   "intro": [
     {
       "type": "quote",
-      "text": "Click a section to jump to its floor. If an in-page click does nothing, open the link in a new tab."
+      "text": "Note: This post compares **price and quota allowances only** — it deliberately does not rank model intelligence. This is the **overseas-focused companion** to the Chinese guide (which also covers mainland-China RMB plans from Zhipu, Kimi, Alibaba Bailian, Volcengine, MiniMax CN, Tencent and Xiaomi: [#981](https://github.com/ikaijua/Awesome-AITools/discussions/981)). Prices and quotas were checked on official pages on **2026-12-31**; third-party measured value multipliers come from [mahonzhan/awesome-coding-plan](https://github.com/mahonzhan/awesome-coding-plan). Durability and ban-risk notes reflect the maintainer's hands-on experience. Every link goes straight to the vendor's official site — no affiliate tags, referral codes or CPS links."
     }
   ],
   "quick_picks": [
@@ -34,7 +34,7 @@
     },
     {
       "type": "quote",
-      "text": "Note: This post compares **price and quota allowances only** — it deliberately does not rank model intelligence. This is the **overseas-focused companion** to the Chinese guide (which also covers mainland-China RMB plans from Zhipu, Kimi, Alibaba Bailian, Volcengine, MiniMax CN, Tencent and Xiaomi: [#981](https://github.com/ikaijua/Awesome-AITools/discussions/981)). Prices and quotas were checked on official pages on **2026-12-31**; third-party measured value multipliers come from [mahonzhan/awesome-coding-plan](https://github.com/mahonzhan/awesome-coding-plan). Durability and ban-risk notes reflect the maintainer's hands-on experience. Every link goes straight to the vendor's official site — no affiliate tags, referral codes or CPS links."
+      "text": "Prefer a cleaner web view? [Open the Coding Plan comparison web page](https://ikaijua.github.io/Awesome-AITools-Site/en/coding-plan/) — keyword search plus filters for no-5h-limit plans, multimodal and promos."
     }
   ],
   "sections": [

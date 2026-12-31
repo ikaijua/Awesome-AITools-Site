@@ -28,21 +28,27 @@ def parse_coding_plan_discussion(number, body, comments, lang, source_updated_at
     q_start = next((i for i, l in enumerate(lines) if l.startswith("## ⚡")), None)
     if q_start is None:
         raise ValueError(f"Discussion #{number} is missing a TL;DR (## ⚡) section")
-    q_end = next((i for i in range(q_start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
-    q_lines = [l for l in lines[q_start + 1:q_end] if l.strip() != "---"]
+    toc_idx = next((i for i in range(q_start + 1, len(lines)) if lines[i].startswith("## 📑")), len(lines))
+    intro_quotes = [
+        l for l in lines[:toc_idx]
+        if l.strip().startswith(">")
+        and not l.startswith("> **一句话副标题**")
+        and not l.startswith("> **In one line**")
+        and not l.startswith("> 🚨")
+        and "网页版更好逛" not in l
+        and "Prefer a cleaner web view" not in l
+        and "英文海外版" not in l
+        and "English version" not in l
+    ]
+    intro_set = set(intro_quotes)
+    q_lines = [l for l in lines[q_start + 1:toc_idx] if l.strip() != "---" and l.strip() not in intro_set]
     quick_picks = [
         b for b in parse_markdown_blocks("\n".join(q_lines))
         if b["type"] in {"p", "quote", "ul", "ol", "subhead"}
     ]
-
-    note_lines = [
-        l for l in lines[q_end:]
-        if (l.strip().startswith(">") or l.strip().startswith("说明"))
-        and "英文海外版" not in l and "English version" not in l
-    ]
     intro = [
-        b for b in parse_markdown_blocks("\n".join(note_lines))
-        if b["type"] == "quote" and ("AIHOT" not in b["text"] and "aihot" not in b["text"].lower())
+        b for b in parse_markdown_blocks("\n".join(intro_quotes))
+        if b["type"] == "quote"
     ]
 
     sections = []

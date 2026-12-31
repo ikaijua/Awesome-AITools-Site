@@ -59,6 +59,9 @@ class ParseCodingPlanTests(unittest.TestCase):
         self.assertEqual(doc["source_updated_at"], "2026-12-31")
         self.assertEqual(doc["title"], "全球主流 Coding Plan 价格与用量对比")
         self.assertTrue(any("Antigravity" in item for b in doc["quick_picks"] if b["type"] == "ul" for item in b["items"]))
+        self.assertTrue(doc["intro"] and "只比价格与用量" in doc["intro"][0]["text"])
+        self.assertTrue(any(b["type"] == "quote" and "以官网为准" in b["text"] for b in doc["quick_picks"]))
+        self.assertFalse(any("以官网为准" in str(b) and b["type"] == "quote" and b["text"].startswith("🚨") is False and "下单前以厂商购买页" in b["text"] for b in doc["quick_picks"]))
         titles = [s["title"] for s in doc["sections"]]
         self.assertEqual(titles, ["一、近期变动", "二、Coding Plan 都长什么样", "三、套餐清单（核心总表）", "3.1 AI IDE / 插件 Plan", "3.2 国内厂商"])
         filtered = [
