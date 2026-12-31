@@ -537,7 +537,6 @@ body:has(.compare-bar:not([hidden])) footer{padding-bottom:84px}
 .cards .card-bottom .fee{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px;cursor:help;font-size:10.5px;padding:2px 7px}
 @media(max-width:1100px){
   .top-band{grid-template-columns:1fr;margin:18px 32px 0;gap:14px}
-  .top-band .sponsors,.top-band .hot-resources{order:0}
   .sponsors{margin-left:32px;margin-right:32px}
 }
 @media(max-width:760px){
