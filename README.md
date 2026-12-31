@@ -1,130 +1,154 @@
 # Awesome-AITools Pages
 
-[Awesome-AITools](https://github.com/ikaijua/Awesome-AITools) 项目的独立静态导航网站。
+[简体中文](README.zh-CN.md)
 
-目标仓库：`ikaijua/Awesome-AITools-Site`
+Standalone static directory website for the [Awesome-AITools](https://github.com/ikaijua/Awesome-AITools) curated AI tools list.
 
-启用 GitHub Pages 后的默认地址：https://ikaijua.github.io/Awesome-AITools-Site/
+- Repository: `ikaijua/Awesome-AITools-Site`
+- Default GitHub Pages URL: https://ikaijua.github.io/Awesome-AITools-Site/
 
-## 功能
+## Features
 
-- 中文默认，支持切换英文
-- 按分类浏览、关键词搜索（关键词高亮）和费用筛选，空结果可一键重置
-- 搜索与筛选状态同步到网址参数（`?q=`、`?fee=`、`?fav=1`），刷新或分享链接不丢状态
-- 收藏工具（保存在当前浏览器，跨标签页同步；弹窗内也可收藏）
-- 完整说明弹窗、官网与 GitHub Discussions 链接
-- 手机和电脑自适应布局
-- 中英文首页与完整静态分类页，无需 JavaScript 也可浏览
-- 每页独立标题、摘要、favicon、canonical、语言对应链接与站点地图
-- 全站统一响应式导航（含「免费羊毛」「编程套餐」入口），移动端横向滚动不隐藏入口
-- 热门资源与项目赞助商保持原有顶部位置，热门资源为紧凑胶囊标签，赞助商卡片紧凑且不裁切封面文字
-- 生成品牌化 `404.html`（`noindex`、不收入站点地图，使用绝对 `<base>` 适配任意深层错误网址，支持直接跳转搜索）
-- Open Graph / Twitter 大图分享卡片（中英文各一张，`site/og/`）
-- 构建时输出 `llms.txt`，便于 AI 检索引擎理解站点结构
-- 分类页带面包屑与 ItemList 结构化数据，首页标注 WebSite
+- **Bilingual by default**: Chinese at `/`, English at `/en/`, with cross-language navigation and `hreflang` links.
+- **Rich homepage search**: keyword highlight, fee filter (`all / free / mixed / paid / unknown`), favorites-only view, one-click reset on empty results, and `/` keyboard shortcut.
+- **Shareable search state**: filters are synced to the URL query (`?q=...`, `?fee=...`, `?fav=1`) so refreshing or sharing a link preserves the view.
+- **Local favorites**: saved tools persist in `localStorage` and sync across open browser tabs.
+- **Dedicated static tool pages for every tool**: every unique tool name in the catalog gets its own page (`/zh/tools/<slug>/`, `/en/tools/<slug>/`). Clicking a card title or card body opens that detail page; favorite, compare, and external-link buttons remain independent.
+- **Pros & limitations excerpts**: tool pages and comparison pages show strengths and caveats sourced from each tool's linked Awesome-AITools GitHub Discussion write-up, with a link back to the original post (never fabricated when absent).
+- **Simon Willison's "pelican on a bicycle" test**: model tools display SVG/rendered results parsed directly from `simonwillison.net` posts and linked galleries, with model name, reasoning effort, date, and source links.
+- **Side-by-side comparison (up to 3 tools)**: select up to three tools from cards via "+ Compare", get a limit notice on a fourth selection, and compare pricing, category, pros/cons, links, descriptions — plus pelican test results for models — at `/zh/compare/` and `/en/compare/` (`?tools=slug1,slug2,slug3` is shareable).
+- **Curated content sections**: bilingual free-allowance guides, bilingual coding-plan comparison pages, Chinese AI Weekly issues, and Chinese Best Practices long-form articles.
+- **Original homepage section order**: Hot Resources and Sponsors stay at the top of `<main>` (in their original positions before the Hero), while cards and interactive controls remain responsive on desktop and mobile.
+- **Static-first browsing**: homepages and category pages render real content and links without JavaScript.
+- **SEO & machine readability**: unique titles/descriptions/canonicals/favicons, reciprocal `hreflang`, structured data (`WebSite`, `BreadcrumbList`, `ItemList`, `SoftwareApplication`, `FAQPage`, `NewsArticle`, `TechArticle`), Open Graph cards, `llms.txt` / `llms-full.txt`, Atom + JSON feeds, and a branded `noindex` `404.html` with bilingual search handoff.
 
-目录内容来自上游项目的中英文 README，两个语言版本分别保存，保留各自的分类、排序、说明、费用和介绍链接。快照日期与来源提交记录在 `site/data.json` 的 `meta` 中，页面日期随数据更新；使用下方脚本按需同步上游。
+Catalog entries come from the upstream English and Chinese READMEs and are stored separately in `site/data.json` (preserving each language's categories, order, descriptions, pricing, and links). Snapshot date and source commit live in `site/data.json` under `meta`.
 
-## 同步上游条目
+## Requirements & build philosophy
 
-需要 Python 3.9+，无第三方依赖。在仓库根目录运行：
+- Python **3.9+** (standard library only) for all page builds and sync scripts.
+- No Node build step or npm dependencies; JavaScript runs natively in the browser.
+- **Offline builds**: `scripts/build_site.py` reads only committed files under `site/`. External data is fetched separately by sync scripts and saved as local snapshots before building.
+
+## Syncing upstream catalog data
+
+Run from the repository root:
 
 ```bash
 python3 scripts/sync_upstream.py
 ```
 
-脚本先确定上游 `main` 的提交，再从该提交读取两份 README，更新 `site/data.json` 和页面的快照日期。不会把两个语言版本强行合并，也不会把缺失费用猜成免费；新增、修改、移除和分类调整均以上游为准。说明中的额外参考链接也会保留在详情中。
+The script resolves the upstream `main` commit, reads both READMEs at that commit, and updates `site/data.json` and snapshot dates. It never merges the two languages artificially, never guesses missing pricing as free, and raises an error on unparseable rows instead of silently dropping tools. It does not commit or push.
 
-已有上游本地仓库时，可指定要同步的引用：
+With a local upstream clone:
 
 ```bash
 git -C ../Awesome-AITools fetch origin
 python3 scripts/sync_upstream.py --source ../Awesome-AITools --ref origin/main
+python3 scripts/sync_upstream.py --source ../Awesome-AITools --ref origin/main --check  # verify only, no writes
 ```
 
-验证快照与指定源一致（不写文件）：
+## Syncing supplementary data snapshots
+
+All supplementary snapshots are committed to `site/` so regular builds stay offline. Tokens are only needed for fetching from external APIs (and raise rate limits where supported):
+
+- **Pros & limitations from tool Discussions** (`site/tool_details.json`):
+
+  ```bash
+  python3 scripts/sync_tool_details.py                      # uses public REST API + local cache (.sync-cache/)
+  GITHUB_TOKEN=... python3 scripts/sync_tool_details.py     # optional token for higher hourly rate limits
+  ```
+
+  Source: each tool's linked `more` (`更多介绍 / More Info`) GitHub Discussion in `Awesome-AITools` (main post body plus comment floors within rate-limit budget). Cached pages/comments allow incremental re-runs.
+
+- **Pelican test images from Simon Willison's blog** (`site/pelicans.json`, `site/assets/pelicans/`):
+
+  ```bash
+  python3 scripts/sync_pelicans.py
+  ```
+
+  Source mapping is curated by hand in `site/pelican_sources.json` (directory tool name → exact gallery cells or post images on `simonwillison.net` / `static.simonwillison.net`). The script downloads images locally and runs an XML whitelist sanitizer on SVGs (removes scripts, event handlers, external references, `foreignObject`, and rejects DOCTYPE/ENTITY). Rendered via `<img>` tags on pages. Add new entries to `site/pelican_sources.json` and re-run to expand coverage.
+
+- **Free allowances guide** (`site/freebies/*.json`, Discussions #1616 / #1617):
+
+  ```bash
+  GITHUB_TOKEN=... python3 scripts/sync_freebies.py          # fetch and update zh.json / en.json
+  GITHUB_TOKEN=... python3 scripts/sync_freebies.py --check   # verify freshness without writing
+  ```
+
+  Skips valuation chapters, validates table column counts, and refuses AIHOT names/links.
+
+- **Coding Plan comparison** (`site/coding-plan/*.json`, Discussions #981 / #2419):
+
+  ```bash
+  GITHUB_TOKEN=... python3 scripts/sync_coding_plan.py
+  GITHUB_TOKEN=... python3 scripts/sync_coding_plan.py --check
+  ```
+
+  Extracts the main post's TL;DR block and numbered floors (skipping TOC floors), validates table widths, and rejects AIHOT references.
+
+## Running tests
+
+Tests are fully offline (including sync parser/sanitizer tests, which use synthetic fixtures and committed snapshots):
 
 ```bash
-python3 scripts/sync_upstream.py --source ../Awesome-AITools --ref origin/main --check
 python3 -m unittest discover -s scripts -p 'test_*.py'
 node --check site/app.js
-node scripts/test_app_js.js
+node --check site/freebies.js
 node --check site/compare.js
+node --check site/coding-plan.js
+node scripts/test_app_js.js
 node scripts/test_compare_js.js
+node scripts/test_coding_plan_js.js
 ```
 
-提交这次数据更新后，现有 Pages 工作流即可发布。脚本遇到无法解析的条目会报错，避免静默漏掉工具；同步命令本身不提交、不推送，也不设置定时任务。
+The same checks run in `.github/workflows/pages.yml` before deployment. New Python tests for `sync_tool_details` and `sync_pelicans` are included in unittest discovery.
 
-## 发布
-
-1. 将本仓库文件上传至 `ikaijua/Awesome-AITools-Site` 的 `main` 分支。
-2. 在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-3. 进入 **Actions → Deploy GitHub Pages → Run workflow** 运行发布，或向 `main` 推送新提交。
-4. 工作流成功后，在 Settings → Pages 或工作流的 `github-pages` 环境中查看实际地址。
-
-工作流使用 Python 标准库将 `site/` 与目录数据生成到 `dist/`，再上传 `dist/` 至 GitHub Pages。生成后的文件全部是 HTML、CSS、JavaScript、JSON 和图片，无需服务器或 Node 构建依赖。README、脚本和源模板不会发布。
-
-## 本地预览
+## Local preview
 
 ```bash
 python3 scripts/build_site.py
 python3 -m http.server 8000 --directory dist
 ```
 
-打开 http://localhost:8000 。首页、分类页与资源之间使用相对路径，可在本地根路径和 GitHub Pages 项目子路径访问。`site/index.html` 是构建模板，请预览生成后的 `dist/`。
+Open http://localhost:8000. Pages use relative links so they work both at the domain root and under a GitHub Pages project subpath (`/Awesome-AITools-Site/`). Always preview `dist/` — `site/index.html` is a template.
 
-## 搜索引擎与页面结构
+## Deployment (GitHub Pages)
 
-- 中文首页：`/`；英文首页：`/en/`。
-- AI 周刊：归档页 `/zh/weekly/`、单期页 `/zh/weekly/<slug>/`。每期内容存放在 `site/weekly/<YYYY-MM-DD>.json`，配套封面图放在 `site/assets/weekly/`；新增 JSON 文件后运行 `python3 scripts/build_site.py` 即可自动生成周刊列表、详情页、锚点目录、`NewsArticle` 结构化数据与 `sitemap.xml` 收录。
-- 最佳实践：归档页 `/zh/best-practices/`、单篇精读页 `/zh/best-practices/<slug>/`。每篇内容存放在 `site/best-practices/<slug>.json`，配套图解放在 `site/assets/best-practices/`；新增 JSON 文件后运行 `python3 scripts/build_site.py` 即可自动生成列表页、带目录与图解的精读页、`TechArticle` 结构化数据、`llms.txt` 与 `sitemap.xml` 收录。
-- 免费羊毛页：中文 `/zh/freebies/`（对应 Discussion #1616）、英文 `/en/freebies/`（对应海外版 Discussion #1617），两页互相切换并带双向 `hreflang`。内容快照分别存放在 `site/freebies/zh.json` 与 `site/freebies/en.json`，`build_site.py` 离线生成带锚点目录的总表页；主表支持纯前端关键词搜索与「每天 / 每月 / 新人·限时」筛选（`site/freebies.js`，不执行 JS 时展示完整表格）。首页「热门资源」中的羊毛贴入口指向这两个站内页面。
-- 同步羊毛贴数据：从 Discussion 更新 `site/freebies/*.json` 需要读取讨论正文的 GitHub Token（构建本身仍离线）：
+The workflow `.github/workflows/pages.yml` builds everything into `dist/` with Python and uploads it to GitHub Pages using GitHub Actions (no server or Node build dependencies). Only generated HTML, CSS, JS, JSON, and images are published; repository READMEs, scripts, and source manifests are not deployed.
 
-  ```bash
-  GITHUB_TOKEN=... python3 scripts/sync_freebies.py          # 拉取 #1616/#1617 更新 zh.json / en.json
-  GITHUB_TOKEN=... python3 scripts/sync_freebies.py --check   # 校验快照是否最新，不写文件
-  python3 scripts/build_site.py                               # 重新生成静态页面
-  ```
+1. Push to `main` (or run **Deploy GitHub Pages** manually from Actions).
+2. Ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
+3. Find the live URL in Settings → Pages or the workflow's `github-pages` environment.
 
-  同步脚本会自动跳过估值/算价钱章节、校验表格列数，并拒绝把 AIHOT 名称或链接写入快照。
-- 编程套餐对比页：中文 `/zh/coding-plan/`（对应 Discussion #981）、英文 `/en/coding-plan/`（对应海外版 Discussion #2419），两页互相切换并带双向 `hreflang`。内容快照在 `site/coding-plan/zh.json` 与 `en.json`，`build_site.py` 离线生成带「30 秒速览」面板、左侧目录与价格总表的静态页；套餐表支持纯前端关键词搜索与「无 5h 限额 / 多模态 / 优惠·试用」筛选（`site/coding-plan.js`，不执行 JS 时展示完整内容）。全站导航与首页「热门资源」中的「编程套餐」入口均指向站内对应语言页面。
-- 同步编程套餐数据：读取 Discussion 正文与楼层生成 JSON 快照（构建本身离线、不需要 Token）：
-
-  ```bash
-  GITHUB_TOKEN=... python3 scripts/sync_coding_plan.py          # 拉取 #981/#2419 更新 zh.json / en.json
-  GITHUB_TOKEN=... python3 scripts/sync_coding_plan.py --check   # 校验快照是否最新，不写文件
-  python3 scripts/build_site.py                                  # 重新生成静态页面
-  ```
-
-  脚本会提取主贴的 TL;DR 速览块和各编号楼层，跳过目录楼层，校验表格列数，并拒绝把 AIHOT 名称或链接写入快照；表格里的 `<br>` 换行与粗体包裹链接会在网页中原生渲染。
-- 分类页：`/zh/categories/<slug>/`、`/en/categories/<slug>/`。分类页直接包含该语言全部工具说明与链接，不依赖点击或执行 JavaScript。
-- 工具详情页：`/zh/tools/<slug>/`、`/en/tools/<slug>/`。目录中每个唯一工具名称都有独立静态详情页，首页与分类页卡片点击（标题/卡片主体）都会进入对应详情页（收藏、对比、官网外链按钮独立点击不跳转）。`site/tool_pages.json` 白名单里的精选工具（当前 88 个 slug）保持原有 URL、允许收录（index）并写入 sitemap；其余新详情页设 `noindex,follow` 且不写入 sitemap，避免近重复模板页稀释搜索权重。白名单名称由构建器校验。
-- 优缺点要点：工具详情页与对比页中的「优势与特点 / 限制与注意」摘自 `site/tool_details.json`（来自 Awesome-AITools 项目里该工具对应的 GitHub Discussion 详细介绍页正文与关联楼层，未摘录到的条目不虚构，附原帖链接）。同步命令：`python3 scripts/sync_tool_details.py`（支持 `GITHUB_TOKEN` 提升配额，本地缓存与增量拉取，离线构建不需要 Token）。
-- 模型鹈鹕测试：模型类工具详情页展示 Simon Willison 的「鹈鹕骑自行车 SVG 测试」结果（直接解析 `simonwillison.net` 标签页下博文中链接的画廊表格单元格与原文图片，来自 `simonwillison.net` / `static.simonwillison.net`，SVG 经白名单净化并以 `<img>` 展示，图片下载到 `site/assets/pelicans/` 本地托管并标注原帖/画廊链接与推理档位）。来源映射在 `site/pelican_sources.json`，运行 `python3 scripts/sync_pelicans.py` 更新本地快照。
-- 同类工具对比：首页、分类页和工具详情页的卡片带「+ 对比」按钮，最多选 3 个工具（选第 4 个给出提示，不自动替换），底部悬浮栏可移除/清空并进入 `/zh/compare/` 或 `/en/compare/`（也可用 `?tools=slug1,slug2,slug3` 分享组合）。对比页并排展示费用、分类、优缺点要点、链接、简介；所选工具含模型时额外并排展示鹈鹕测试结果。选择状态按语言保存在浏览器 localStorage。
-- 首页预先渲染首批工具与完整分类导航；JavaScript 为首页补充搜索、费用筛选、收藏与弹窗，支持通过 `?q=关键词&fee=free` 直接打开筛选结果（`fee` 可选 `all/free/mixed/paid/unknown`，`fav=1` 表示只看收藏）。
-- 未知网址由 `dist/404.html` 兜底，页面内搜索表单分别跳转到中英文首页并带上 `?q=`。
-- 每页有独立标题、摘要、canonical 和可用语言的双向 hreflang；仅中文存在的分类不会指向不存在的英文页面。
-- `sitemap.xml` 自动列出全部页面，`lastmod` 取 `site/data.json` 的数据快照日期（每次上游同步都会真实更新页面内容）。
-- 分类页使用真实内容的面包屑与 ItemList 结构化数据，首页标注 WebSite；不添加虚构评分或排名保证。
-- 分享卡片图由 `scripts/make_og_images.py`（需 Pillow，仅本机运行）生成并提交到 `site/og/`；改动标语或品牌色后重新执行即可。
-
-本地构建默认公开网址在 `site.config.json`。Actions 使用 `actions/configure-pages` 返回的实际 Pages 网址覆盖它，因此适配项目子路径和已配置的自定义域名。也可手动指定：
+The base URL defaults to `site.config.json` and is overridden in Actions by `actions/configure-pages` (adapting to project subpaths or custom domains). Manual override:
 
 ```bash
 python3 scripts/build_site.py --base-url https://ikaijua.github.io/Awesome-AITools-Site/
-python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-### 提交 Google Search Console
+## Site structure, indexing & SEO notes
 
-部署成功后，在 [Google Search Console](https://search.google.com/search-console/) 中添加网址前缀资源 `https://ikaijua.github.io/Awesome-AITools-Site/` 并验证所有权。验证可使用 Google 提供的 HTML 文件（放入 `site/`，构建时会复制到发布目录），或将验证 meta 标签加入 `site/index.html` 的 `<head>`。
+- **Homepages**: `/` (zh), `/en/` (en) — pre-render first batch of tool cards and full category navigation; JS enhances with search, fee filter, favorites, and compare controls.
+- **Categories**: `/zh/categories/<slug>/`, `/en/categories/<slug>/` — static, JS-free full listings. Categories with an exact counterpart link to each other; Chinese-only categories never point to nonexistent English pages.
+- **Tool pages**: `/zh/tools/<slug>/`, `/en/tools/<slug>/`:
+  - Curated allowlist in `site/tool_pages.json` (currently 88 slugs) keeps its exact URLs, is indexable, and is included in `sitemap.xml`.
+  - All other unique tool names also get static detail pages so every card has a destination, but they carry `noindex,follow` and are **excluded from `sitemap.xml`** to avoid diluting search quality with near-duplicate pages.
+  - Slugs in `tool_pages.json` are validated against catalog names at build time; a typo fails the build.
+- **Comparison**: `/zh/compare/`, `/en/compare/` — query-driven interactive comparison page (`?tools=...`), `noindex,follow`, canonical pointing to the clean path, with preset comparison links.
+- **Freebies**: `/zh/freebies/`, `/en/freebies/` (mutual `hreflang` and language links; master table search/filter via `site/freebies.js`, full table readable without JS).
+- **Coding Plan**: `/zh/coding-plan/`, `/en/coding-plan/` (TL;DR panel, TOC, pricing table search/filter via `site/coding-plan.js`).
+- **AI Weekly** (zh): archive `/zh/weekly/`, issues `/zh/weekly/<slug>/`. Add `site/weekly/<YYYY-MM-DD>.json` plus banner under `site/assets/weekly/` and run `build_site.py` to generate archive/detail pages, TOC, `NewsArticle` schema, `llms.txt`, and sitemap entries.
+- **Best Practices** (zh): archive `/zh/best-practices/`, articles `/zh/best-practices/<slug>/`. Add `site/best-practices/<slug>.json` plus figures under `site/assets/best-practices/` and run `build_site.py` to generate archive/detail pages, sticky TOC, diagrams, `TechArticle` schema, `llms.txt`, and sitemap entries.
+- **`sitemap.xml`**: lists all indexable pages; `lastmod` uses the data snapshot date (or issue date for weekly/best-practice items).
+- **`robots.txt`**: generated allowing crawlers and declaring AI-crawler policies plus `Sitemap: <base>sitemap.xml`. Note that `robots.txt` is only honored at the domain root — on a GitHub Pages project subpath it is inert for crawlers and mainly documents policy and the sitemap URL.
+- **404 page**: `dist/404.html` (GitHub Pages serves it automatically for unknown paths) — `noindex,follow`, uses an absolute `<base href>` derived from the deployment base URL so links/assets work at any nesting depth, and includes a search form that hands `?q=` to the zh or en homepage.
+- **Open Graph images**: per-tool/category share cards are generated in CI by `scripts/build_og.py` (Pillow + CJK fonts). Non-indexed pages fall back to the language default `og/<lang>.png` so no missing image references exist. `scripts/make_og_images.py` regenerates the default `site/og/*.png` cards locally (requires Pillow) if slogans or brand colors change.
 
-提交 `https://ikaijua.github.io/Awesome-AITools-Site/sitemap.xml`，再用“网址检查”查看首页和分类页的实际抓取结果。所有权验证和提交需在站长自己的 Google 账号完成，代码修改不代表已提交或已被收录。
+### Submitting to Google Search Console
 
-`robots.txt` 仅在域名根路径有效。GitHub Pages 项目子路径中的 `robots.txt` 不会控制该网站，所以默认构建不生成它；缺少该文件不表示禁止抓取。若部署在独立域名根路径，构建器会生成允许抓取并指向站点地图的 `robots.txt`。
+After deployment, add the URL-prefix property `https://ikaijua.github.io/Awesome-AITools-Site/` in [Google Search Console](https://search.google.com/search-console/) and verify ownership (either place Google's HTML verification file in `site/` — copied verbatim to `dist/` — or add the verification meta tag to `site/index.html` `<head>`). Submit `https://ikaijua.github.io/Awesome-AITools-Site/sitemap.xml` and inspect a few pages with URL Inspection. Verification and submission must be done in the site owner's own Google account.
 
-## 内容与许可
+## Content & license
 
-工具目录来自 [ikaijua/Awesome-AITools](https://github.com/ikaijua/Awesome-AITools)，由 ikaijua 与贡献者维护，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本项目将列表改编为可搜索的网页并保留来源及许可链接。工具功能、费用与介绍属于上游收录内容，当前状态请以工具官网为准。
+The tool directory comes from [ikaijua/Awesome-AITools](https://github.com/ikaijua/Awesome-AITools), maintained by ikaijua and contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This project adapts the list into a searchable bilingual website with attribution and license links. Tool features, pricing, and descriptions belong to the upstream entries — always confirm current terms on each tool's official site.
