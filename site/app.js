@@ -58,6 +58,17 @@
     return 'unknown';
   }
 
+  function shortFee(tool, lang) {
+    var raw = String(tool.fee || '').trim();
+    if (!raw) return lang === 'zh' ? '未标明' : 'Unspecified';
+    if (raw.length <= 10) return raw;
+    var ft = feeType(tool);
+    if (ft === 'free') return lang === 'zh' ? '免费' : 'Free';
+    if (ft === 'mixed') return lang === 'zh' ? '免费 / 付费' : 'Free / Paid';
+    if (ft === 'paid') return lang === 'zh' ? '付费' : 'Paid';
+    return lang === 'zh' ? '未标明' : 'Unspecified';
+  }
+
   function highlight(value, terms) {
     var str = String(value == null ? '' : value);
     var lower = str.toLowerCase();
@@ -195,7 +206,7 @@
       esc((saved ? t('取消收藏 ', 'Unsave ') : t('收藏 ', 'Save ')) + tool.name) + '" aria-pressed="' + saved + '">' + (saved ? '♥' : '♡') + '</button></div>' +
       '<div class="card-category">' + highlight(tool.category, terms) + (tool.featured ? t(' · 精选', ' · Featured') : '') + '</div>' +
       '<p class="card-desc">' + highlight(cleanDescription(tool.description), terms) + '</p>' +
-      '<div class="card-bottom"><span class="fee">' + esc(tool.fee || t('未标明', 'Unspecified')) + '</span>' +
+      '<div class="card-bottom"><span class="fee" title="' + esc(tool.fee || t('未标明', 'Unspecified')) + '">' + esc(shortFee(tool, lang)) + '</span>' +
       (slug ? '<button type="button" class="compare-btn" data-compare-slug="' + esc(slug) + '" data-compare-name="' + title + '" aria-pressed="false">' + t('+ 对比', '+ Compare') + '</button>' : '') +
       '<a class="visit" href="' + esc(tool.links[0].url) + '" target="_blank" rel="noopener">' + t('访问', 'Visit') + ' ↗</a></div></article>';
   }
