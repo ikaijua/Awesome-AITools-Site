@@ -23,6 +23,8 @@ BEST_PRACTICES_DIR = ROOT / "site" / "best-practices"
 BEST_PRACTICES_INDEX = "zh/best-practices/"
 FREEBIES_DIR = ROOT / "site" / "freebies"
 FREEBIES_PATHS = {"zh": "zh/freebies/", "en": "en/freebies/"}
+CODING_PLAN_DIR = ROOT / "site" / "coding-plan"
+CODING_PLAN_PATHS = {"zh": "zh/coding-plan/", "en": "en/coding-plan/"}
 COMPARE_PATHS = {"zh": "zh/compare/", "en": "en/compare/"}
 TOOL_DETAILS_PATH = ROOT / "site" / "tool_details.json"
 PELICANS_PATH = ROOT / "site" / "pelicans.json"
@@ -102,7 +104,7 @@ def script_json(value):
 
 def asset_version():
     digest = sha256()
-    for name in ("style.css", "app.js", "freebies.js", "compare.js"):
+    for name in ("style.css", "app.js", "freebies.js", "coding-plan.js", "compare.js"):
         digest.update((ROOT / "site" / name).read_bytes())
     return digest.hexdigest()[:12]
 
@@ -145,6 +147,7 @@ def site_nav(lang, path, active="", language_href="", has_weekly=None, has_pract
     else:
         items.append(("practices", "Best Practices ↗" if not zh else "最佳实践 ↗", practices_external or f"{REPO}/discussions", True))
     items.append(("freebies", "免费羊毛" if zh else "Freebies", relative(FREEBIES_PATHS[lang], path), False))
+    items.append(("coding-plan", "编程套餐" if zh else "Coding Plans", relative(CODING_PLAN_PATHS[lang], path), False))
     items.append(("compare", "对比" if zh else "Compare", relative(COMPARE_PATHS[lang], path), False))
     items.append(("github", "GitHub ↗", REPO, True))
     links = []
@@ -472,6 +475,14 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), 
     )
     if hot_count != 1:
         raise ValueError(f"Expected one anchor #hotFreebies, got {hot_count}")
+    page, cp_count = re.subn(
+        r'<a\b[^>]*\bid="hotCodingPlan"[^>]*>.*?</a>',
+        f'<a class="internal" href="{relative(CODING_PLAN_PATHS[lang], current)}" id="hotCodingPlan">{escape(labels["hotCodingPlan"][index])}</a>',
+        page,
+        count=1,
+    )
+    if cp_count != 1:
+        raise ValueError(f"Expected one anchor #hotCodingPlan, got {cp_count}")
     page = page.replace('CONTRIBUTING-CN.md' if not zh else 'CONTRIBUTING.md', 'CONTRIBUTING.md' if not zh else 'CONTRIBUTING-CN.md')
     page = page.replace('style.css?v=template', f'style.css?v={asset_version()}').replace('app.js?v=template', f'app.js?v={asset_version()}').replace('compare.js?v=template', f'compare.js?v={asset_version()}')
     prefix = relative("", current)
@@ -1387,6 +1398,165 @@ def freebies_page(doc, base):
 
 
 
+def load_coding_plan():
+    docs = {}
+    for lang in ("zh", "en"):
+        path = CODING_PLAN_DIR / f"{lang}.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if doc.get("lang") != lang or not doc.get("sections") or not doc.get("quick_picks"):
+            raise ValueError(f"Invalid coding-plan JSON: {path}")
+        validate = False
+        for section in doc["sections"]:
+            for block in section.get("blocks", []):
+                if block.get("type") == "table":
+                    width = len(block.get("headers", []))
+                    if not width:
+                        raise ValueError(f"Empty table headers in {path}")
+                    for row in block.get("rows", []):
+                        if len(row) != width:
+                            raise ValueError(f"Table row width mismatch in {path}: {row}")
+                    if block.get("filters"):
+                        validate = True
+        if not validate:
+            raise ValueError(f"No filterable tables in {path}")
+        docs[lang] = doc
+    return docs
+
+
+def _render_cp_md_inline(text):
+    pattern = re.compile(r"`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\((https?://[^)\s]+)\)|~~([^~]+)~~")
+    parts = []
+    pos = 0
+    for match in pattern.finditer(text):
+        if match.start() > pos:
+            parts.append(escape(text[pos:match.start()]))
+        if match.group(1) is not None:
+            parts.append(f"<code>{escape(match.group(1))}</code>")
+        elif match.group(2) is not None:
+            parts.append(f"<strong>{_render_cp_md_inline(match.group(2))}</strong>")
+        elif match.group(3) is not None:
+            parts.append(f'<a href="{escape(match.group(4))}" target="_blank" rel="noopener">{escape(match.group(3))}</a>')
+        else:
+            parts.append(f"<s>{escape(match.group(5))}</s>")
+        pos = match.end()
+    if pos < len(text):
+        parts.append(escape(text[pos:]))
+    return "".join(parts)
+
+
+def render_coding_plan_inline(text):
+    return "<br>".join(_render_cp_md_inline(seg) for seg in re.split(r"<br\s*/?>", text))
+
+
+def _render_coding_plan_table(block, lang):
+    filterable = bool(block.get("filters"))
+    head_html = "<thead><tr>" + "".join(f'<th scope="col">{render_coding_plan_inline(h)}</th>' for h in block["headers"]) + "</tr></thead>"
+    rows_html = []
+    for row in block["rows"]:
+        cells = "".join(f"<td>{render_coding_plan_inline(cell)}</td>" for cell in row)
+        rows_html.append(f"<tr>{cells}</tr>")
+    classes = "freebies-table" if filterable else "freebies-table freebies-table-compact"
+    table_html = f'<div class="freebies-table-wrap"><table class="{classes}"{" data-cp-table" if filterable else ""}>{head_html}<tbody>{"".join(rows_html)}</tbody></table></div>'
+    if not filterable:
+        return table_html
+    zh = lang == "zh"
+    kind = block.get("table_kind", "")
+    total = len(block["rows"])
+    filters = [
+        ("all", "全部" if zh else "All"),
+        ("no5h", "无 5h 限额" if zh else "No 5h limit"),
+        ("mm", "多模态" if zh else "Multimodal"),
+        ("promo", "优惠 / 试用" if zh else "Promos & trials"),
+    ]
+    if kind == "ide" and zh:
+        filters = [("all", "全部"), ("promo", "优惠 / 试用")]
+    elif kind == "ide" and not zh:
+        filters = [("all", "All"), ("promo", "Promos & trials")]
+    buttons = "".join(
+        f'<button type="button" data-cp-filter="{key}" class="{"active" if key == "all" else ""}" aria-pressed="{"true" if key == "all" else "false"}">{escape(label)}</button>'
+        for key, label in filters
+    )
+    initial_count = f"共 {total} 项" if zh else f"{total} plans"
+    empty_text = "没有匹配的套餐，换个关键词或重置筛选。" if zh else "No matching plans. Try another keyword or reset the filter."
+    search_label = "搜索厂商、模型或额度规则…" if zh else "Search vendor, model or quota terms…"
+    group_label = "按套餐特性筛选" if zh else "Filter by plan feature"
+    tools = (
+        f'<div class="freebies-table-tools"><label class="freebies-search"><span aria-hidden="true">⌕</span>'
+        f'<input type="search" data-cp-search placeholder="{escape(search_label)}" aria-label="{escape(search_label)}"></label>'
+        f'<div class="freebies-filters" role="group" aria-label="{escape(group_label)}">{buttons}</div>'
+        f'<span class="freebies-count" data-cp-count aria-live="polite">{initial_count}</span></div>'
+    )
+    empty_html = f'<p class="freebies-empty" data-cp-empty hidden>{escape(empty_text)}</p>'
+    return f'<div class="freebies-table-box" data-cp-box data-lang="{lang}">{tools}{table_html}{empty_html}</div>'
+
+
+def render_coding_plan_blocks(blocks, lang):
+    html = []
+    for block in blocks:
+        kind = block["type"]
+        if kind == "p":
+            html.append(f'<p>{render_coding_plan_inline(block["text"])}</p>')
+        elif kind == "subhead":
+            html.append(f'<h3>{render_coding_plan_inline(block["text"])}</h3>')
+        elif kind == "quote":
+            html.append(f'<blockquote class="freebies-note"><p>{render_coding_plan_inline(block["text"])}</p></blockquote>')
+        elif kind in {"ul", "ol"}:
+            items = "".join(f"<li>{render_coding_plan_inline(item)}</li>" for item in block["items"])
+            tag = "ul" if kind == "ul" else "ol"
+            cls = "freebies-list" if kind == "ul" else "freebies-list freebies-ol"
+            html.append(f'<{tag} class="{cls}">{items}</{tag}>')
+        elif kind == "table":
+            html.append(_render_coding_plan_table(block, lang))
+        else:
+            raise ValueError(f"Unsupported coding-plan block type: {kind}")
+    return "\n".join(html)
+
+
+def coding_plan_page(doc, base):
+    lang = doc["lang"]
+    zh = lang == "zh"
+    path = CODING_PLAN_PATHS[lang]
+    other_lang = "en" if zh else "zh"
+    other_href = relative(CODING_PLAN_PATHS[other_lang], path)
+    home = relative(HOMES[lang], path)
+    assets = relative("", path)
+    title = doc["title"]
+    description = doc["description"]
+    label = "编程套餐对比" if zh else "Coding Plans"
+    seo = head(
+        title, description, path, CODING_PLAN_PATHS, base, lang,
+        breadcrumb=[("工具目录" if zh else "Directory", HOMES[lang]), (label, path)],
+        image=f"og/{lang}.png",
+    )
+    intro_html = render_coding_plan_blocks(doc.get("intro", []), lang)
+    picks_html = render_coding_plan_blocks(doc.get("quick_picks", []), lang)
+    picks_title = "⚡ 直接看结论（30 秒抄作业）" if zh else "⚡ TL;DR — 30-second picks"
+    sections_html = []
+    toc_items = [f'<li><a href="#top-picks">{picks_title}</a></li>']
+    for section in doc["sections"]:
+        anchor = section["id"]
+        toc_items.append(f'<li><a href="#{escape(anchor)}">{escape(section["title"])}</a></li>')
+        sections_html.append(
+            f'<section class="freebies-section" id="{escape(anchor)}"><h2>{escape(section["title"])}</h2>{render_coding_plan_blocks(section["blocks"], lang)}</section>'
+        )
+    source_url = escape(doc["source_url"])
+    nav_dir = "工具目录" if zh else "Directory"
+    cta_text = "查看 GitHub 原帖与最新讨论 ↗" if zh else "View GitHub discussion & replies ↗"
+    toc_title = "本页目录" if zh else "On this page"
+    updated_label = f"数据快照：{escape(doc['source_updated_at'])}" if doc.get("source_updated_at") else ""
+    foot_note = ("内容整理自社区维护的 GitHub Discussion（CC BY 4.0）。套餐价格、额度与活动随时变动，请以厂商当前购买页为准。" if zh
+                 else "Compiled from our community-maintained GitHub Discussion (CC BY 4.0). Prices, quotas and promos change frequently — always check the vendor's live page.")
+    return f'''<!doctype html><html lang="{"zh-CN" if zh else "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(description)}"><title>{escape(title)}</title>{stylesheet_tag(assets)}{seo}</head><body class="category-page freebies-body cp-body">
+{site_nav(lang, path, active="coding-plan", language_href=other_href)}
+<main class="freebies-shell"><nav class="breadcrumbs" aria-label="{"当前位置" if zh else "Breadcrumb"}"><a href="{home}">{nav_dir}</a><span aria-hidden="true"> / </span><span aria-current="page">{label}</span></nav>
+<section class="freebies-hero"><span class="freebies-badge">{"CODING PLAN & TOKEN PLAN" if zh else "AI CODING SUBSCRIPTIONS"}</span><h1>{escape(title)}</h1>{intro_html}<div class="freebies-actions"><a class="primary" href="{source_url}" target="_blank" rel="noopener">{cta_text}</a><a class="subtle" href="{other_href}">{"English version →" if zh else "中文版本 →"}</a></div></section>
+<section class="freebies-section cp-picks" id="top-picks"><h2>{picks_title}</h2>{picks_html}</section>
+<div class="freebies-layout"><aside class="freebies-aside"><nav class="freebies-toc" aria-label="{toc_title}"><p class="aside-title">{toc_title}</p><ul>{"".join(toc_items)}</ul></nav></aside><div class="freebies-content">{"".join(sections_html)}</div></div>
+<p class="freebies-foot">{escape(foot_note)} {updated_label} · <a href="{source_url}" target="_blank" rel="noopener">GitHub Discussions ↗</a></p></main>
+{site_footer(lang, path)}<script src="{assets}coding-plan.js?v={asset_version()}" defer></script></body></html>'''
+
+
+
 def load_tool_details():
     if not TOOL_DETAILS_PATH.is_file():
         return {"zh": {}, "en": {}}
@@ -1546,7 +1716,7 @@ def not_found_page(base):
 <form class="nf-search" id="nfForm"><label class="search"><span aria-hidden="true">⌕</span><input id="nfQuery" type="search" placeholder="搜索工具、功能或关键词…" aria-label="搜索工具"></label>
 <div class="nf-actions"><button class="primary" type="submit">在中文目录搜索</button><button class="nf-en-btn" type="submit" data-lang="en">Search in English</button></div></form>
 <div class="nf-links"><p>热门分类：</p>{cat_links_html}</div>
-<div class="nf-links"><p>精选内容：</p><a href="zh/weekly/">AI 周刊</a><a href="zh/best-practices/">最佳实践</a><a href="zh/freebies/">免费羊毛指南</a><a href="{home_en}">English Home</a></div>
+<div class="nf-links"><p>精选内容：</p><a href="zh/weekly/">AI 周刊</a><a href="zh/best-practices/">最佳实践</a><a href="zh/freebies/">免费羊毛指南</a><a href="zh/coding-plan/">编程套餐对比</a><a href="{home_en}">English Home</a></div>
 </main>
 {site_footer("zh", "")}
 <script>(function(){{var f=document.getElementById('nfForm');f.addEventListener('submit',function(e){{e.preventDefault();var q=document.getElementById('nfQuery').value.trim();var lang=e.submitter&&e.submitter.dataset.lang==='en'?'./en/':'./';window.location.href=lang+(q?'?q='+encodeURIComponent(q):'');}});}})();</script>
@@ -1567,7 +1737,7 @@ def build(output, base):
         shutil.rmtree(output)
     output.mkdir(parents=True)
     for entry in source.iterdir():
-        if entry.name in {"index.html", "labels.json", "tool_pages.json", "tool_details.json", "pelicans.json", "pelican_sources.json", "weekly", "best-practices", "freebies"}:
+        if entry.name in {"index.html", "labels.json", "tool_pages.json", "tool_details.json", "pelicans.json", "pelican_sources.json", "weekly", "best-practices", "freebies", "coding-plan"}:
             continue
         if entry.is_dir():
             shutil.copytree(entry, output / entry.name)
@@ -1640,6 +1810,12 @@ def build(output, base):
         if freebies_path in pages:
             raise ValueError(f"Duplicate page path: {freebies_path}")
         pages[freebies_path] = freebies_page(freebies[lang], base)
+    coding_plan = load_coding_plan()
+    for lang in ("zh", "en"):
+        cp_path = CODING_PLAN_PATHS[lang]
+        if cp_path in pages:
+            raise ValueError(f"Duplicate page path: {cp_path}")
+        pages[cp_path] = coding_plan_page(coding_plan[lang], base)
     (output / "404.html").write_text(not_found_page(base), encoding="utf-8")
     for lang in ("zh", "en"):
         cmp_path = COMPARE_PATHS[lang]
@@ -1660,7 +1836,7 @@ def build(output, base):
         ET.SubElement(url, ns + "loc").text = base + path
         ET.SubElement(url, ns + "lastmod").text = page_lastmods.get(path, snapshot)
     ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
-    (output / "llms.txt").write_text(llms_txt(data, routes, base, issues, practices, freebies), encoding="utf-8")
+    (output / "llms.txt").write_text(llms_txt(data, routes, base, issues, practices, freebies, coding_plan), encoding="utf-8")
     (output / "llms-full.txt").write_text(llms_full_txt(data, routes, base), encoding="utf-8")
     (output / ".nojekyll").touch()
     # robots.txt is only honoured at the origin root. On a project subpath it is
@@ -1688,7 +1864,7 @@ def build(output, base):
     return {"base_url": base, "pages": len(pages), "categories": {lang: len(group) for lang, group in routes.items()}, "weekly": len(issues), "best_practices": len(practices)}
 
 
-def llms_txt(data, routes, base, issues=(), practices=(), freebies=None):
+def llms_txt(data, routes, base, issues=(), practices=(), freebies=None, coding_plan=None):
     """A concise plain-text summary for AI answer engines and their crawlers."""
     lines = ["# Awesome AI Tools", ""]
     lines.append(f"> Bilingual (Chinese/English) directory of {len(data['zh'])} curated AI tools and open-source projects, maintained by the [Awesome-AITools]({REPO}) community.")
@@ -1728,6 +1904,12 @@ def llms_txt(data, routes, base, issues=(), practices=(), freebies=None):
         lines.append("")
         lines.append(f"- [大模型免费额度与薅羊毛指南]({base}{FREEBIES_PATHS['zh']})")
         lines.append(f"- [Free AI Allowances & Deals]({base}{FREEBIES_PATHS['en']})")
+        lines.append("")
+    if coding_plan:
+        lines.append("## Coding Plan pricing & comparison")
+        lines.append("")
+        lines.append(f"- [全球主流 Coding Plan 价格与用量对比]({base}{CODING_PLAN_PATHS['zh']})")
+        lines.append(f"- [Coding Plan Pricing & Quota Comparison]({base}{CODING_PLAN_PATHS['en']})")
         lines.append("")
     lines.append("## Full catalog")
     lines.append("")

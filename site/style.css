@@ -508,3 +508,7 @@ body:has(.compare-bar:not([hidden])) footer{padding-bottom:84px}
 .sponsors{margin:20px 54px 24px}
 @media(max-width:1100px){.sponsors{margin-left:32px;margin-right:32px}}
 @media(max-width:760px){.sponsors{margin:18px 20px 20px}}
+/* Coding Plan comparison page accents */
+.cp-picks{background:#f8faee;border-color:#d6e4bb}
+.cp-picks h2{margin-top:0}
+.cp-picks .freebies-note{margin-bottom:10px}

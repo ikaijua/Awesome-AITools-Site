@@ -39,6 +39,8 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_*.py'
           node --check site/app.js
           node --check site/freebies.js
+          node --check site/coding-plan.js
+          node scripts/test_coding_plan_js.js
           node --check site/compare.js
           node scripts/test_app_js.js
           node scripts/test_compare_js.js

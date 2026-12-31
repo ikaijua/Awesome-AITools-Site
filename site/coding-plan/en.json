@@ -1,0 +1,536 @@
+{
+  "number": 2419,
+  "lang": "en",
+  "source_url": "https://github.com/ikaijua/Awesome-AITools/discussions/2419",
+  "source_updated_at": "2026-12-31",
+  "title": "Coding Plan Pricing & Quota Comparison: Claude, ChatGPT & Antigravity",
+  "description": "Compare AI coding subscriptions and Coding Plans for global users: Claude, ChatGPT Codex, Antigravity, OpenCode Go, Ollama and GitHub Copilot — monthly pricing, quotas, 5-hour windows, multipliers and pitfalls, with search and filters.",
+  "intro": [
+    {
+      "type": "quote",
+      "text": "Click a section to jump to its floor. If an in-page click does nothing, open the link in a new tab."
+    }
+  ],
+  "quick_picks": [
+    {
+      "type": "quote",
+      "text": "**In one line**: If Antigravity works well in your region, **start with `Google AI Pro` ($19.99/mo)** — maintainer experience is that **Gemini 4 Neon is strong and its quota lasts**. `Claude` is still a coding benchmark, but Pro doesn't bundle Fable credits (and accounts in unsupported regions get banned easily). `ChatGPT Plus` is versatile but feels less quota-durable. Just code occasionally or run scripts? Skip subscriptions and pay per token on DeepSeek."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Top pick for daily agentic coding (Antigravity / Gemini 4 Neon)**: `Google AI Pro` at **$19.99/mo** (yearly $199.99) — Antigravity refreshes quotas every 5 hours and **Gemini 4 Neon** punches well above its cost per dollar in hands-on use. Try the **$0 Free tier** first (weekly refresh, Gemini 4 Hydrogen). Note: consumer Gemini CLI and Gemini Code Assist were retired in June 2026 — use Antigravity (App / `agy` CLI / IDE extensions). Entry: [Antigravity Pricing](https://antigravity.google/pricing)",
+        "**Claude Code native experience (benchmark quality, mind region/ban risk)**: `Claude Pro` **$20/mo** ($17/mo billed annually) — Opus / Sonnet / Haiku included, **Fable 5.2 requires separate Usage Credits on Pro**. **Max $100** (5× usage, Fable up to 50% of weekly limit, $100/mo API credits) or **Ultra $200** (10× weekly, no 5-hour limit for verified accounts, $200/mo API credits). Entry: [Claude Pricing](https://claude.com/pricing)",
+        "**General coding + ChatGPT ecosystem**: `ChatGPT Plus` **$20/mo** (Codex, GPT-6.3 Astra / GPT-6.2 family, 45–225 local messages per 5h) — capable, though in maintainer hands-on use its quota **feels less durable than Gemini 4 Neon**. `Go $8` is desktop-only limited Codex; `Pro` comes in **$100 / $200 / $500** tiers with matching monthly API credits. Entry: [ChatGPT Pricing](https://openai.com/chatgpt/pricing/)",
+        "**Open-weight / multi-model bundle in one key**: `OpenCode Go` **$10/mo** (annual ~$9/mo) or **Go Plus $40/mo** — per-model monthly pools (roughly $15–$200 per model on Go) plus free fallback models, works with Claude Code, Codex and other tools. Entry: [OpenCode Go](https://opencode.ai/go)",
+        "**IDE / GitHub workflow**: `GitHub Copilot Pro` **$10/mo** (~$15 in AI Credits including variable Flex; Pro+ $39 / Max $100) for GitHub-native flow and unlimited completions; `Qoder` Lite $10 / Pro $20 (new-payer first month currently $4.9 / $9.9 — see section 1) if you prefer an agentic IDE. Entry: [Copilot Plans](https://github.com/features/copilot/plans) · [Qoder Pricing](https://qoder.com/pricing)",
+        "**Free ($0) options**: `Antigravity Free` ($0, Gemini 4 Hydrogen); `OpenCode` free models inside the OpenCode app (no account needed for a rotating set, **OpenCode client only**); `NVIDIA NIM` free rate-limited API access (~40 rpm, no stability SLA); `GitHub Copilot Free` (2,000 completions/mo); local open-weight models via Ollama.",
+        "**Pay-as-you-go for light use or scripts**: DeepSeek **V4.1-Flash-1214** (model name `deepseek-flash`) — 1M context, **vision input supported**, **$0.30** input / **$1.20** output per 1M tokens at peak, **half price off-peak** (including weekends). Entry: [DeepSeek API Pricing](https://api-docs.deepseek.com/quick_start/pricing)"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "🚨 **Always check the vendor's live checkout page before buying.** Intro prices are not renewal prices, most plans are **non-refundable** and **forbid using plan API keys for automated scripts/backends**, and using Claude from an unsupported region carries real account-ban risk."
+    },
+    {
+      "type": "quote",
+      "text": "Note: This post compares **price and quota allowances only** — it deliberately does not rank model intelligence. This is the **overseas-focused companion** to the Chinese guide (which also covers mainland-China RMB plans from Zhipu, Kimi, Alibaba Bailian, Volcengine, MiniMax CN, Tencent and Xiaomi: [#981](https://github.com/ikaijua/Awesome-AITools/discussions/981)). Prices and quotas were checked on official pages on **2026-12-31**; third-party measured value multipliers come from [mahonzhan/awesome-coding-plan](https://github.com/mahonzhan/awesome-coding-plan). Durability and ban-risk notes reflect the maintainer's hands-on experience. Every link goes straight to the vendor's official site — no affiliate tags, referral codes or CPS links."
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "1. Current Promos & Recent Changes",
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "Active promotions we could verify on official pages, plus subscription changes from the past few months that make older blog posts misleading. Always confirm the live checkout price before paying."
+        },
+        {
+          "type": "subhead",
+          "text": "Verified limited-time offers & recurring discounts"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Qoder international first-month offer**: For a user's first monthly payment, **Lite is $4.9** (list $10), **Pro is $9.9** (list $20), and **Pro+ doubles its Credits** for the first month (list $60). Started **December 1, 2026**; the official event page says the **end date will be announced separately**. New users also get a one-time **14-day Pro trial with 300 Credits** (must be claimed in the latest client; not available on virtual machines). Links: [Qoder Pricing](https://qoder.com/pricing) · [Official promo rules](https://docs.qoder.com/events/december-first-purchase)",
+            "**Annual billing discounts (more predictable than first-month promos)**:",
+            "**Claude Pro**: **$200/year** (works out to **$17/mo** vs $20 monthly). Max and Ultra are monthly-only per the official pricing table. [Claude Pricing](https://claude.com/pricing)",
+            "**Google AI Pro**: **$199.99/year** (vs $19.99/mo) and includes 5TB storage on the Antigravity plan listing. [Antigravity Pricing](https://antigravity.google/pricing)",
+            "**Ollama Pro**: **$200/year** (**$16.67/mo** effective vs $20 monthly), includes $60/month in cloud usage credits on both billing cycles. [Ollama Pricing](https://ollama.com/pricing)",
+            "**OpenCode Go**: Annual billing brings the effective rate to about **$9/mo** (monthly is $10). [OpenCode Go](https://opencode.ai/go)"
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "Major subscription changes in recent months"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Claude**: On the official pricing page, **Pro no longer includes Fable in plan quota** — Fable 5.2 is billed via Usage Credits on Pro. **Max 20x has been renamed Ultra ($200/mo)**: Ultra drops the 5-hour limit (for verified accounts) and gives **10× weekly Pro usage**; Max ($100) is 5× and includes Fable up to half your weekly limit. Both Max and Ultra now include monthly API credits (**$100 / $200 per month**).",
+            "**ChatGPT / Codex**: Plus ($20) supports **GPT-6.3 Astra** alongside GPT-6.2 Astra/Sol. Pro is now split into **$100 / $200 / $500 tiers** that grant **$100 / $200 / $500 in monthly API credits** (activation and eligibility terms apply, unused credits expire each cycle). A cheaper **Go ($8/mo)** tier exists, but per current plan summaries its Codex access is limited on desktop.",
+            "**Google Antigravity replaces Gemini CLI for individuals**: **Gemini CLI and Gemini Code Assist IDE extensions stopped serving consumer users (Free, AI Pro, AI Ultra) on June 18, 2026.** Antigravity is now the path for individuals — it has a **$0 Free tier** (weekly quota refresh, Gemini 4 Hydrogen), **Google AI Pro ($19.99)** with 5-hour refreshes and Gemini 4 Carbon/Neon, and **Google AI Ultra from $99.99/mo** (US pricing; 5× and 20× tiers listed by plan aggregators).",
+            "**Cursor pricing now points to Grok plans**: [cursor.com/pricing](https://cursor.com/pricing) currently presents **Grok plans** (Free $0, Plus $8, Premium $30, Super $100, Ultra $200) with Grok Build as the agent surface. The old `Cursor Pro $20 + Composer` bundle is no longer the standard new-customer checkout. **Third-party models inside Grok Build are billed separately.**",
+            "**Windsurf is now Devin Desktop**: Windsurf was rebranded to **Devin Desktop** under Cognition and its pricing page rolls into Devin's tiers: **Free $0 / Pro $20 / Max $200 / Teams $80**. Quotas are daily + weekly on Pro, weekly-only on Max; unlimited Tab autocomplete on paid tiers.",
+            "**Trae international Pro price increase**: On [trae.ai/pricing](https://www.trae.ai/pricing), Pro is now **$20/mo** ($20 base usage), not the older **$10** price — Pro+ is $60 and Ultra is $200. The \"random bonus up to $130\" quoted in older posts is not a guaranteed plan allowance."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "Note: If you have mainland-China payment methods and want RMB plans such as Volcengine Ark (Agent Plan Small first two months ¥9.9), Alibaba Token Plan (¥39/mo) or Zhipu GLM Coding Plan, those are tracked in the Chinese companion post [#981](https://github.com/ikaijua/Awesome-AITools/discussions/981#discussioncomment-20931764)."
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "2. What a Coding Plan Looks Like",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Subscription prices don't tell the whole story — the billing model underneath matters just as much. Four main shapes cover almost everything you'll see:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Plan type",
+            "Examples",
+            "How it works",
+            "Upside",
+            "Catch / trade-off"
+          ],
+          "rows": [
+            [
+              "**First-party model subscriptions**",
+              "Claude Pro / Max / Ultra, ChatGPT Plus / Pro, Google AI Pro",
+              "Use vendor flagship models inside official coding surfaces (Claude Code, Codex, Antigravity)",
+              "Tightest tool + model integration; some higher tiers include monthly API credits",
+              "Governed by **5-hour + weekly windows**; top models like Fable 5.2 aren't always included in base plan quota"
+            ],
+            [
+              "**Multi-model bundle plans**",
+              "OpenCode Go / Go Plus, Ollama Pro (cloud models)",
+              "One subscription gives access to a catalog of open-weight / third-party models via an API key or client",
+              "One key across many models, works with tools like Claude Code, Codex, OpenCode",
+              "Per-model or shared pools; free tiers from first parties sometimes cover the same models for $0"
+            ],
+            [
+              "**AI IDE / plugin memberships**",
+              "GitHub Copilot, Qoder, Trae, Devin Desktop, Kiro",
+              "Pay for an editor/plugin membership with monthly credits or daily/weekly allowances",
+              "Zero-config setup, inline completions (often unlimited on paid tiers), IDE-native UX",
+              "Agent mode burns credits fast; third-party or frontier models can have separate multipliers or fees"
+            ],
+            [
+              "**Pay-as-you-go API (baseline)**",
+              "DeepSeek API (`deepseek-flash`), OpenRouter, vendor APIs",
+              "Metered per input/output token, no monthly fee",
+              "Cheapest for light or bursty use; allowed for scripts, CI and backends",
+              "Heavy agent loops with long contexts can exceed subscription cost"
+            ]
+          ],
+          "master": false
+        },
+        {
+          "type": "subhead",
+          "text": "Key terms and billing units"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Windows**: `5h` = a **5-hour rolling window** (capacity returns gradually as earlier requests age out, not at a fixed daily reset) | `w` = **weekly window** (reset day varies by vendor) | `mo` = **monthly billing cycle**.",
+            "**\"Messages\" ≠ one prompt**: In agentic coding, a single user instruction can trigger **5–30+ underlying model calls** (searching files, reading context, editing, running tests, fixing errors). A plan advertising \"6,000 requests per 5h\" is counting model calls, not 6,000 back-and-forth messages.",
+            "**Credits / allowances**: Vendors convert token usage at per-model rates into internal credits (Copilot AI Credits where **1 credit = $0.01**, Qoder Credits, etc.). Frontier models, larger thinking budgets and uncached input consume credits faster.",
+            "**Base allowance vs bonus allowance**: Base monthly credits are contractual; \"Flex allotments\" or promotional bonuses can change or expire. Compare plans on their **base** allowance first."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title": "3. Subscription Master List (core)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Below is the **model subscription master table** plus the **DeepSeek pay-as-you-go reference**. IDE/plugin plans are in floor **3.1**, and how multi-model bundles compare against BYOK and local models is in floor **3.2**. USD prices are pre-tax monthly list prices unless annual billing is noted."
+        },
+        {
+          "type": "subhead",
+          "text": "Table 1: Model subscription plans (checked 2026-12-31)"
+        },
+        {
+          "type": "quote",
+          "text": "\"Measured\" monthly tokens and multipliers are third-party estimates from [mahonzhan/awesome-coding-plan](https://github.com/mahonzhan/awesome-coding-plan) (test model and measurement date noted in each row), **not vendor-guaranteed quotas**."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Plan (official link)",
+            "Price/mo",
+            "Models",
+            "Allowance (reference)",
+            "Est. monthly value",
+            "Est. multiplier",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "**[Google AI Pro](https://antigravity.google/pricing)** (Antigravity)",
+              "**$19.99** ($199.99/yr)",
+              "Gemini 4 Carbon / Neon (Free $0 tier uses Hydrogen); aggregators also report Claude 5.5 access",
+              "Refreshes every 5h up to weekly caps; measured ~337M tokens/mo (Carbon) to ~912M (Neon)",
+              "~$310–$414",
+              "~15.5–20.7",
+              "**Maintainer pick** when available in your region (Gemini 4 Neon is strong and durable). **Free tier $0** weekly refresh; **Ultra** from $99.99/mo US (5×). Use Antigravity App / `agy` CLI / IDE extensions (consumer Gemini CLI retired)"
+            ],
+            [
+              "**[Claude Pro](https://claude.com/pricing)** (Claude Code)",
+              "**$20** ($17/mo annual)",
+              "Opus / Sonnet / Haiku family (5.5–5.6 gen depending on rollout); **Fable 5.2 via Usage Credits on Pro**",
+              "5h 1× + weekly 1×; measured ~2.46B tokens/mo on Opus 5.5 (tested Nov 24)",
+              "~$952",
+              "~47.6",
+              "**Max $100**: 5× limits, Fable up to 50% of weekly limit, $100/mo API credits. **Ultra $200**: 10× weekly, no 5-hour limit (verified accounts), $200/mo API credits. Avoid accessing from unsupported regions (ban risk)"
+            ],
+            [
+              "**[ChatGPT Plus](https://openai.com/chatgpt/pricing/)** (Codex)",
+              "**$20**",
+              "GPT-6.3 Astra / GPT-6.2 Astra / GPT-6.2 Sol etc.",
+              "45–225 local messages / 5h + weekly cap; measured ~830M tokens/mo on GPT-6.3 Astra (tested Dec 18)",
+              "~$492",
+              "~24.6",
+              "Maintainer feels quota is **less durable than Gemini 4 Neon**. **Go $8**: limited desktop Codex. **Pro $100 / $200 / $500**: matching monthly API credits; heavy users can scale up"
+            ],
+            [
+              "**[OpenCode Go](https://opencode.ai/go)** / Go Plus",
+              "**$10** (~$9/mo annual) / **$40**",
+              "GLM-5.3, Kimi K3.1 Pro, DeepSeek V4.1 Flash 1214, Step 5, GPT-6 Luna, Claude Haiku 5.5 and more (30+ models listed)",
+              "Per-model monthly pools on Go ranging from **$15 to $200** (e.g. DeepSeek V4.1 Flash $100, GLM-5.3 $200, Kimi K3.1 Pro $60, Claude Haiku 5.5 $15)",
+              "Depends on chosen model",
+              "~1.5–6+ depending on pool",
+              "Not a flat \"$60 pool\" anymore: each model has its own monthly cap (official table also lists per-5h request estimates). Once a model pool runs out, designated free models act as fallback; Go Plus raises caps substantially"
+            ],
+            [
+              "**[Ollama Pro](https://ollama.com/pricing)** / Max",
+              "Pro **$20** ($16.67 annual) / Max **$100**",
+              "Open-weight models on Ollama Cloud + local self-hosting",
+              "Pro includes **$60/mo cloud usage credits** (3 concurrent); Max includes **$300/mo** (10 concurrent)",
+              "$60 / $300",
+              "3",
+              "The subscription credit pays for **cloud inference** (hosted primarily in the US, routed to Europe for capacity); running models locally is free and private without any subscription. Pure pay-as-you-go ($0/mo) also available"
+            ],
+            [
+              "**[Grok](https://cursor.com/pricing)** (Plus / Premium / Super / Ultra)",
+              "**$8 / $30 / $100 / $200**",
+              "Grok models via Grok Build agent",
+              "Shared usage pool: Plus base, Premium 4×, Super 15×, Ultra 50× relative to Plus",
+              "—",
+              "—",
+              "Shown on cursor.com/pricing. **Third-party models in Grok Build are billed separately**. Plus $8 includes Grok Build agent; cloud agents/automations start at Premium $30"
+            ]
+          ],
+          "master": true,
+          "filters": true,
+          "table_kind": "model"
+        },
+        {
+          "type": "subhead",
+          "text": "Table 2: Pay-as-you-go baseline — [DeepSeek official API (global USD)](https://api-docs.deepseek.com/quick_start/pricing)"
+        },
+        {
+          "type": "p",
+          "text": "If you code only occasionally, or want to run your own scripts and CI pipelines (forbidden on most subscription plans), metered API billing is often far cheaper than a subscription:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Model (model ID)",
+            "Context",
+            "Vision input",
+            "Input (cache hit)",
+            "Input (cache miss)",
+            "Output",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "**DeepSeek V4.1-Flash-1214** (`deepseek-flash`)",
+              "1M",
+              "Yes",
+              "Peak **$0.006** / off-peak **$0.003** per 1M tokens",
+              "Peak **$0.30** / off-peak **$0.15**",
+              "Peak **$1.20** / off-peak **$0.60**",
+              "Max output 384K; legacy IDs `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` route to 1214 at Flash pricing"
+            ],
+            [
+              "DeepSeek V4-Pro (`deepseek-v4-pro`)",
+              "1M",
+              "No",
+              "Peak $0.044 / off-peak $0.022",
+              "Peak $1.32 / off-peak $0.66",
+              "Peak $3.96 / off-peak $1.98",
+              "Roughly 3–4.4× the Flash rate depending on cache hit"
+            ]
+          ],
+          "master": false
+        },
+        {
+          "type": "quote",
+          "text": "**Peak vs off-peak hours (official global page)**: Peak hours are **01:00–04:00 and 06:00–10:00 UTC, Monday–Friday** (excluding Chinese public holidays). **All other hours — including evenings, weekends and public holidays — are off-peak at half price.** Endpoints support OpenAI format (`https://api.deepseek.com`) and Anthropic format (`https://api.deepseek.com/anthropic`)."
+        }
+      ]
+    },
+    {
+      "id": "sec-4",
+      "title": "3.1 AI IDE & Plugin Plans",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Prices below were checked on December 31, 2026. For overseas users, **GitHub Copilot Pro** remains the cheapest mainstream entry ($10), while **Qoder** currently has an aggressive first-month promo."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Vendor / plan (official link)",
+            "Price/mo",
+            "Quota & allowance",
+            "Included value/mo",
+            "Approx. multiplier",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "**[GitHub Copilot](https://github.com/features/copilot/plans)** Pro / Pro+ / Max",
+              "**$10 / $39 / $100**",
+              "AI Credits (1 credit = $0.01): Pro = $10 base + $5 Flex (~$15 total); Pro+ = $39 base + $31 Flex (~$70); Max = $100 base + $100 Flex (~$200)",
+              "~$15 / $70 / $200",
+              "~1.5–2 (incl. Flex)",
+              "**Flex is variable and can change** per GitHub's page; code completions and next-edit suggestions are **unlimited on paid plans** and cost no credits. Free tier ($0): 2,000 completions/mo + limited chat/agent. Cloud agent PR assignment included from Pro; delegating to third-party agents (Claude/Codex preview) requires Pro+"
+            ],
+            [
+              "**[Qoder](https://qoder.com/pricing)** (International)",
+              "Lite $10 / Pro $20 / Pro+ $60 / Ultra $200",
+              "Credits: 1,000 / 2,000 / 6,000 / 20,000 per month; unused monthly credits expire at renewal",
+              "—",
+              "—",
+              "14-day Pro trial (300 Credits, one per user, latest desktop client). First-month promo currently live ($4.9 Lite / $9.9 Pro — see floor 1). Refunds only within 24h of subscribing and **only if no Credits were used**"
+            ],
+            [
+              "**[Devin Desktop](https://windsurf.com/pricing)** (formerly Windsurf)",
+              "Free $0 / Pro $20 / Max $200 / Teams $80",
+              "Pro: daily and weekly usage allowance (daily is more than 1/7 of weekly); Max: weekly allowance; on-demand usage billed at API rates beyond allowance; unlimited Tab",
+              "—",
+              "—",
+              "Windsurf has merged into Devin's plan page. Devin Bots, cloud sessions and automations available on self-serve tiers (check concurrency per plan); Teams draws from a shared credit pool"
+            ],
+            [
+              "**[Grok Build](https://cursor.com/pricing)** (via Grok plans / cursor.com)",
+              "Plus $8 / Premium $30 / Super $100 / Ultra $200",
+              "Shared usage pool: Premium 4× Plus, Super 15×, Ultra 50×",
+              "—",
+              "—",
+              "Included in Grok subscription (Plus $8 already includes Grok Build agent and Grok API access per current pricing table). Cloud agents, code hosting and PR review start at **Premium $30**. **Third-party models in Grok Build are billed separately**"
+            ],
+            [
+              "**[Trae](https://www.trae.ai/pricing)** (International)",
+              "Pro **$20** / Pro+ $60 / Ultra $200",
+              "$20 / $60 / $200 base usage + unlimited autocomplete; up to 10 / 15 / 20 concurrent cloud tasks",
+              "$20 / $60 / $200",
+              "1",
+              "Official page lists fixed base usage — older \"$10 Pro\" and random bonus reports are outdated. Free tier ($0) offers Auto mode only with limited usage"
+            ],
+            [
+              "Other international options: [Kiro](https://kiro.dev/pricing) / [Factory](https://factory.ai/pricing) / [Kilo](https://kilo.ai/pricing)",
+              "$20 / $20 / $19",
+              "Kiro Pro: 1,000 credits (new signup first month free, overage $0.04/credit); Factory Droid Pro: 20M Standard Tokens; Kilo Pass Starter: up to 40% bonus credits",
+              "~$40 for Kiro promo",
+              "—",
+              "Smaller alternatives — figures here come from community tracking rather than a fresh official check, so verify on the vendor page before buying"
+            ]
+          ],
+          "master": false,
+          "filters": true,
+          "table_kind": "ide"
+        }
+      ]
+    },
+    {
+      "id": "sec-5",
+      "title": "3.2 Multi-Model Bundles vs BYOK vs Local Models",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Beyond a single vendor's subscription, overseas developers have four common ways to get model access into their coding tools. They suit different habits:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Approach",
+            "Monthly cost structure",
+            "What you get",
+            "Main advantage",
+            "Main limitation"
+          ],
+          "rows": [
+            [
+              "**Multi-model subscription bundle** (OpenCode Go / Go Plus)",
+              "Flat $10/mo (Go) or $40/mo (Go Plus)",
+              "Curated open-weight and budget models with per-model monthly dollar pools ($15–$200 on Go depending on model) + free fallback models",
+              "Predictable bill, works with OpenCode, Claude Code, Codex and other compatible tools",
+              "Pool sizes differ sharply by model (e.g. Claude Haiku 5.5 pool is only $15 on Go while GLM-5.3 is $200); pools reset monthly without rollover"
+            ],
+            [
+              "**Cloud model credit plan** (Ollama Pro / Max)",
+              "$20/mo for $60 cloud credit; $100/mo for $300 cloud credit",
+              "Open-weight models hosted by Ollama Cloud (and partner infrastructure), 3 or 10 concurrent requests",
+              "Good effective multiplier (3× face value of credits), native weights, strong privacy posture (no logging/training stated by Ollama)",
+              "Unused monthly credit **does not roll over**; 3 concurrent limit on Pro can bottleneck parallel agent fleets"
+            ],
+            [
+              "**BYOK pay-as-you-go API** (DeepSeek direct, OpenRouter, vendor APIs)",
+              "$0 base fee, pay per token",
+              "Maximum model choice, works in any tool, allowed for scripts/CI/automation",
+              "No waste when you don't code; direct APIs like DeepSeek's have very low per-token prices",
+              "Long agent sessions on frontier models can cost more than a flat $20 plan"
+            ],
+            [
+              "**Local open-weight models** (Ollama, llama.cpp, LM Studio on your own GPU/Mac)",
+              "$0 subscription (your own hardware + electricity)",
+              "Models you download and run locally (e.g. Qwen, DeepSeek, Gemma, MiMo open weights)",
+              "Full data privacy — nothing leaves your machine; zero per-token cost",
+              "Hardware memory limits context size and model quality; not a substitute for frontier cloud models on hard tasks"
+            ]
+          ],
+          "master": false
+        },
+        {
+          "type": "subhead",
+          "text": "Worth knowing: OpenCode's rotating free models"
+        },
+        {
+          "type": "p",
+          "text": "Separate from its paid Go plan, OpenCode currently offers a **rotating list of free coding models inside the OpenCode app/CLI** that require no account or daily check-in to use (tracked in this repo's free-allowance guide, section 3.2: [details and current model list](https://github.com/ikaijua/Awesome-AITools/discussions/1617#discussioncomment-19794367)). Keep three caveats in mind:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**OpenCode client only** — you cannot export these free-model entitlements into Claude Code or other tools.",
+            "**They are offered temporarily for feedback** — the list changes without notice and shouldn't be your production SLA.",
+            "**Check per-model data terms** — some free models are marked zero-retention/no-training, while others retain prompts for 30 days or may use data for model improvement. Don't paste confidential code into a free model without checking its row in the privacy table."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-6",
+      "title": "4. How to Tell If a Plan Is Worth It",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Before getting impressed by \"50× value\" or \"unlimited usage\" banners, run through five checks:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Understand the multiplier formula and its assumption**: In this post, the value multiplier is `(quota value at public API list price) ÷ (monthly subscription price)` (methodology from [awesome-coding-plan](https://github.com/mahonzhan/awesome-coding-plan)). It only makes sense if **you value tokens at that model's official API rate**. Claude's API rates are high, so Claude subscription multipliers look huge on paper; a cheaper API model like DeepSeek Flash costs so little per token that pay-as-you-go may beat a subscription for many users.",
+            "**Monthly reference totals are theoretical ceilings, not guaranteed throughput**: Monthly token figures (e.g. \"2.46B tokens/mo\") are extrapolated from saturating 5-hour or weekly windows continuously. If you code 8 focused hours a day, you will rarely hit the theoretical monthly ceiling. **Check the 5-hour cap and the weekly cap first** — those are what actually interrupt your work mid-afternoon.",
+            "**Separate base quota from bonus/flex quota**: GitHub Copilot explicitly states Flex allotments are **variable and may change over time**; random promotional bonuses reported by individual users are anecdotes, not contract terms. Only count base included allowances when comparing.",
+            "**Match quota mechanics to how you work**: A heavy agent user burning through context in 2-hour bursts cares more about **no 5-hour limit** (e.g. Claude Ultra for verified accounts, Ollama/MiMo-style credit pools or local runs) than about a slightly larger monthly multiplier with tight rolling windows. Parallel multi-agent users should check **concurrency limits** (e.g. Ollama Pro allows 3 concurrent requests, Max allows 10).",
+            "**Buy direct from official pages (skip affiliate funnels)**: Navigate from the vendor's official pricing or docs page and check the domain. All links in this post are **clean official URLs with no referral or affiliate parameters**. Avoid \"cheap account resale / shared accounts / unofficial API relay\" services: they violate terms, carry a high ban risk, and can inspect your source code in transit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-7",
+      "title": "5. Pitfalls You Must Know",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "**Intro pricing is not renewal pricing — and non-refundable is the norm.** Qoder's first-month $4.9/$9.9 promo renews at $10/$20 afterward. Most subscriptions **do not offer refunds** once activated (Qoder allows a refund only within 24 hours and only if zero Credits were consumed). Try a **one-month monthly-billing tier** first to measure your real burn rate before committing to annual billing; turn off auto-renewal early if you decide not to keep it.",
+            "**Using Claude from an unsupported region carries ban risk.** Anthropic actively enforces supported-country and anti-abuse rules. Accounts created or accessed through unstable VPN/proxy endpoints or mismatched payment/billing regions can get suspended — and with non-refundable subscriptions, a banned account often means losing both the remaining plan time and the money. The maintainer's hands-on advice: don't build an irreplaceable workflow on an account whose access region is shaky; keep an alternative like Antigravity or pay-as-you-go API keys ready.",
+            "**Plan API keys must stay in interactive coding tools.** Almost all coding subscriptions forbid using their bundled quota/keys for **automated CI jobs, batch scripts, backend services, cron jobs or unattended bot loops**. Doing so can get the subscription or API key suspended. Use standard pay-as-you-go API keys (DeepSeek, Anthropic API, OpenAI API, etc.) for non-interactive automation.",
+            "**Check where usage is metered — base credits vs overage vs wrong key.** On subscriptions, hitting your allowance usually pauses or throttles you until the window resets, but some tools (e.g. Devin Desktop, Kiro, Copilot overage if enabled) can bill **pay-per-use overages** when you exceed included credits. If you enable auto-overage, set a hard budget cap in the billing dashboard.",
+            "**Know how your prompts are used for training.** Terms differ by plan and region: Claude consumer plans default to opt-out training controls you can manage in settings; GitHub's consumer Copilot terms note interaction data may be used for model improvement unless you opt out in Copilot settings; some free model endpoints (especially rotating free-tier models) may log or train on prompts. If your code is confidential or covered by an employer NDA, read the data-use clause and consider Team/Business/Enterprise plans (which typically contractually exclude training).",
+            "**Cloud credits are not local execution.** Ollama Pro's $60/month allowance pays for **Ollama Cloud models running on remote servers** (primarily US-hosted, routed to Europe for additional capacity per Ollama's FAQ). Your data is not staying on your own machine just because the client is Ollama. For genuine local privacy, run models on your own hardware on the free local tier.",
+            "**Rate limits and peak congestion are real costs.** Lower tiers get throttled or deprioritized at peak times (HTTP 429 or long queues). Hitting 429s during your working hours costs real engineering time — a plan with higher peak priority or a reliable second provider can be worth paying slightly more for."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-8",
+      "title": "6. Who It's For / Not For",
+      "blocks": [
+        {
+          "type": "subhead",
+          "text": "Who benefits from a subscription:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Developers doing heavy interactive coding every day** in Claude Code, Codex, Antigravity or an AI IDE: agent loops burn tokens fast, and a flat subscription with 10–40× effective API value saves real money.",
+            "**Users in supported regions with stable access to Antigravity or Claude/OpenAI**: `Google AI Pro` ($19.99) is the maintainer's first recommendation for a balance of model capability and durable quotas; `Claude Pro/Max` fits those who want the native Claude Code harness and have reliable account eligibility.",
+            "**People who want one key for many open-weight models** in tools like Claude Code, OpenCode or Codex: `OpenCode Go` ($10) is cheap to try and predictable on monthly cost.",
+            "**Developers who live on GitHub and want zero-setup IDE integration**: `GitHub Copilot Pro` ($10) bundles unlimited completions, agent mode, PR reviews and cloud coding tasks with a small credit allowance."
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "Who should skip a subscription (or think twice):"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Light or sporadic users**: If you only write code a couple of evenings a week, you may never come close to using a 5-hour quota window. Metered API usage (e.g. DeepSeek Flash with off-peak pricing) can cost just a few dollars a month with zero renewal surprises.",
+            "**People needing API access for CI, batch scripts or production backends**: Subscription plans exclude non-interactive automated workloads by contract. Use metered API keys instead.",
+            "**Developers accessing overseas AI vendors from unsupported regions via unstable proxies**: Especially for Claude, account-ban risk plus non-refundable terms makes a big annual plan a bad bet. Consider stable local/regional providers or direct pay-as-you-go channels that officially support your country.",
+            "**Strictly confidential / compliance-bound codebases without approval for cloud prompts**: Check your data-training and retention settings first, choose Team/Business tiers with contractual no-training terms, or run open-weight models locally."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-9",
+      "title": "7. Wrap-up",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Four rules of thumb cover most buyers:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Start with Antigravity where it works well**: `Google AI Pro` ($19.99/mo) is the maintainer's current top pick for everyday agentic coding — Gemini 4 Neon is strong and its quota lasts; try the $0 Free tier first. Choose `Claude Pro/Max` ($20/$100+) for native Claude Code quality if your account region is solid (remember Fable costs extra on Pro); `ChatGPT Plus` ($20) is capable but feels less quota-durable in hands-on use.",
+            "**Cheap open-model variety**: `OpenCode Go` ($10/mo, Go Plus $40) gives you 30+ models with per-model monthly pools and free fallback models; `Ollama Pro` ($20) gives $60 in cloud credits if you like Ollama's cloud stack.",
+            "**IDE-first on a budget**: `GitHub Copilot Pro` ($10) covers completions, agent mode and PR workflows inside GitHub; watch `Qoder`'s current first-month promo ($4.9 Lite / $9.9 Pro) if you want to test a standalone agentic IDE.",
+            "**Light usage or scripts → pay per token**: `DeepSeek V4.1-Flash` (`deepseek-flash`) has 1M context, vision input, and half-price off-peak billing (including weekends) — often cheaper than a subscription when you don't code all day. Always verify **renewal price, 5h/weekly windows, refund terms and training policies** on the checkout page before paying."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Subscription prices, credit multipliers and free promos change almost monthly. If you spot a price change, a new promo or a billing trap that isn't listed here, drop a comment with: **vendor + plan name + price & billing unit + window/quota rules + official URL** (no affiliate codes) + **date verified**."
+        },
+        {
+          "type": "p",
+          "text": "---"
+        },
+        {
+          "type": "subhead",
+          "text": "Sources & further reading"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Official pricing and docs (checked 2026-12-31): [Claude Pricing](https://claude.com/pricing), [ChatGPT Pricing](https://openai.com/chatgpt/pricing/), [Google Antigravity Pricing](https://antigravity.google/pricing), [OpenCode Go](https://opencode.ai/go), [Ollama Pricing](https://ollama.com/pricing), [GitHub Copilot Plans](https://github.com/features/copilot/plans), [Cursor / Grok Pricing](https://cursor.com/pricing), [Windsurf / Devin Pricing](https://windsurf.com/pricing), [Qoder Pricing](https://qoder.com/pricing), [Qoder Promo Rules](https://docs.qoder.com/events/december-first-purchase), [Trae Pricing](https://www.trae.ai/pricing), [DeepSeek Global API Pricing](https://api-docs.deepseek.com/quick_start/pricing)",
+            "Third-party measurements & tracking: [mahonzhan/awesome-coding-plan](https://github.com/mahonzhan/awesome-coding-plan) (measured quota estimates), [CodingPlan.org](https://codingplan.org/)",
+            "Related posts in this repo:",
+            "Chinese companion guide (includes mainland China RMB plans): [全球主流 Coding Plan 价格与用量对比 (#981)](https://github.com/ikaijua/Awesome-AITools/discussions/981)",
+            "Free tokens & deals abroad (English): [Free AI Allowances & Deals Abroad (#1617)](https://github.com/ikaijua/Awesome-AITools/discussions/1617)"
+          ]
+        }
+      ]
+    }
+  ]
+}

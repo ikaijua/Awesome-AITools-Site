@@ -1,0 +1,569 @@
+{
+  "number": 981,
+  "lang": "zh",
+  "source_url": "https://github.com/ikaijua/Awesome-AITools/discussions/981",
+  "source_updated_at": "2026-12-31",
+  "title": "全球主流 Coding Plan 价格与用量对比",
+  "description": "Coding Plan、Token Plan 与 AI 编程订阅价格与额度对比：Claude、ChatGPT、Antigravity、OpenCode Go 及国内厂商套餐档位、5h/周窗口、实测倍率与避坑指南，附关键词搜索与筛选。",
+  "intro": [
+    {
+      "type": "quote",
+      "text": "点击目录可跳转至对应楼层；若页内点击无反应，可在新标签页中打开链接。"
+    }
+  ],
+  "quick_picks": [
+    {
+      "type": "quote",
+      "text": "**一句话副标题**：**在国内能正常用代理的前提下，优先推荐 `Antigravity`（Google AI Pro，$19.99/月）**——Gemini 4 Neon 能力强、额度也比较耐用（维护者使用体验）；Claude 虽强但国内用容易被封，`ChatGPT Plus` 额度相对没那么耐用。国内直连低价选火山 / 阿里 Token Plan，偶尔写代码直接 DeepSeek 按量 API。"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**有稳定代理时的首选（Agent-first + 耐用）**：`Google AI Pro` **$19.99/月**（Antigravity，每 5h 刷新额度）——维护者使用体验里 **Gemini 4 Neon 能力挺强、额度也挺耐用**；先白嫖可用 **Antigravity 免费档 $0**（周刷额度、Gemini 4 Hydrogen）试水。⚠️ Gemini CLI 个人版已停服，请用 Antigravity（App / `agy` CLI / IDE 扩展）。入口：[Antigravity Pricing](https://antigravity.google/pricing)",
+        "**Claude 系（能力强，但国内封号风险高）**：`Claude Pro` **$20/月**（年付折合 $17，Claude Code）——注意 **Fable 5.2 在 Pro 需另购 Usage Credits**，且**国内使用 Claude 容易被封（风控风险高）**，需要稳定的网络与账号环境并自行承担风险。重度用户看 [Claude Max](https://claude.com/pricing) **$100** / **Ultra $200**（赠 API Credits）。",
+        "**GPT 系（通用编程 + Codex）**：`ChatGPT Plus` **$20/月**（Codex，GPT-6.3 Astra / GPT-6.2 系）——通用性不错，但实际体感**额度没那么耐用**（不如 Gemini 4 Neon 抗造）；轻度桌面端可选 `Go $8`；重度 `Pro` 分 **$100 / $200 / $500** 三档赠 API Credits。入口：[ChatGPT Pricing](https://openai.com/chatgpt/pricing/)"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**一钥多用国产/开源模型（接 Claude Code 等海外工具）**：海外工具配 `OpenCode Go` **$10/月**（年付约 $9，按模型分月度池）；国内直连人民币套餐看 `火山方舟`（Coding ¥40 起 / Agent Plan 首两月 ¥9.9）、`阿里百炼 Token Plan`（¥39 起）、`腾讯云通用 Token Plan`（¥39 起）。",
+        "**不想被 5h 窗口限制 / 低价国内起步**：`小米 MiMo Token Plan` **¥39/月起**（全档无 5h/周限额、夜间 0.8×）；`MiniMax M Plan` **Go ¥49/月**起（M4 等模型只计周额度、不占 5h 额度）；`腾讯云 Hy Token Plan` **¥28/月**（仅混元模型）。",
+        "**免费白嫖**：`Antigravity 免费档`（Gemini 4 Hydrogen）；`NVIDIA NIM`（多款开源模型 API 限速免费，约 40 rpm，无稳定性保证）；本地自托管开源模型（Ollama 本地跑免费，买 Ollama Pro $20 买的是**云端**模型额度，别搞混）。**Qwen Code 每日免费 OAuth 额度已关闭**，别再按老帖找。",
+        "**按用量计费 / 跑脚本首选**：`DeepSeek V4.1-Flash-1214`（API 名 `deepseek-flash`）——支持图像理解、1M 上下文，高峰输入 ¥2 / 输出 ¥8 每百万 tokens，**空闲时段（含周末夜间）半价**。低频使用和自动化批处理用它往往比包月划算得多。入口：[DeepSeek API 定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "🚨 **下单前请以厂商当前购买页与结算页条款为准！** 首月/首两月特惠价不等于续费价，多数套餐**不支持退款**、**禁止拿套餐 Key 跑后台脚本**，部分国内套餐会拿输入输出优化模型；海外套餐（尤其 Claude）在国内使用有封号风控风险。"
+    },
+    {
+      "type": "quote",
+      "text": "说明：本帖**只对比价格与用量额度，不讨论模型智力水平**。价格与额度均来自各厂商官方定价页或官方活动页（数据核查于 **2026-12-31**），实测折算倍率引用自公开社区项目；本帖不挂邀请码、返利或 CPS 参数，所有入口均为官网原始地址。国内厂商详细档位与坑点见 `3.2` 楼；Antigravity / Claude / GPT 的耐用度体感与封号风险建议来自维护者日常使用反馈。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "一、近期变动与限时优惠窗口",
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "本节放近期值得关注的套餐换代、限时优惠和已失效的旧口径；过期活动及时撤下。🚨 **下单前请以厂商当前购买页与结算页条款为准！**"
+        },
+        {
+          "type": "subhead",
+          "text": "当前可核实的限时优惠"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**火山方舟 Agent Plan 首两月 2.5 折**：Small **首两月 ¥9.9**（原价 ¥40）、Medium **首两月 ¥49.9**（原价 ¥200），每个账号最多享 2 个月，新购/续费/升配共享同一优惠资格。官方规则页（2026-12-21 更新）写明活动期至 **2027-03-31**，名额有限、先到先得。⚠️ 这是 **Agent Plan** 的价格，老款 Coding Plan（¥40/¥200）没有这个首购折扣。入口：[官方折扣规则](https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh) · [活动页](https://www.volcengine.com/activity/codingplan)",
+            "**阿里云百炼 Token Plan 新客首月特惠**：个人版 Lite **¥39/月**（新客首月约 **¥19.5**）、Essential **¥79/月**（新客首月约 **¥39.5**），含 Qwen4-Max、GLM-5.4、DeepSeek-V4.1-Flash 等模型；旧版 Coding Plan Pro **¥200/月** 也有新客首月 **¥39.90**（每日 09:30 限量补货）。新客资格按同一用户名下账号是否买过判定，以结算页展示为准。入口：[Token Plan 官方活动页](https://www.aliyun.com/benefit/scene/tokenplan) · [旧版 Coding Plan 文档](https://help.aliyun.com/zh/model-studio/coding-plan)",
+            "**Qoder 国际版年末首购活动**：Lite 首月 **$4.9**（原 $10）、Pro 首月 **$9.9**（原 $20）、Pro+ 首月 **Credits 翻倍**（原 $60）；自 2026-12-01 开始，官方活动页写明**结束时间另行通知**。新用户另有 14 天 Pro 试用（含 300 Credits，需在最新客户端登录领取）。入口：[Qoder 定价页](https://qoder.com/pricing) · [官方活动说明](https://docs.qoder.com/events/december-first-purchase)",
+            "**长期订阅折扣（比首月价更稳）**：智谱 GLM Coding Plan 包季 8 折、**包年 7 折**（Lite 包年折合 **¥82.6/月**）；小米 MiMo Token Plan 包年 88 折（另有首购 88 折，夜间 00:00–08:00 消耗 0.8×）；MiniMax M Plan 年付买 10 送 2；Claude Pro 年付 $200（折合 $17/月）；Ollama Pro 年付 $200（折合 $16.67/月）；OpenCode Go 年付约 $9/月。入口见第三节各表。"
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "近几个月的套餐换代（别按旧攻略找价格）"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Claude**：Pro（$20）套餐内不再直接包含 Fable 额度——用 Fable 5.2 需另购 Usage Credits；Max 20x 已更名 **Ultra（$200）**，验证账号免 5 小时限额；Max / Ultra 每月分别赠送 **$100 / $200 API Credits**。入口：[Claude Pricing](https://claude.com/pricing)",
+            "**ChatGPT / Codex**：Plus（$20）已支持 GPT-6.3 Astra 等模型；Pro 拆为 **$100 / $200 / $500** 三档并每月赠送等额 API Credits；另有 **Go（$8/月）**，但 Codex 只限桌面端有限额度。入口：[ChatGPT Pricing](https://openai.com/chatgpt/pricing/)",
+            "**Google**：**Gemini CLI 与 Gemini Code Assist 个人版已于 2026-06-18 停服**（免费个人版、AI Pro、AI Ultra 均受影响），改用 **Antigravity**（App / `agy` CLI / IDE 扩展）。Antigravity 有 $0 免费档（周刷额度、Gemini 4 Hydrogen），Pro $19.99 每 5h 刷新、可用 Gemini 4 Carbon / Neon。入口：[Antigravity Pricing](https://antigravity.google/pricing)",
+            "**Cursor 与 Windsurf**：`cursor.com/pricing` 现直接展示 **Grok 套餐**（$0 / $8 / $30 / $100 / $200），旧 `Cursor Pro $20` 独立订阅对新客已不是标准入口；Windsurf 已更名 **Devin Desktop** 并并入 Devin 定价（Free $0 / Pro $20 / Max $200 / Teams $80）。入口：[cursor.com/pricing](https://cursor.com/pricing) · [Devin / Windsurf Pricing](https://windsurf.com/pricing)",
+            "**国内厂商集体换轨**：智谱旗舰升级为 **GLM-5.4**，Pro 档从旧 ¥149 上调至 **¥538/月**（改积分制）；Kimi 会员主力换为 **K3.1 Pro**（旧 K3 已于 12-18 下线）；MiniMax Token Plan 于 12-03 更名 **M Plan**；腾讯云旧 Coding Plan 升级为 **Token Plan** 并迁入 **TokenHub**；阿里百炼主线切到 **Token Plan**（旧按次 Coding Plan 标注为「旧版」）；Trae 国际版 Pro 从 $10 上调至 **$20/月**。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "二、Coding Plan 都长什么样",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Coding Plan 便宜不便宜，不能只看首页那个包月数字。市面上的套餐基本分四种形态，底层逻辑完全不同："
+        },
+        {
+          "type": "table",
+          "headers": [
+            "形态",
+            "代表产品",
+            "典型玩法",
+            "优点",
+            "代价 / 限制"
+          ],
+          "rows": [
+            [
+              "**官方模型订阅**",
+              "Claude Pro / Max、ChatGPT Plus / Pro、Google AI Pro",
+              "官方客户端 / 编程工具内直接使用自家旗舰模型（Claude Code、Codex、Antigravity）",
+              "原厂模型与工具链一体、体验最顺；部分高档送月度 API Credits",
+              "有 `5h` + 周双重窗口；部分顶级模型不进套餐额度（如 Pro 档 Fable）"
+            ],
+            [
+              "**多模型聚合订阅**",
+              "OpenCode Go、火山方舟、阿里云 Token Plan、腾讯云 Token Plan",
+              "一个 API Key 在 Claude Code、OpenCode、Codex 等工具里切换多家国产/开源模型",
+              "一钥多模型、兼容第三方编程工具广、入门价低（¥28–¥40 或 $10 起）",
+              "不含 Claude / GPT 旗舰模型本身（只是兼容 Claude Code 等客户端）；各家限速和积分折算不同"
+            ],
+            [
+              "**AI IDE / 插件会员**",
+              "GitHub Copilot、Qoder、Trae、Devin Desktop、Kiro",
+              "买编辑器/插件使用权，按月给额度或按日/周配额",
+              "开箱即用、有编辑器集成和代码补全（多数付费档补全不限量）",
+              "Agent 模式按 Credits 或配额扣费很快；部分第三方模型要另算钱"
+            ],
+            [
+              "**按量 API（对照组）**",
+              "DeepSeek API（`deepseek-flash`）、各家开放平台按量计费",
+              "用多少 Token 付多少钱，无月租",
+              "低频使用极便宜、可跑自动化脚本、无窗口限制",
+              "重度 Agent 长上下文连续跑，月账单可能超过包月套餐"
+            ]
+          ],
+          "master": false
+        },
+        {
+          "type": "subhead",
+          "text": "先搞懂四个术语与计费单位"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**周期**：`5h` = 5 小时滚动窗口（随用随恢复，不是每天定点重置） | `w` = 周（常见每周一或订阅日起点重置，以厂商为准） | `mo` = 月。",
+            "**请求次数 ≠ 对话轮数**：阿里百炼官方文档明确写，单次提问会按实际「模型调用次数」扣额度——简单任务约消耗 **5–10 次**，复杂任务约 **10–30+ 次**。所以「6,000 次/5h」不等于能问 6,000 轮。",
+            "**Credits / 积分 / AFP**：把不同模型的 Token 单价折算成内部积分，再按套餐扣积分（如 GLM 积分、阿里 Credits、火山 AFP、Copilot AI Credits）。旗舰模型、长上下文、非缓存 Token 消耗系数更高。",
+            "**共享池 vs 独立池**：Kimi 会员的额度是网页聊天、办公、编程等功能**共用一个池**；OpenCode Go 官方页则按模型给出不同的月度上限池。看到「会员通用额度」先看是不是和家人/其他功能抢一碗饭。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title": "三、套餐清单（核心总表）",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "下面先列**海外模型订阅总表**和**按量 API 对照表**；IDE / 插件会员与详细国内厂商对比分别在 `3.1`、`3.2` 两楼。美元价格为月付税前刊例价，年付折算价在括号中注明。"
+        },
+        {
+          "type": "subhead",
+          "text": "表 1：海外模型订阅 Plan（数据核查于 2026-12-31）"
+        },
+        {
+          "type": "quote",
+          "text": "表中标注「实测折算」的月额度与倍率引自 [mahonzhan/awesome-coding-plan](https://github.com/mahonzhan/awesome-coding-plan)（测试模型与日期见行内备注），为第三方估算值，非官方承诺额度。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "厂商 / 套餐（官网入口）",
+            "价格/月",
+            "可用模型",
+            "用量额度（参考）",
+            "月折算价值",
+            "参考倍率",
+            "备注"
+          ],
+          "rows": [
+            [
+              "**[Claude Pro](https://claude.com/pricing)**（Claude Code）",
+              "**$20**（年付折合 $17）",
+              "Opus / Sonnet / Haiku 系列（5.5–5.6 代，以客户端为准）；**Fable 5.2 需另购 Usage Credits**",
+              "5h 1× + 周 1×；实测月参考约 24.6 亿 tokens（Opus 5.5，11-24 测）",
+              "~$952",
+              "~47.6",
+              "⚠️ **国内封号风险高**；**Max $100**：5× 额度、Fable 可用至周额度 50%、月赠 $100 API Credits；**Ultra $200**：10× 周额度、免 5h 限（需验证账号）、月赠 $200 API Credits"
+            ],
+            [
+              "**[ChatGPT Plus](https://openai.com/chatgpt/pricing/)**（Codex）",
+              "**$20**",
+              "GPT-6.3 Astra / GPT-6.2 Astra / GPT-6.2 Sol 等",
+              "45–225 Local Messages / 5h + 周窗口；实测月参考约 8.30 亿 tokens（GPT-6.3 Astra，12-18 测）",
+              "~$492",
+              "~24.6",
+              "**Go $8**：仅桌面端有限 Codex（GPT-6 Luna 系）；**Pro $100 / $200 / $500**：月赠等额 API Credits，重度用户按需选档；体感额度耐用度不如 Gemini Neon"
+            ],
+            [
+              "**[Google AI Pro](https://antigravity.google/pricing)**（Antigravity）",
+              "**$19.99**（年付 $199.99）",
+              "Gemini 4 Carbon / Neon（$0 免费档为 Gemini 4 Hydrogen）；部分汇总显示含 Claude 5.5",
+              "每 5h 刷新额度（受周上限约束）；实测月参考约 3.37 亿（Carbon）～ 9.12 亿 tokens（Neon）",
+              "~$310～$414",
+              "~15.5～20.7",
+              "**有稳定代理优先推荐（Neon 强且耐用，维护者体感）**；**免费档 $0**：周额度刷新；**Ultra**：美区 $99.99 起（5×）；Gemini CLI 个人版已停服，改用 Antigravity（App / `agy` CLI）"
+            ],
+            [
+              "**[OpenCode Go](https://opencode.ai/go)** / Go Plus",
+              "**$10**（年付约 $9）/ **$40**",
+              "GLM-5.3、Kimi K3.1 Pro、DeepSeek V4.1 Flash 1214、Step 5、GPT-6 Luna、Claude Haiku 5.5 等（官方页列 30+ 款）",
+              "按模型分月度额度池：Go 档各模型月度池从 **$15 到 $200** 不等（如 DS V4.1 Flash $100、K3.1 Pro $60、GLM-5.3 $200）",
+              "视所选模型而定",
+              "约 1.5～6+（视模型池）",
+              "已不再是统一「含 $60」；各模型独立月度上限，另有 5h / 周窗口限制；超月度上限可用指定免费模型兜底；Go Plus 池子更大"
+            ],
+            [
+              "**[Ollama Pro](https://ollama.com/pricing)** / Max",
+              "Pro **$20**（年付 $16.67）/ Max **$100**",
+              "开源模型（**云端推理** + 本地自托管）",
+              "Pro 含 $60/月云端用量额度（3 并发）；Max 含 $300/月（10 并发）",
+              "$60 / $300",
+              "3",
+              "套餐抵扣的是**云端模型**（服务器主要在美国/欧洲）；纯本地跑模型免费且数据不出机，也可纯按量付费"
+            ],
+            [
+              "**[Grok](https://cursor.com/pricing)**（Plus / Premium / Super / Ultra）",
+              "**$8 / $30 / $100 / $200**",
+              "Grok 系列（Grok Build 编程 Agent）",
+              "共享 AI 用量池：Plus 基础、Premium 4×、Super 15×、Ultra 50×（以 Plus 为基准）",
+              "—",
+              "—",
+              "Grok Build 中**第三方模型单独按量计费**；Premium $30 为当前主流门槛档"
+            ]
+          ],
+          "master": true,
+          "filters": true,
+          "table_kind": "model"
+        },
+        {
+          "type": "subhead",
+          "text": "表 2：按量计费对照——[DeepSeek 官方 API](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)"
+        },
+        {
+          "type": "p",
+          "text": "如果一个月写代码不多，或者想跑自己的自动化脚本/批处理（订阅套餐大多禁止这么干），按量 API 往往比包月划算："
+        },
+        {
+          "type": "table",
+          "headers": [
+            "模型（模型名）",
+            "上下文",
+            "图像理解",
+            "输入（缓存命中）",
+            "输入（缓存未命中）",
+            "输出",
+            "备注"
+          ],
+          "rows": [
+            [
+              "**DeepSeek V4.1-Flash-1214**（`deepseek-flash`）",
+              "1M",
+              "✅ 支持",
+              "高峰 ¥0.04 / 空闲 **¥0.02**（每百万 tokens）",
+              "高峰 ¥2 / 空闲 **¥1**",
+              "高峰 ¥8 / 空闲 **¥4**",
+              "最大输出 384K；旧名 `deepseek-v4-flash` 等自动路由到 1214"
+            ],
+            [
+              "DeepSeek V4-Pro（`deepseek-v4-pro`）",
+              "1M",
+              "❌ 不支持",
+              "高峰 ¥0.30 / 空闲 ¥0.15",
+              "高峰 ¥9.0 / 空闲 ¥4.5",
+              "高峰 ¥27.0 / 空闲 ¥13.5",
+              "价格约为 Flash 的 4.5～3.4 倍"
+            ]
+          ],
+          "master": false
+        },
+        {
+          "type": "quote",
+          "text": "**高峰 vs 空闲时段**：北京时间周一至周五（不含法定节假日）`9:00–12:00`、`14:00–18:00` 为高峰，其余时间（含夜间、周末和节假日全天）均为空闲时段，价格减半。API 兼容 OpenAI 与 Anthropic 格式（Anthropic Base URL 为 `https://api.deepseek.com/anthropic`）。"
+        }
+      ]
+    },
+    {
+      "id": "sec-4",
+      "title": "3.1 AI IDE / 插件 Plan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "这一类产品近半年品牌与套餐合并变动最大：**Cursor 独立 $20 订阅让位于 Grok 套餐、Windsurf 更名 Devin Desktop、Trae 国际版 Pro 涨到 $20**。价格核查于 2026-12-31："
+        },
+        {
+          "type": "table",
+          "headers": [
+            "厂商 / 套餐（官网入口）",
+            "价格/月",
+            "额度说明",
+            "额度价值/月",
+            "参考倍率",
+            "备注"
+          ],
+          "rows": [
+            [
+              "**[Grok Build](https://cursor.com/pricing)**（原 Cursor 定价入口）",
+              "Plus $8 / Premium $30 / Super $100 / Ultra $200",
+              "共享 AI 用量池（Premium 为 Plus 4×、Super 15×、Ultra 50×）",
+              "—",
+              "—",
+              "`cursor.com/pricing` 现展示 Grok Plans；旧「$20 API 用量 + Composer」对新客已非标准入口；第三方模型按量另计"
+            ],
+            [
+              "**[GitHub Copilot](https://github.com/features/copilot/plans)** Pro / Pro+ / Max",
+              "**$10 / $39 / $100**",
+              "AI Credits（1 credit = $0.01）：Pro 基础 $10 + Flex $5（共约 $15）；Pro+ 基础 $39 + Flex $31（约 $70）；Max 基础 $100 + Flex $100（约 $200）",
+              "约 $15 / $70 / $200",
+              "约 1.5～2（含 Flex）",
+              "**Flex 为可变赠送额度**，官方注明可能调整；付费档代码补全无限量，聊天/Agent/代码评审扣 Credits；另有 Free $0（2,000 次补全/月 + 有限聊天）"
+            ],
+            [
+              "**[Devin Desktop](https://windsurf.com/pricing)**（原 Windsurf）",
+              "Free $0 / Pro $20 / Max $200 / Teams $80 起",
+              "Pro 为日 + 周使用配额（日配额大于周配额 1/7），Max 仅周配额；超额可按 API 单价按量付费；Tab 补全不限量",
+              "—",
+              "—",
+              "`windsurf.com/pricing` 已并入 Devin 定价体系，旧「Premium Model 8–101 条/天」口径过时"
+            ],
+            [
+              "**[Qoder](https://qoder.com/pricing)**（国际版）",
+              "Lite $10 / Pro $20 / Pro+ $60 / Ultra $200",
+              "Credits：1,000 / 2,000 / 6,000 / 20,000 Credits/月；月度刷新不结转",
+              "—",
+              "—",
+              "14 天 Pro 试用（300 Credits）；12 月起新客首月 Lite $4.9 / Pro $9.9 活动见第一节；**国内版另有人民币档位**，退款需 24 小时内且未使用 Credits"
+            ],
+            [
+              "**[Trae](https://www.trae.ai/pricing)**（国际版）",
+              "Pro **$20** / Pro+ $60 / Ultra $200",
+              "$20 / $60 / $200 基础用量 + Unlimited Autocomplete；云端并发任务上限 10 / 15 / 20",
+              "$20 / $60 / $200",
+              "1",
+              "Pro 已从早期 $10 上调至 **$20**，官方页当前只列固定基础用量（旧帖「随机 Bonus $130」非固定权益）；国内版另有人民币定价与积分规则"
+            ],
+            [
+              "其他海外备选：[Kiro](https://kiro.dev/pricing) / [Factory](https://factory.ai/pricing) / [Kilo](https://kilo.ai/pricing)",
+              "$20 / $20 / $19",
+              "Kiro：1,000 Credits（首月新注册免费，超额 $0.04/credit）；Factory Droid Pro：20M Standard Tokens；Kilo Pass Starter：最高 40% 加赠 Credits",
+              "—",
+              "—",
+              "小众备选（价格参考自 awesome-coding-plan 汇总，下单前自行核对官网）"
+            ]
+          ],
+          "master": false,
+          "filters": true,
+          "table_kind": "ide"
+        }
+      ]
+    },
+    {
+      "id": "sec-5",
+      "title": "3.2 国内厂商 Coding / Token / Agent Plan",
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "数据核查于 **2026-12-31**，价格为官方刊例价（限时活动见第一节）。今年下半年最大的变化是**计费单位从「按请求次数」转向「Credits / 积分制」，且产品名密集换轨**，比较时先看计费单位，不要只看「次数」。各套餐均不支持把 API Key 用于非交互式批量脚本（见第五节）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "厂商",
+            "档位 / 刊例价（月）",
+            "可用模型",
+            "额度说明",
+            "备注与近期变化"
+          ],
+          "rows": [
+            [
+              "**智谱 GLM Coding Plan**（[官网](https://bigmodel.cn/glm-coding)）",
+              "Lite ¥118（包季 ¥94.4/月，包年 ¥82.6/月）<br>Pro **¥538**（包年 ¥376.6/月）<br>Max **¥1,078**（包年 ¥754.6/月）",
+              "**GLM-5.4**（原生多模态，额度系数约为 5.3 的 2/3）/ GLM-5.3 / GLM-5.3-Flash",
+              "积分制（5h + 周窗口）：Lite 每周 10,000 积分；Pro 6× Lite（周 60,000）；Max 14× Lite（周 140,000）",
+              "**Pro 已从 ¥149 上调至 ¥538**；支持 Claude Code、ZCode 等 20+ 工具；非高峰时段（含周末全天）有抵扣折扣；另有加油包"
+            ],
+            [
+              "**月之暗面 Kimi**（Kimi Code 会员权益）",
+              "¥49（Go / 旧 Andante）<br>¥99（Plus / 旧 Moderato）<br>¥199（Pro / 旧 Allegretto）<br>¥699（Max / 旧 Allegro）/ ¥1,399（Ultra）",
+              "**K3.1 Pro**（主力旗舰）/ K3.1 Pro Highspeed / K2.8 Preview（旧 K3 已于 12-18 下线）",
+              "5h 滚动窗口 + 会员共享额度池（编程与会员其他功能共用池）",
+              "**¥49 档是否含 Kimi Code、是否取消周限额**：近期第三方汇总口径不一致（有「Go ¥49 不含编程、Plus ¥99 起含编程、取消周限额」的说法，也有旧四档全含编程的记录），**下单前务必在购买页确认该档位含 Kimi Code 及具体窗口规则**。¥199 档通常解锁 1M 上下文与高速版"
+            ],
+            [
+              "**阿里云百炼 Token Plan（新主线）**（[官网](https://www.aliyun.com/benefit/scene/tokenplan)）",
+              "个人版 Lite **¥39** / Essential **¥79** / Standard **¥139** / Pro **¥312**",
+              "**Qwen4-Max**、GLM-5.4、DeepSeek-V4.1-Flash、Qwen3.8 系等 20+ 模型",
+              "Credits 制：每月 20,000 / 45,000 / 80,000 / 200,000 Credits",
+              "新客首月特惠见第一节；Standard 及以上附赠 Harness 权益（搜索/解析等独立额度）；夜间部分模型 4～5 折；可加购 ¥100 / 20,000 Credits 用量包"
+            ],
+            [
+              "**阿里云百炼 Coding Plan（旧版按次）**（[文档](https://help.aliyun.com/zh/model-studio/coding-plan)）",
+              "Pro **¥200**（新客首月 ¥39.90）",
+              "qwen3.7-plus、qwen3.6-plus、kimi-k2.5、glm-5、MiniMax-M2.5 等（模型代际与 Token Plan 不同）",
+              "6,000 次 / 5h；45,000 次 / 周；90,000 次 / 月",
+              "Lite 已停售停续；每日 09:30 限量补货；**旧版与 Token Plan 的 API Key 和 Base URL 不互通**（见第五节坑点）"
+            ],
+            [
+              "**火山方舟 Coding Plan / Agent Plan**（[活动页](https://www.volcengine.com/activity/codingplan)）",
+              "Coding Plan：Lite ¥40 / Pro ¥200<br>Agent Plan：Small ¥40 / Medium ¥200（另有 Large ¥500 / Max ¥1,000）",
+              "豆包 Seed、GLM-5.4、Kimi K3.1 Pro、MiniMax M4、DeepSeek-V4.1-Flash 等 + Auto 路由",
+              "Coding Plan：5h/周窗口（Pro 为 Lite 5× 用量）；Agent Plan：Small 20,000 AFP/月、Medium 100,000 AFP/月",
+              "**¥9.9 活动属于 Agent Plan**：Small / Medium 首两月 ¥9.9 / ¥49.9，延至 **2027-03-31**（见第一节）；套餐额度耗尽后需等周期恢复，不自动扣账户余额"
+            ],
+            [
+              "**MiniMax M Plan**（原 Token Plan，12-03 更名，[官网](https://www.minimax.cn/m-plan)）",
+              "Go ¥49 / Explore ¥119 / Build ¥469 / Scale ¥1,299",
+              "**MiniMax M4**、M3.1 Flash，另含 DeepSeek V4.1 Flash；Explore 起含 H3 视频生成等",
+              "官方页标注 1× / 3× / 12× / 33× Go 用量；Go–Build 有 5h & 周重置窗口，但 **M4、DeepSeek V4.1 Flash 等模型不占 5h 额度（只计周额度）**，Scale 全模型无 5h 限额",
+              "原 Starter ¥29 / Plus ¥49（M3）已过时；M4 免 5h 限对长任务友好；年付买 10 送 2；旧套餐升级后不可回退"
+            ],
+            [
+              "**小米 MiMo Token Plan**",
+              "Lite ¥39 / Standard ¥99 / Pro ¥329 / Max ¥659（包年 88 折）",
+              "MiMo-V2.6-Pro / MiMo-V2.6-Flash（Pro/Max 限时含 UltraSpeed）",
+              "月 Credits：41 亿 / 110 亿 / 380 亿 / 820 亿；**全档无 5h / 周限额**",
+              "夜间（00:00–08:00）消耗 0.8×；首购 88 折；适合不想被 5 小时窗口打断的长任务"
+            ],
+            [
+              "**腾讯云 TokenHub Token Plan + CodeBuddy**（[Token Plan](https://console.cloud.tencent.com/tokenhub/tokenplan)）",
+              "Token Plan：Hy 混元专属 ¥28–¥468；通用多模型 ¥39–¥599<br>CodeBuddy 个人专业版 ¥59",
+              "Hy 线：混元 Hy4 / Hy4 flash<br>通用线：GLM-5.4、MiniMax M4、DeepSeek-V4.1-Flash、Kimi 等",
+              "Token Plan 积分制：Hy 线 560–9,360 积分/月，通用线 780–11,980 积分/月（1 元 = 20 积分）<br>CodeBuddy：2,000 Credits/月（活动加赠另计）",
+              "旧 Coding Plan 已升级为 Token Plan 并迁入 TokenHub；积分月底清零不结转、不支持退款和降配；CodeBuddy 是 IDE/插件形态，与 Token Plan 不是同一产品"
+            ]
+          ],
+          "master": false,
+          "filters": true,
+          "table_kind": "china"
+        },
+        {
+          "type": "p",
+          "text": "**补充低价 / 免费选项**（来自社区 12 月核查汇总，未逐一官方复核，以官网为准）："
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**免费档**：商汤 SenseNova Token Plan 公测档 ¥0/月（公测限免模型，限时放量）、华为云码道体验版 ¥0（每月 500 积分）；海外免费档看主贴结论速览中的 Antigravity Free、NVIDIA NIM 与本地自托管。",
+            "**国内低价尝鲜排序**：火山方舟 **Agent Plan Small**（首两月 ¥9.9）＞ 腾讯云 Hy 专属（¥28，仅混元）＞ 阿里 Token Plan Lite 新客首月（约 ¥19.5）＞ 腾讯云通用 / 小米 MiMo（¥39 起）。",
+            "**想用 Claude / GPT 模型本身**：国内所有 Coding Plan 都不提供 Claude / GPT 官方模型本身，只是兼容 Claude Code 等客户端外壳；要用模型本身请买 Anthropic / OpenAI 官方订阅。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-6",
+      "title": "四、怎么判断一个「Coding Plan」值不值",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "看到「性价比 60 倍」「不限量」的宣传先别激动。拆开看是五层："
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**先看「额度倍率」的前提**：本文倍率定义为 `周期额度折算 API 价值 ÷ 包月价格`（公式参考 [awesome-coding-plan](https://github.com/mahonzhan/awesome-coding-plan)）。这个公式成立的前提是**你本来就认可该模型的官方 API 单价**——Claude API 单价贵，折算出来的「额度价值」自然大；DeepSeek API 单价便宜，同样跑很多 Token，按量付费可能反而比买套餐便宜。",
+            "**月参考额度是「理论上限」，不是「保底到手」**：标着「月可用 XX 亿 tokens」的数字，大多是把 `5h` 窗口或周窗口不停刷新、24 小时连轴转算出来的理论值。正常人类白天写 8 小时代码，根本跑不满 5h 窗口的极限循环。判断够不够用，先看 **5h 窗口给多少、周窗口给多少**，再看月度宣传值。",
+            "**分清「保底额度」和「赠送 / 弹性额度」**：Copilot 的 Flex allotment 官方写明「可变、可能随时调整」；Trae 早期流传的「随机 Bonus 收到 $130」是个案而非合同权益。比价时只把**写进套餐条款的保底额度**当常数，赠送部分当彩蛋。",
+            "**看计费单位与窗口类型，而不只看月租**： - 同样 ¥40：火山 Coding Plan 按请求次数（5h/周窗口），火山 Agent Plan 按 AFP（20,000/月，但支持首两月 2.5 折），小米 MiMo 给 41 亿 Credits 且全档无 5h 限——重度连续跑长任务的人，「无 5h 限额」往往比多 20% 额度更值钱。 - 积分/Credits 制要问一句「旗舰模型系数多少」：比如 GLM-5.4 系数下调到 5.3 的 2/3，等于同样积分能多用 1.5×；反过来换用更贵的模型，积分掉得飞快。",
+            "**只走官方入口（拒绝返利绑架）**：从厂商官网定价页或官方文档点进购买页，核对域名。本帖所有链接均为官网原始地址，**不含邀请码、返利或 CPS 参数**。第三方「代开 / 合租 / 镜像中转」套餐看着便宜，但随时可能被封号、截留代码上下文，不在本帖对比范围内。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-7",
+      "title": "五、几个必须知道的坑",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "**首购价 ≠ 续费价，「2.5 折」只管前两个月**。火山 Agent Plan 首两月 ¥9.9，第三个月恢复 ¥40；Qoder 首月 $9.9，次月恢复 $20；阿里 Token Plan 新客 ¥19.5 只限首月。长期用请直接看**包季/包年折扣价**或日常续费价，并在自动续费扣款前评估用量（多数支持随时取消自动续费，当期仍可用完）。",
+            "**Key 和 Base URL 混用会直接扣你余额（阿里百炼最典型的坑）**。阿里旧版 Coding Plan、Token Plan 与百炼普通按量 API 是**三套不同的 API Key 和 Base URL**（旧 Coding Plan 的 Key 以 `sk-sp-` 开头，Base URL 含 `coding.dashscope.aliyuncs.com`）。把普通 `sk-` Key 填进工具里，扣的是账户里按量付费的余额而不是套餐次数，很多人以为「套餐无限用」结果收到欠费账单。",
+            "**套餐 Key 禁止拿去跑自动化脚本 / 后端服务**。几乎所有 Coding Plan 都写明「仅限交互式编程工具内使用」，严禁用于 CI 批量处理、自建应用后端、定时爬虫或 OpenClaw 非交互挂机。阿里官方明确写：违规调用会被**暂停订阅或封禁 API Key**。要跑无人值守自动化，请走按量 API。",
+            "**「不支持退款」是常态，且常不能降配**。阿里百炼、火山方舟官方文档均写明订阅后不支持退款；腾讯云 Token Plan 写明不支持退款、不支持降配；Qoder 也只允许 24 小时内且未消耗 Credits 时申请退款。建议**先买最低档月付跑一周**，摸清自己的消耗速度，再决定包年。",
+            "**输入和输出可能被用于训练模型（隐私与代码保密）**。阿里百炼 Coding Plan 条款明确：使用期间的模型输入和生成内容将用于服务改进与模型优化（停止使用才终止后续授权）；火山方舟条款写明采集数据经匿名化后用于模型算法与服务优化，且平台可永久使用活动期内已授权数据。海外 Claude Pro 的模型训练为 **Opt-out（可手动关闭）**，个人订阅版 Copilot 默认可能用于训练（也可在设置里关闭）。公司代码先过合规关再订。",
+            "**本地运行 ≠ 买了 Ollama Pro 才本地隐私，云端订阅 ≠ 数据不出机**。Ollama Pro 的 $60 买的是**云端模型额度**，请求发往 Ollama 的云服务器（主要位于美国，可路由至欧洲）；本地跑模型用免费版 Ollama 就能跑。反过来，宣称「本地隐私」的方案前提是模型真在你自己机器上推理，而不是调云端 Key。",
+            "**429、抢库存和高峰排队是隐性成本**。低价档常在高峰期遇到限流（429）或较慢队列；旧版阿里 Coding Plan 需每日 09:30 抢名额，火山老 Coding Plan 也曾限量放货。如果你的工作流卡在下午高峰期，带「高峰优先保障」的中高档或免 5h 窗口方案，实际体验反而比囤好几个便宜小号划算。",
+            "**海外账号的风控与封号风险比账面倍率更重要（Claude 尤其明显）**。维护者实际使用反馈：在国内使用 Claude 容易被封；一旦封号再叠加「订阅不支持退款」，账面额度再高也是纯亏损。用代理订阅海外套餐时，注意保持代理节点与地区相对稳定，并提前想好封号后的替代方案（比如把 Antigravity 或国内 Coding Plan 作为日常主力备份）。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-8",
+      "title": "六、适合谁 / 不适合谁",
+      "blocks": [
+        {
+          "type": "subhead",
+          "text": "适合买包月套餐的："
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**在国内有稳定代理、想省心耐用的人（优先推荐）**：首选 `Antigravity`（Google AI Pro $19.99）——维护者体感 Gemini 4 Neon 能力挺强、额度也耐用，适合当日常主力。",
+            "**每天在 Claude Code / Codex / Cursor / OpenCode 里泡着的高频开发者**：交互式写代码消耗 Token 很快，包月套餐的「额度倍率」对重度用户非常划算（如 Claude Pro/Max、ChatGPT Plus）。",
+            "**认准某一家模型生态的人**：喜欢 Claude Code 原生体验选 Claude（需自行承担国内容易封号的风险）；深度用 OpenAI Codex 与 ChatGPT 联动选 ChatGPT Plus；想用 Gemini 4 与 Google 生态选 Antigravity / Google AI Pro。",
+            "**只想用 Claude Code 这个工具壳、但对模型成本敏感的人**：用国内 GLM / Kimi / 火山 / 百炼 / 腾讯的 Coding/Token Plan 配 Anthropic 兼容端点，月成本 ¥39–¥118 就能跑国产旗舰模型。",
+            "**受够了 5 小时窗口打断的人**：选明确「无 5h 限额」的档位——小米 MiMo（全档）、MiniMax M Plan（M4 等指定模型）、Claude Ultra（验证账号）、ChatGPT Pro 高档。"
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "不适合买包月套餐（或不该这么用）的："
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**一周只写一两次代码、用量很轻的偶尔用户**：可能每月连 5h 窗口的 20% 都用不到。直接充 DeepSeek API（`deepseek-flash`）按量付费，一个月可能只花几块钱，还没有窗口焦虑。",
+            "**想把套餐 Key 接进 CI、批量脚本或后端服务跑 7×24 任务的人**：违反套餐条款，轻则限流重则封号。老老实实走按量 API（DeepSeek、OpenRouter 等）。",
+            "**对代码保密有硬要求、且企业政策不允许数据出境/用于训练的人**：先读服务协议第 5 条（数据使用授权）；有保密要求优先考虑企业版/团队版合同（通常承诺不训练）、私有化部署，或本地开源模型自托管，别随便买个人 Coding Plan。",
+            "**代理/网络不稳定、不愿承担封号风险的人**：慎买 Claude（国内使用容易被封），更建议国内直连的人民币 Coding Plan。",
+            "**完全不想折腾网络与支付门槛的人**：海外订阅需要海外支付方式与网络环境；国内直连、人民币付款的火山/百炼/腾讯/小米套餐省心得多。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-9",
+      "title": "七、小结",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "选 Coding Plan 其实就四句话："
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**有稳定代理优先 Antigravity，Claude 先看封号风险**：在国内能正常用代理的话，优先推荐 `Google AI Pro`（Antigravity，$19.99）——Gemini 4 Neon 能力强、额度耐用（维护者使用体验）；选 `Claude Pro`（$20）前先掂量国内容易被封的风控风险（且 Fable 5.2 另算）；`ChatGPT Plus`（$20）通用但体感额度没那么耐用。",
+            "**国内多模型求省心**：想一钥多模型看 `火山方舟`（Agent Plan 首两月 ¥9.9 活动到 2027-03-31）、`阿里百炼 Token Plan`（¥39 起）或`腾讯云通用 Token Plan`（¥39 起）；只认 GLM 看 `GLM Coding Plan`（Lite ¥118，Pro 已涨至 ¥538）；只用 Kimi 下单前先确认所购档位含 Kimi Code。",
+            "**轻量用 / 跑脚本直接按量**：`DeepSeek V4.1-Flash`（`deepseek-flash`）按量 API 支持多模态、空闲时段半价，低频使用和自动化批处理往往比包月更便宜、更合规。",
+            "**下单前三查**：查**结算页实付价与续费价**、查**5h/周窗口与计费单位**、查**API Key 类型与数据训练条款**。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "价格、积分系数和免费政策每个月都在变——这也是这类帖子的意义：把账算明白，比记一个会过期的数字更重要。"
+        },
+        {
+          "type": "p",
+          "text": "如果你发现哪家调价了、出新的限时活动，或者踩到了表里没写的坑，欢迎在评论区补充，建议带上：**厂商 + 套餐名 + 价格与计费单位 + 额度窗口规则 + 官方入口链接**（不带返利参数）+ **核实日期**，一起把信息差抹平。"
+        },
+        {
+          "type": "p",
+          "text": "---"
+        },
+        {
+          "type": "subhead",
+          "text": "主要参考来源"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "官方定价与文档（2026-12-31 核查）：[Claude Pricing](https://claude.com/pricing)、[ChatGPT Pricing](https://openai.com/chatgpt/pricing/)、[Google Antigravity Pricing](https://antigravity.google/pricing)、[OpenCode Go](https://opencode.ai/go)、[Ollama Pricing](https://ollama.com/pricing)、[GitHub Copilot Plans](https://github.com/features/copilot/plans)、[Qoder Pricing](https://qoder.com/pricing)、[Trae Pricing](https://www.trae.ai/pricing)、[DeepSeek API 价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)",
+            "国内官方入口：[智谱 GLM Coding](https://bigmodel.cn/glm-coding)、[阿里百炼 Token Plan](https://www.aliyun.com/benefit/scene/tokenplan)、[阿里旧版 Coding Plan 文档](https://help.aliyun.com/zh/model-studio/coding-plan)、[火山方舟活动页](https://www.volcengine.com/activity/codingplan)、[火山 Agent Plan 折扣规则](https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh)、[MiniMax M Plan](https://www.minimax.cn/m-plan)、[腾讯云 TokenHub Token Plan](https://console.cloud.tencent.com/tokenhub/tokenplan)",
+            "第三方实测与汇总：[mahonzhan/awesome-coding-plan](https://github.com/mahonzhan/awesome-coding-plan)（额度实测折算）、[CodingPlan.org](https://codingplan.org/)、[Datawhale AI Wiki：Coding Plan 章](https://github.com/datawhalechina/ai-wiki/blob/main/docs/chapter02/02-coding-plan.md)"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "相关阅读：仓库内免费额度与限时福利信息也可参考置顶帖 [大模型薅羊毛指南：免费token额度与限时折扣在哪领？](https://github.com/ikaijua/Awesome-AITools/discussions/1616)。"
+        }
+      ]
+    }
+  ]
+}

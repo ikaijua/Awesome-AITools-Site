@@ -16,7 +16,7 @@
 - 手机和电脑自适应布局
 - 中英文首页与完整静态分类页，无需 JavaScript 也可浏览
 - 每页独立标题、摘要、favicon、canonical、语言对应链接与站点地图
-- 全站统一响应式导航（含「免费羊毛」入口），移动端横向滚动不隐藏入口
+- 全站统一响应式导航（含「免费羊毛」「编程套餐」入口），移动端横向滚动不隐藏入口
 - 热门资源与项目赞助商保持原有顶部位置，热门资源为紧凑胶囊标签，赞助商卡片紧凑且不裁切封面文字
 - 生成品牌化 `404.html`（`noindex`、不收入站点地图，使用绝对 `<base>` 适配任意深层错误网址，支持直接跳转搜索）
 - Open Graph / Twitter 大图分享卡片（中英文各一张，`site/og/`）
@@ -88,6 +88,16 @@ python3 -m http.server 8000 --directory dist
   ```
 
   同步脚本会自动跳过估值/算价钱章节、校验表格列数，并拒绝把 AIHOT 名称或链接写入快照。
+- 编程套餐对比页：中文 `/zh/coding-plan/`（对应 Discussion #981）、英文 `/en/coding-plan/`（对应海外版 Discussion #2419），两页互相切换并带双向 `hreflang`。内容快照在 `site/coding-plan/zh.json` 与 `en.json`，`build_site.py` 离线生成带「30 秒速览」面板、左侧目录与价格总表的静态页；套餐表支持纯前端关键词搜索与「无 5h 限额 / 多模态 / 优惠·试用」筛选（`site/coding-plan.js`，不执行 JS 时展示完整内容）。全站导航与首页「热门资源」中的「编程套餐」入口均指向站内对应语言页面。
+- 同步编程套餐数据：读取 Discussion 正文与楼层生成 JSON 快照（构建本身离线、不需要 Token）：
+
+  ```bash
+  GITHUB_TOKEN=... python3 scripts/sync_coding_plan.py          # 拉取 #981/#2419 更新 zh.json / en.json
+  GITHUB_TOKEN=... python3 scripts/sync_coding_plan.py --check   # 校验快照是否最新，不写文件
+  python3 scripts/build_site.py                                  # 重新生成静态页面
+  ```
+
+  脚本会提取主贴的 TL;DR 速览块和各编号楼层，跳过目录楼层，校验表格列数，并拒绝把 AIHOT 名称或链接写入快照；表格里的 `<br>` 换行与粗体包裹链接会在网页中原生渲染。
 - 分类页：`/zh/categories/<slug>/`、`/en/categories/<slug>/`。分类页直接包含该语言全部工具说明与链接，不依赖点击或执行 JavaScript。
 - 工具详情页：`/zh/tools/<slug>/`、`/en/tools/<slug>/`。目录中每个唯一工具名称都有独立静态详情页，首页与分类页卡片点击（标题/卡片主体）都会进入对应详情页（收藏、对比、官网外链按钮独立点击不跳转）。`site/tool_pages.json` 白名单里的精选工具（当前 88 个 slug）保持原有 URL、允许收录（index）并写入 sitemap；其余新详情页设 `noindex,follow` 且不写入 sitemap，避免近重复模板页稀释搜索权重。白名单名称由构建器校验。
 - 优缺点要点：工具详情页与对比页中的「优势与特点 / 限制与注意」摘自 `site/tool_details.json`（来自 Awesome-AITools 项目里该工具对应的 GitHub Discussion 详细介绍页正文与关联楼层，未摘录到的条目不虚构，附原帖链接）。同步命令：`python3 scripts/sync_tool_details.py`（支持 `GITHUB_TOKEN` 提升配额，本地缓存与增量拉取，离线构建不需要 Token）。
