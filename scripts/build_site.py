@@ -492,6 +492,25 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), 
             )
             if n != 1:
                 raise ValueError("Expected one anchor #hotBestPractices")
+    if 'id="hotLaurenTan"' in page:
+        lauren_path = f"{BEST_PRACTICES_INDEX}lauren-tan-agent-codebase-foundation/"
+        lauren_en_url = f"{REPO}/discussions/1664"
+        if zh:
+            page, n = re.subn(
+                r'<a\b[^>]*\bid="hotLaurenTan"[^>]*>.*?</a>',
+                f'<a class="internal" href="{relative(lauren_path, current)}" id="hotLaurenTan">{escape(labels["hotLaurenTan"][index])}</a>',
+                page,
+                count=1,
+            )
+        else:
+            page, n = re.subn(
+                r'<a\b[^>]*\bid="hotLaurenTan"[^>]*>.*?</a>',
+                f'<a href="{escape(lauren_en_url)}" target="_blank" rel="noopener" id="hotLaurenTan">{escape(labels["hotLaurenTan"][index])}</a>',
+                page,
+                count=1,
+            )
+        if n != 1:
+            raise ValueError("Expected one anchor #hotLaurenTan")
     page, hot_count = re.subn(
         r'<a\b[^>]*\bid="hotFreebies"[^>]*>.*?</a>',
         f'<a class="internal" href="{relative(FREEBIES_PATHS[lang], current)}" id="hotFreebies">{escape(labels["hotFreebies"][index])}</a>',
