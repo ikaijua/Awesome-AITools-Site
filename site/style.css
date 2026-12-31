@@ -505,8 +505,9 @@ body:has(.compare-bar:not([hidden])) footer{padding-bottom:84px}
 }
 
 /* Keep Hot Resources and Sponsors in their original positions above Hero */
-.top-band{display:grid;grid-template-columns:5fr 7fr;gap:18px;align-items:start;margin:22px 54px 0}
-.top-band .hot-resources{margin:0;padding:18px 20px;display:flex;flex-direction:column}
+.top-band{display:grid;grid-template-columns:7fr 5fr;gap:18px;align-items:start;margin:22px 54px 0}
+.top-band .sponsors{order:1}
+.top-band .hot-resources{order:2;margin:0;padding:18px 20px;display:flex;flex-direction:column}
 .top-band .hot-resources h2{margin:0 0 8px;font-size:13px;font-weight:700;color:#4c5543;letter-spacing:.3px}
 .top-band .hot-links{display:flex;flex-direction:column;gap:0;flex-wrap:nowrap}
 .top-band .hot-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;background:transparent;border:0;border-bottom:1px solid #f0efe8;border-radius:0;font-size:13px;line-height:1.45;color:#2c2f27;text-decoration:none;transition:color .15s,padding-left .15s}
