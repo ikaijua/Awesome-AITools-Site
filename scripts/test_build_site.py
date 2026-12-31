@@ -288,7 +288,8 @@ class BuiltSiteTests(unittest.TestCase):
         home_links = {urljoin(self.base, href) for href in self.pages[self.base].links}
         self.assertIn(index_url, home_links)
         latest_url = self.base + f"zh/best-practices/{articles[0]['slug']}/"
-        self.assertIn(latest_url, home_links)
+        index_links = {urljoin(index_url, href) for href in self.pages[index_url].links}
+        self.assertIn(latest_url, index_links)
         for article in articles:
             article_url = self.base + f"zh/best-practices/{article['slug']}/"
             self.assertIn(article_url, self.pages)
