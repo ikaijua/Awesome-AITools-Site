@@ -472,25 +472,26 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), 
         )
         if n != 1:
             raise ValueError("Expected one anchor #hotWeekly")
-    if zh and practices:
-        latest_practice_path = f"{BEST_PRACTICES_INDEX}{practices[0]['slug']}/"
-        page, n = re.subn(
-            r'<a\b[^>]*\bid="hotBestPractices"[^>]*>.*?</a>',
-            f'<a class="internal" href="{relative(latest_practice_path, current)}" id="hotBestPractices">{escape(labels["hotBestPractices"][index])}</a>',
-            page,
-            count=1,
-        )
-        if n != 1:
-            raise ValueError("Expected one anchor #hotBestPractices")
-    else:
-        page, n = re.subn(
-            r'<a\b[^>]*\bid="hotBestPractices"[^>]*>.*?</a>',
-            f'<a href="{escape(practices_external_url)}" target="_blank" rel="noopener" id="hotBestPractices">{escape(labels["hotBestPractices"][index])}</a>',
-            page,
-            count=1,
-        )
-        if n != 1:
-            raise ValueError("Expected one anchor #hotBestPractices")
+    if 'id="hotBestPractices"' in page:
+        if zh and practices:
+            latest_practice_path = f"{BEST_PRACTICES_INDEX}{practices[0]['slug']}/"
+            page, n = re.subn(
+                r'<a\b[^>]*\bid="hotBestPractices"[^>]*>.*?</a>',
+                f'<a class="internal" href="{relative(latest_practice_path, current)}" id="hotBestPractices">{escape(labels["hotBestPractices"][index])}</a>',
+                page,
+                count=1,
+            )
+            if n != 1:
+                raise ValueError("Expected one anchor #hotBestPractices")
+        else:
+            page, n = re.subn(
+                r'<a\b[^>]*\bid="hotBestPractices"[^>]*>.*?</a>',
+                f'<a href="{escape(practices_external_url)}" target="_blank" rel="noopener" id="hotBestPractices">{escape(labels["hotBestPractices"][index])}</a>',
+                page,
+                count=1,
+            )
+            if n != 1:
+                raise ValueError("Expected one anchor #hotBestPractices")
     page, hot_count = re.subn(
         r'<a\b[^>]*\bid="hotFreebies"[^>]*>.*?</a>',
         f'<a class="internal" href="{relative(FREEBIES_PATHS[lang], current)}" id="hotFreebies">{escape(labels["hotFreebies"][index])}</a>',
@@ -1777,7 +1778,7 @@ def build(output, base):
             f"AI 周刊 · {latest['period']}",
             labels.get("hotWeekly", ["AI 周刊", "AI Weekly News on GitHub Discussions"])[1],
         ]
-    if practices:
+    if practices and "hotBestPractices" in labels:
         latest_practice = practices[0]
         labels["hotBestPractices"] = [
             f"最佳实践：{shorten(latest_practice.get('short_title', latest_practice['title']), 24)}",

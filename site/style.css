@@ -505,9 +505,47 @@ body:has(.compare-bar:not([hidden])) footer{padding-bottom:84px}
 }
 
 /* Keep Hot Resources and Sponsors in their original positions above Hero */
-.sponsors{margin:20px 54px 24px}
-@media(max-width:1100px){.sponsors{margin-left:32px;margin-right:32px}}
-@media(max-width:760px){.sponsors{margin:18px 20px 20px}}
+.top-band{display:grid;grid-template-columns:5fr 7fr;gap:18px;align-items:stretch;margin:22px 54px 0}
+.top-band .hot-resources{margin:0;padding:18px 20px;display:flex;flex-direction:column}
+.top-band .hot-resources h2{margin:0 0 10px;font-size:13px;font-weight:700;color:#4c5543;letter-spacing:.3px}
+.top-band .hot-links{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:0;flex-wrap:nowrap}
+.top-band .hot-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px;background:transparent;border:0;border-bottom:1px solid #f0efe8;border-radius:0;font-size:13px;line-height:1.45;color:#2c2f27;text-decoration:none;transition:color .15s,padding-left .15s}
+.top-band .hot-links a:last-child{border-bottom:0}
+.top-band .hot-links a:hover{background:transparent;border-color:#e4e5dc;color:#2f4914;padding-left:4px}
+.top-band .hot-links a::after{content:'↗';font-size:11.5px;color:#8d9284;flex-shrink:0;opacity:1}
+.top-band .hot-links a.internal::after{content:'→'}
+.top-band .sponsors{margin:0;padding:18px 20px;display:flex;flex-direction:column}
+.top-band .sponsor-heading{margin-bottom:12px}
+.top-band .sponsor-heading h2{font-size:14px}
+.top-band .sponsor-cards{grid-template-columns:1fr;gap:10px;flex:1}
+.top-band .sponsor-card{padding:12px 14px;gap:10px;background:#fff}
+.top-band .sponsor-card.sponsor-featured{grid-template-columns:180px minmax(0,1fr);align-items:center;gap:14px;padding:12px 14px}
+.top-band .sponsor-card.sponsor-featured .sponsor-banner img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.top-band .sponsor-card.sponsor-featured .sponsor-featured-row{gap:8px}
+.top-band .sponsor-cta{padding:7px 13px;font-size:12px}
+.top-band .sponsor-card:not(.sponsor-featured){gap:6px;padding:11px 14px}
+.top-band .sponsor-card:not(.sponsor-featured) .sponsor-logo{gap:8px}
+.top-band .sponsor-card:not(.sponsor-featured) .sponsor-logo img{width:22px;height:22px;border-radius:5px}
+.top-band .sponsor-card:not(.sponsor-featured) strong{font-size:13.5px}
+.top-band .sponsor-copy p{font-size:12px;line-height:1.65}
+.hero{padding-top:32px;padding-bottom:24px}
+.hero h1{font-size:44px;line-height:1.18;letter-spacing:-1.8px;margin:12px 0 14px}
+.hero-copy>p{font-size:14.5px;line-height:1.75;margin-bottom:18px}
+.card h3{text-wrap:balance}
+.cards .card-bottom{flex-wrap:nowrap;gap:8px}
+.cards .card-bottom .fee{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px;cursor:help;font-size:10.5px;padding:2px 7px}
+@media(max-width:1100px){
+  .top-band{grid-template-columns:1fr;margin:18px 32px 0;gap:14px}
+  .sponsors{margin-left:32px;margin-right:32px}
+}
+@media(max-width:760px){
+  .top-band{margin:16px 20px 0;gap:12px}
+  .top-band .hot-resources,.top-band .sponsors{padding:14px 16px}
+  .top-band .sponsor-card.sponsor-featured{grid-template-columns:1fr;gap:10px}
+  .hero{padding:24px 20px 18px}
+  .hero h1{font-size:32px;letter-spacing:-1px}
+  .sponsors{margin:18px 20px 20px}
+}
 /* Coding Plan comparison page accents */
 .cp-picks{background:#f8faee;border-color:#d6e4bb}
 .cp-picks h2{margin-top:0}
