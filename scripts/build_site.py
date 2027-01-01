@@ -1270,11 +1270,11 @@ def best_practice_article_page(article, articles, base):
 {speaker_html}
 {quick_links_html}
 </header>
+{lead_html}
 {stats_html}
 {thesis_html}
 {hero_figure_html}
 <nav class="bp-mobile-toc" id="toc" aria-label="本文目录"><p class="bp-rail-title">本文目录</p><ol>{toc_links_html}</ol></nav>
-{lead_html}
 {"".join(sections_html)}
 {transcript_html}
 <div class="bp-article-foot">{"".join(nav_links)}<a href="#">回到顶部 ↑</a></div>
