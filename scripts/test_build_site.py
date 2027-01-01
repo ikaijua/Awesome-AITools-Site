@@ -302,6 +302,12 @@ class BuiltSiteTests(unittest.TestCase):
                 self.assertIn(article['transcript'].get('id', 'full-transcript'), page.ids)
                 for chapter in article['transcript'].get('chapters', []):
                     self.assertIn(chapter['id'], page.ids)
+            if article.get('lead_note'):
+                raw_article = (self.output / f"zh/best-practices/{article['slug']}/index.html").read_text(encoding='utf-8')
+                pos_lead = raw_article.index('class="bp-lead"')
+                for marker in ('class="bp-stats"', 'class="bp-thesis"', 'class="bp-figure bp-hero-figure"', 'class="bp-section"'):
+                    if marker in raw_article:
+                        self.assertLess(pos_lead, raw_article.index(marker), f"{article['slug']}: bp-lead must appear before {marker}")
             schemas = [script for script in page.scripts if script.get('@type') == 'TechArticle']
             self.assertEqual(len(schemas), 1, article_url)
             self.assertEqual(schemas[0]['headline'], article['title'])
