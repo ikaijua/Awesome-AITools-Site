@@ -379,6 +379,50 @@ class BuiltSiteTests(unittest.TestCase):
         self.assertIn(f'<base href="{self.base}">', html)
         self.assertIn('noindex', html)
         self.assertIn('rel="icon"', html)
+
+    def test_english_pages_never_link_to_chinese_content(self):
+        data = json.loads((build_site.ROOT / 'site' / 'data.json').read_text(encoding='utf-8'))
+        zh_discs = set(re.findall(r'/discussions/(\d+)\b', json.dumps(data['zh'], ensure_ascii=False)))
+        en_discs = set(re.findall(r'/discussions/(\d+)\b', json.dumps(data['en'], ensure_ascii=False)))
+        zh_only_discs = (zh_discs - en_discs) | build_site.ZH_ONLY_DISCUSSIONS
+
+        # Explicit companion cross-reference intentionally labeled "Chinese companion guide"
+        explicit_companions = {
+            'en/coding-plan/index.html': {'981'},
+        }
+
+        for html_file in sorted((self.output / 'en').rglob('*.html')):
+            rel = html_file.relative_to(self.output).as_posix()
+            allowed_discs = explicit_companions.get(rel, set())
+            raw = html_file.read_text(encoding='utf-8')
+            # Strip explicit language switchers and hreflang metadata
+            cleaned = re.sub(r'<link\b[^>]*hreflang=[^>]*>', '', raw)
+            cleaned = re.sub(r'<a\b[^>]*id="language"[^>]*>.*?</a>', '', cleaned, flags=re.S)
+            cleaned = re.sub(r'<a\b[^>]*>中文[^<]*</a>', '', cleaned)
+            for href in re.findall(r'href="([^"]+)"', cleaned):
+                for token in build_site.EN_FORBIDDEN_URL_TOKENS:
+                    self.assertNotIn(token, href, f'{rel} links to Chinese target {href}')
+                m = re.search(r'/discussions/(\d+)\b', href)
+                if m and m.group(1) not in allowed_discs:
+                    self.assertNotIn(
+                        m.group(1),
+                        zh_only_discs,
+                        f'{rel} links to Chinese-only discussion #{m.group(1)} ({href})',
+                    )
+
+    def test_homepage_top_band_images_exist_and_are_eager(self):
+        for home_rel in ('index.html', 'en/index.html'):
+            home_file = self.output / home_rel
+            html = home_file.read_text(encoding='utf-8')
+            top_band = html.split('<section class="hero">')[0]
+            imgs = re.findall(r'<img\b[^>]*>', top_band)
+            self.assertGreaterEqual(len(imgs), 3, home_rel)
+            for tag in imgs:
+                self.assertNotIn('loading="lazy"', tag, f'Above-the-fold image should not lazy-load in {home_rel}: {tag}')
+                src_match = re.search(r'src="([^"]+)"', tag)
+                self.assertIsNotNone(src_match, tag)
+                target = (home_file.parent / src_match.group(1)).resolve()
+                self.assertTrue(target.is_file() and target.stat().st_size > 0, f'Missing/empty image {target}')
         sitemap = (self.output / 'sitemap.xml').read_text()
         self.assertNotIn('404', sitemap)
         self.assertNotIn('/404/', {u for u in self.pages if '404' in u})
@@ -459,6 +503,32 @@ class AnalyticsTagTests(unittest.TestCase):
         with mock.patch.dict("os.environ", {}, clear=True):
             self.assertEqual(build_site.resolve_cf_token({"cloudflareWebAnalyticsToken": "cfgtoken456"}), "cfgtoken456")
             self.assertEqual(build_site.resolve_cf_token({}), "")
+
+
+class BilingualGuardrailTests(unittest.TestCase):
+    def test_en_url_validator_rejects_chinese_targets(self):
+        bad_urls = [
+            "https://github.com/ikaijua/Awesome-AITools/discussions/1664",
+            "https://github.com/ikaijua/Awesome-AITools/discussions/1025",
+            "https://github.com/ikaijua/Awesome-AITools/discussions/2123",
+            "https://b23.tv/8VR80yb",
+            "/zh/best-practices/lauren-tan-agent-codebase-foundation/",
+            "https://github.com/ikaijua/Awesome-AITools/blob/main/README-CN.md",
+            "https://github.com/ikaijua/Awesome-AITools/blob/main/CONTRIBUTING-CN.md",
+        ]
+        for url in bad_urls:
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                build_site.validate_en_url(url)
+
+    def test_en_url_validator_allows_english_targets(self):
+        good_urls = [
+            "https://ai.engineer/code/2026/talks/lauren-tan",
+            "https://blog.eladgil.com/p/ai-10x-in-2027",
+            "https://github.com/ikaijua/Awesome-AITools/discussions/1093",
+            "/en/freebies/",
+        ]
+        for url in good_urls:
+            build_site.validate_en_url(url)
 
 
 if __name__ == '__main__':

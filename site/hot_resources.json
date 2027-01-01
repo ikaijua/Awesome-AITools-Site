@@ -1,0 +1,61 @@
+{
+  "zh": [
+    {
+      "id": "hotFreebies",
+      "label": "大模型免费额度「薅羊毛」指南：每天白嫖的 Token 到底在哪领？",
+      "route": "freebies"
+    },
+    {
+      "id": "hotCodingPlan",
+      "label": "编程套餐对比",
+      "route": "coding-plan"
+    },
+    {
+      "id": "hotSubs",
+      "label": "开通 ChatGPT/Claude 订阅经验",
+      "url": "https://github.com/ikaijua/Awesome-AITools/discussions/1025"
+    },
+    {
+      "id": "hotEladGil",
+      "label": "Elad Gil 长文：AI 10X acceleration in 2027",
+      "url": "https://github.com/ikaijua/Awesome-AITools/discussions/2123"
+    },
+    {
+      "id": "hotWeekly",
+      "label": "AI 周刊：精选每周全球 AI 重磅动态",
+      "route": "latest-weekly"
+    },
+    {
+      "id": "hotLaurenTan",
+      "label": "最佳实践：把代码库浇成 Agent 撞不过去的地基（Lauren Tan 深度演讲）",
+      "path": "zh/best-practices/lauren-tan-agent-codebase-foundation/"
+    }
+  ],
+  "en": [
+    {
+      "id": "hotFreebies",
+      "label": "Free-tier guide: where to claim free LLM tokens every day",
+      "route": "freebies"
+    },
+    {
+      "id": "hotCodingPlan",
+      "label": "Coding Plan pricing & quota comparison",
+      "route": "coding-plan"
+    },
+    {
+      "id": "hotEladGil",
+      "label": "Elad Gil: AI 10X in 2027",
+      "url": "https://blog.eladgil.com/p/ai-10x-in-2027"
+    },
+    {
+      "id": "hotWeekly",
+      "label": "AI Weekly News on GitHub Discussions",
+      "route": "latest-weekly"
+    },
+    {
+      "id": "hotLaurenTan",
+      "label": "Best Practices: Lauren Tan on Agent-Ready Codebases",
+      "url": "https://ai.engineer/code/2026/talks/lauren-tan"
+    }
+  ]
+}

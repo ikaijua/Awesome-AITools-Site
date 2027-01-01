@@ -141,11 +141,72 @@ def link_label(label, lang):
     return ("官网" if lang == "zh" else "Website") if label.strip().upper() == "URL" else label
 
 
+EN_BEST_PRACTICES_URL = "https://ai.engineer/code/2026/talks/lauren-tan"
+ZH_ONLY_DISCUSSIONS = {"1025", "1664", "2123"}
+EN_FORBIDDEN_URL_TOKENS = ("/zh/", "README-CN", "CONTRIBUTING-CN", "b23.tv")
+
+
 @lru_cache(maxsize=1)
 def site_context():
     practices = load_best_practices()
-    external = practices[0]["source_url"] if practices and practices[0].get("source_url") else f"{REPO}/discussions"
-    return bool(load_weekly_issues()), bool(practices), external
+    return bool(load_weekly_issues()), bool(practices), EN_BEST_PRACTICES_URL
+
+
+def load_hot_resources():
+    path = ROOT / "site" / "hot_resources.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    for lang in ("zh", "en"):
+        if not isinstance(config.get(lang), list) or not config[lang]:
+            raise ValueError(f"hot_resources.json must define a non-empty list for '{lang}'")
+    return config
+
+
+def validate_en_url(url, context="en"):
+    for token in EN_FORBIDDEN_URL_TOKENS:
+        if token in url:
+            raise ValueError(f"Chinese link token {token!r} forbidden in {context}: {url}")
+    m = re.search(r"/discussions/(\d+)\b", url)
+    if m and m.group(1) in ZH_ONLY_DISCUSSIONS:
+        raise ValueError(f"Chinese-only discussion #{m.group(1)} forbidden in {context}: {url}")
+
+
+def render_hot_resources(lang, current, issues, hot_resources):
+    zh = lang == "zh"
+    anchors = []
+    for item in hot_resources[lang]:
+        item_id = item["id"]
+        label = item["label"]
+        route = item.get("route")
+        if route == "freebies":
+            href = relative(FREEBIES_PATHS[lang], current)
+            anchors.append(f'<a class="internal" href="{escape(href)}" id="{escape(item_id)}">{escape(label)}</a>')
+        elif route == "coding-plan":
+            href = relative(CODING_PLAN_PATHS[lang], current)
+            anchors.append(f'<a class="internal" href="{escape(href)}" id="{escape(item_id)}">{escape(label)}</a>')
+        elif route == "latest-weekly":
+            if zh and issues:
+                latest = issues[0]
+                latest_path = f"{WEEKLY_INDEX}{latest['slug']}/"
+                weekly_label = f"AI 周刊 · {latest['period']}"
+                anchors.append(f'<a class="internal" href="{escape(relative(latest_path, current))}" id="{escape(item_id)}">{escape(weekly_label)}</a>')
+            else:
+                news_label = "AI news" if zh else "ai-news-en"
+                news_query = quote('is:open label:"' + news_label + '"')
+                news_url = f"{REPO}/discussions?discussions_q={news_query}"
+                anchors.append(f'<a href="{escape(news_url)}" target="_blank" rel="noopener" id="{escape(item_id)}">{escape(label)}</a>')
+        elif item.get("path"):
+            target_path = item["path"]
+            if not zh:
+                validate_en_url("/" + target_path.lstrip("/"), f"hot_resources.en[{item_id}]")
+            anchors.append(f'<a class="internal" href="{escape(relative(target_path, current))}" id="{escape(item_id)}">{escape(label)}</a>')
+        elif item.get("url"):
+            url = item["url"]
+            if not zh:
+                validate_en_url(url, f"hot_resources.en[{item_id}]")
+            anchors.append(f'<a href="{escape(url)}" target="_blank" rel="noopener" id="{escape(item_id)}">{escape(label)}</a>')
+        else:
+            raise ValueError(f"Hot resource {item_id!r} must specify route, path, or url")
+    return "".join(anchors)
 
 
 def site_nav(lang, path, active="", language_href="", has_weekly=None, has_practices=None, practices_external=None):
@@ -410,13 +471,15 @@ def load_best_practices():
     return articles
 
 
-def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), practices=()):
+def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), practices=(), hot_resources=None):
     zh = lang == "zh"
     index = 0 if zh else 1
     current = HOMES[lang]
     title = "Awesome AI Tools｜AI 工具导航与开源项目精选" if zh else "Awesome AI Tools | Curated AI Tools & Open Source Projects"
     description = (f"探索 {len(data[lang])} 个社区收录的 AI 工具与开源项目，涵盖 AI 助手、编程、图像、视频和语音。按分类、用途与费用查找工具，查看官网和详细介绍。" if zh else f"Explore {len(data[lang])} community-curated AI tools and open-source projects for chat, coding, images, video, and audio. Browse categories, pricing, official sites, and guides.")
-    practices_external_url = practices[0]["source_url"] if practices and practices[0].get("source_url") else f"{REPO}/discussions"
+    practices_external_url = EN_BEST_PRACTICES_URL
+    if hot_resources is None:
+        hot_resources = load_hot_resources()
     other = "en" if zh else "zh"
     page = template.replace('lang="zh-CN"', f'lang="{LANG_CODES[lang]}"', 1)
     page = page.replace('<body>', f'<body data-compare-lang="{lang}" data-compare-href="{relative(COMPARE_PATHS[lang], current)}">', 1)
@@ -450,83 +513,7 @@ def homepage(data, labels, routes, lang, base, template, tool_links, issues=(), 
         page = replace_content(page, "favoritesOnly", "♡ Saved tools")
         for key, value in {"all": "All pricing", "free": "Free", "mixed": "Free / Paid", "paid": "Paid", "unknown": "Unspecified"}.items():
             page = re.sub(rf'(<button\b[^>]*\bdata-filter="{key}"[^>]*>)[^<]*', lambda m: m[1] + value, page)
-    if zh and issues:
-        latest_path = f"{WEEKLY_INDEX}{issues[0]['slug']}/"
-        page, n = re.subn(
-            r'<a\b[^>]*\bid="hotWeekly"[^>]*>.*?</a>',
-            f'<a class="internal" href="{relative(latest_path, current)}" id="hotWeekly">{escape(labels["hotWeekly"][index])}</a>',
-            page,
-            count=1,
-        )
-        if n != 1:
-            raise ValueError("Expected one anchor #hotWeekly")
-    else:
-        news_label = "AI news" if zh else "ai-news-en"
-        news_query = quote('is:open label:"' + news_label + '"')
-        news_url = f"{REPO}/discussions?discussions_q={news_query}"
-        page, n = re.subn(
-            r'<a\b[^>]*\bid="hotWeekly"[^>]*>.*?</a>',
-            f'<a href="{escape(news_url)}" target="_blank" rel="noopener" id="hotWeekly">{escape(labels["hotWeekly"][index])}</a>',
-            page,
-            count=1,
-        )
-        if n != 1:
-            raise ValueError("Expected one anchor #hotWeekly")
-    if 'id="hotBestPractices"' in page:
-        if zh and practices:
-            latest_practice_path = f"{BEST_PRACTICES_INDEX}{practices[0]['slug']}/"
-            page, n = re.subn(
-                r'<a\b[^>]*\bid="hotBestPractices"[^>]*>.*?</a>',
-                f'<a class="internal" href="{relative(latest_practice_path, current)}" id="hotBestPractices">{escape(labels["hotBestPractices"][index])}</a>',
-                page,
-                count=1,
-            )
-            if n != 1:
-                raise ValueError("Expected one anchor #hotBestPractices")
-        else:
-            page, n = re.subn(
-                r'<a\b[^>]*\bid="hotBestPractices"[^>]*>.*?</a>',
-                f'<a href="{escape(practices_external_url)}" target="_blank" rel="noopener" id="hotBestPractices">{escape(labels["hotBestPractices"][index])}</a>',
-                page,
-                count=1,
-            )
-            if n != 1:
-                raise ValueError("Expected one anchor #hotBestPractices")
-    if 'id="hotLaurenTan"' in page:
-        lauren_path = f"{BEST_PRACTICES_INDEX}lauren-tan-agent-codebase-foundation/"
-        lauren_en_url = f"{REPO}/discussions/1664"
-        if zh:
-            page, n = re.subn(
-                r'<a\b[^>]*\bid="hotLaurenTan"[^>]*>.*?</a>',
-                f'<a class="internal" href="{relative(lauren_path, current)}" id="hotLaurenTan">{escape(labels["hotLaurenTan"][index])}</a>',
-                page,
-                count=1,
-            )
-        else:
-            page, n = re.subn(
-                r'<a\b[^>]*\bid="hotLaurenTan"[^>]*>.*?</a>',
-                f'<a href="{escape(lauren_en_url)}" target="_blank" rel="noopener" id="hotLaurenTan">{escape(labels["hotLaurenTan"][index])}</a>',
-                page,
-                count=1,
-            )
-        if n != 1:
-            raise ValueError("Expected one anchor #hotLaurenTan")
-    page, hot_count = re.subn(
-        r'<a\b[^>]*\bid="hotFreebies"[^>]*>.*?</a>',
-        f'<a class="internal" href="{relative(FREEBIES_PATHS[lang], current)}" id="hotFreebies">{escape(labels["hotFreebies"][index])}</a>',
-        page,
-        count=1,
-    )
-    if hot_count != 1:
-        raise ValueError(f"Expected one anchor #hotFreebies, got {hot_count}")
-    page, cp_count = re.subn(
-        r'<a\b[^>]*\bid="hotCodingPlan"[^>]*>.*?</a>',
-        f'<a class="internal" href="{relative(CODING_PLAN_PATHS[lang], current)}" id="hotCodingPlan">{escape(labels["hotCodingPlan"][index])}</a>',
-        page,
-        count=1,
-    )
-    if cp_count != 1:
-        raise ValueError(f"Expected one anchor #hotCodingPlan, got {cp_count}")
+    page = replace_content(page, "hotLinks", render_hot_resources(lang, current, issues, hot_resources))
     page = page.replace('CONTRIBUTING-CN.md' if not zh else 'CONTRIBUTING.md', 'CONTRIBUTING.md' if not zh else 'CONTRIBUTING-CN.md')
     page = page.replace('style.css?v=template', f'style.css?v={asset_version()}').replace('app.js?v=template', f'app.js?v={asset_version()}').replace('compare.js?v=template', f'compare.js?v={asset_version()}')
     prefix = relative("", current)
@@ -1781,7 +1768,7 @@ def build(output, base):
         shutil.rmtree(output)
     output.mkdir(parents=True)
     for entry in source.iterdir():
-        if entry.name in {"index.html", "labels.json", "tool_pages.json", "tool_details.json", "pelicans.json", "pelican_sources.json", "weekly", "best-practices", "freebies", "coding-plan"}:
+        if entry.name in {"index.html", "labels.json", "hot_resources.json", "tool_pages.json", "tool_details.json", "pelicans.json", "pelican_sources.json", "weekly", "best-practices", "freebies", "coding-plan"}:
             continue
         if entry.is_dir():
             shutil.copytree(entry, output / entry.name)
@@ -1791,18 +1778,7 @@ def build(output, base):
     labels = json.loads((source / "labels.json").read_text(encoding="utf-8"))
     issues = load_weekly_issues()
     practices = load_best_practices()
-    if issues:
-        latest = issues[0]
-        labels["hotWeekly"] = [
-            f"AI 周刊 · {latest['period']}",
-            labels.get("hotWeekly", ["AI 周刊", "AI Weekly News on GitHub Discussions"])[1],
-        ]
-    if practices and "hotBestPractices" in labels:
-        latest_practice = practices[0]
-        labels["hotBestPractices"] = [
-            f"最佳实践：{shorten(latest_practice.get('short_title', latest_practice['title']), 24)}",
-            labels.get("hotBestPractices", ["最佳实践", "Best Practices on GitHub Discussions"])[1],
-        ]
+    hot_resources = load_hot_resources()
     labels["dataNote"] = [f"内容来自项目 README · 收录快照：{data['meta']['updatedAt'].replace('-', '.')} · 功能与费用请以工具官网为准", f"Source: project README · Snapshot: {data['meta']['updatedAt']} · Check official sites for current features and pricing"]
     routes = category_routes(data)
     slug_routes, slug_names, name_routes, whitelist_slugs = tool_routes(data)
@@ -1814,7 +1790,7 @@ def build(output, base):
     page_lastmods = {}
     snapshot = data["meta"]["updatedAt"]
     for lang, path in HOMES.items():
-        pages[path] = homepage(data, labels, routes, lang, base, template, name_routes[lang], issues=issues, practices=practices)
+        pages[path] = homepage(data, labels, routes, lang, base, template, name_routes[lang], issues=issues, practices=practices, hot_resources=hot_resources)
         page_lastmods[path] = snapshot
     for lang, group in routes.items():
         for name, path in group.items():

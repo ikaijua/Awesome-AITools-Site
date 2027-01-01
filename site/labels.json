@@ -87,30 +87,6 @@
     "热门资源",
     "Popular resources"
   ],
-  "hotWeekly": [
-    "AI 周刊：精选每周全球 AI 重磅动态",
-    "AI Weekly News on GitHub Discussions"
-  ],
-  "hotLaurenTan": [
-    "最佳实践：把代码库浇成 Agent 撞不过去的地基（Lauren Tan 深度演讲）",
-    "Best Practices: Lauren Tan on Agent-Ready Codebases (Discussion #1664)"
-  ],
-  "hotEladGil": [
-    "Elad Gil 长文：AI 10X acceleration in 2027",
-    "Elad Gil: 'AI 10X acceleration in 2027' deep dive"
-  ],
-  "hotFreebies": [
-    "大模型免费额度「薅羊毛」指南：每天白嫖的 Token 到底在哪领？",
-    "Free-tier guide: where to claim free LLM tokens every day"
-  ],
-  "hotCodingPlan": [
-    "编程套餐对比",
-    "Coding Plan pricing & quota comparison"
-  ],
-  "hotSubs": [
-    "开通 ChatGPT/Claude 订阅经验",
-    "Tips on getting ChatGPT/Claude subscriptions"
-  ],
   "kasaroDescription": [
     "<a href=\"https://kasaro.com/zh-hans/?ref=ikaijua\" target=\"_blank\" rel=\"noopener\"><b>Kasaro</b></a>：为 AI Agent 和公开网页数据采集提供住宅代理，每 GB 0.30 美元，按量付费，已购买的额度不过期，覆盖 150 多个国家，支持 HTTP、HTTPS 和 SOCKS5。通过<a href=\"https://kasaro.com/?ref=ikaijua\" target=\"_blank\" rel=\"noopener\">此链接</a>注册可得 10 GB，30 天内有效。（推广链接，购买后本项目可获得佣金）",
     "<a href=\"https://kasaro.com/?ref=ikaijua\" target=\"_blank\" rel=\"noopener\"><b>Kasaro</b></a> provides residential proxies for AI agents and public web data collection at $0.30 per GB, with pay-as-you-go pricing and purchased credits that never expire. Covers 150+ countries and supports HTTP, HTTPS, and SOCKS5. Register through <a href=\"https://kasaro.com/?ref=ikaijua\" target=\"_blank\" rel=\"noopener\">this link</a> to receive 10 GB, valid for 30 days. (Affiliate link: this project may earn a commission if you make a purchase.)"
