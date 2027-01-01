@@ -172,7 +172,7 @@ def _mix(base, tint, ratio):
 
 def build(dist, base_url, only=None):
     data = json.loads((build_site.ROOT / "site" / "data.json").read_text(encoding="utf-8"))
-    pages = json.loads((build_site.ROOT / "site" / "tool_pages.json").read_text(encoding="utf-8"))
+    pages, _ = build_site.curated_tools(data)
     routes = build_site.category_routes(data)
     known = {lang: {row[i]: row[0] for row in build_site.CATEGORIES if row[i]} for i, lang in ((1, "zh"), (2, "en"))}
 

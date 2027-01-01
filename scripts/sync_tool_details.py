@@ -17,6 +17,8 @@ import time
 import urllib.error
 import urllib.request
 
+import build_site
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT_PATH = ROOT / "site" / "tool_details.json"
 API = "https://api.github.com/repos/ikaijua/Awesome-AITools/discussions"
@@ -229,7 +231,7 @@ def main():
     for f in cache.glob("comments-*.json"):
         comments_by_num[int(f.stem.split("-")[1])] = json.loads(f.read_text(encoding="utf-8"))
 
-    spec = json.loads((ROOT / "site" / "tool_pages.json").read_text(encoding="utf-8"))
+    spec, _ = build_site.curated_tools(data)
     wl_zh = {v["zh"] for v in spec.values()}
     wanted = {}
     for lang in ("zh", "en"):

@@ -78,17 +78,30 @@ class BuiltSiteTests(unittest.TestCase):
         cls.output = Path(cls.temp.name) / 'dist'
         cls.base = 'https://example.github.io/Awesome-AITools-Site/'
         cls.summary = build_site.build(cls.output, cls.base)
+        cls.data = json.loads((build_site.ROOT / 'site/data.json').read_text())
+        _, redirects = build_site.curated_tools(cls.data)
         cls.pages = {}
         # Google ownership-verification HTML files are assets, not indexed pages.
         for path in cls.output.rglob('index.html'):
             relative = path.relative_to(cls.output).as_posix()
             url = cls.base + relative.removesuffix('index.html')
+            if relative.removesuffix('index.html') in redirects:
+                continue
             cls.pages[url] = Page(path.read_text())
-        cls.data = json.loads((build_site.ROOT / 'site/data.json').read_text())
 
     @classmethod
     def tearDownClass(cls):
         cls.temp.cleanup()
+
+    def test_redirects_resolve_directly_to_canonical_tool_pages(self):
+        _, redirects = build_site.curated_tools(self.data)
+        sitemap = (self.output / 'sitemap.xml').read_text()
+        for path, target in redirects.items():
+            html = (self.output / path / 'index.html').read_text()
+            self.assertIn(self.base + target, self.pages)
+            self.assertIn(f'http-equiv="refresh" content="0;url={self.base}{target}"', html)
+            self.assertIn(f'rel="canonical" href="{self.base}{target}"', html)
+            self.assertNotIn(self.base + path, sitemap)
 
     def test_every_tool_is_readable_without_javascript(self):
         for lang in ('zh', 'en'):
@@ -223,7 +236,7 @@ class BuiltSiteTests(unittest.TestCase):
             self.assertTrue(lists[0]['itemListElement'])
 
     def test_allowlisted_tools_get_pages_with_application_schema(self):
-        spec = json.loads((build_site.ROOT / 'site/tool_pages.json').read_text())
+        spec, _ = build_site.curated_tools(self.data)
         data_names = {lang: {tool['name'] for tool in self.data[lang]} for lang in ('zh', 'en')}
         expected = 0
         for slug, entry in spec.items():
@@ -446,7 +459,7 @@ class BuiltSiteTests(unittest.TestCase):
             expected = len({t['name'] for t in self.data[lang]})
             tool_urls = [u for u in self.pages if f'/{lang}/tools/' in u]
             self.assertEqual(len(tool_urls), expected, lang)
-        spec = json.loads((build_site.ROOT / 'site/tool_pages.json').read_text())
+        spec, _ = build_site.curated_tools(self.data)
         wl_zh = {v['zh'] for v in spec.values()}
         non_wl = next(t for t in self.data['zh'] if t['name'] not in wl_zh)
         cat_path = build_site.category_routes(self.data)['zh'][non_wl['category']]

@@ -114,6 +114,12 @@ def parse_readme(text, filename):
             raise ValueError(f"Expected 3 or 4 cells: {filename}:{line_number}")
         name, name_links = plain(cells[0])
         description, description_links = plain(cells[1])
+        # Combined products can end with two identically labelled discussions.
+        # Keep both destinations below but omit the dangling labels from search text.
+        if len(description_links) >= 2:
+            label = description_links[-1]["label"]
+            if label in ("更多介绍", "More Info") and description_links[-2]["label"] == label:
+                description = description.removesuffix(f" {label} {label}")
         _, primary_links = plain(cells[2])
         fee, _ = plain(cells[3])
         more, links, seen = "", [], set()

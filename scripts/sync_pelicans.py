@@ -20,6 +20,8 @@ from urllib.parse import urlsplit
 import urllib.request
 import xml.etree.ElementTree as ET
 
+import build_site
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "site" / "pelican_sources.json"
 DATA_PATH = ROOT / "site" / "pelicans.json"
@@ -171,6 +173,7 @@ def find_gallery_cell(cells, model, effort=None):
 def sync(sources=None):
     manifest = sources or json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     data = json.loads((ROOT / "site" / "data.json").read_text(encoding="utf-8"))
+    aliases = build_site.combined_names(data)
     valid_names = {lang: {t["name"] for t in data[lang]} for lang in ("zh", "en")}
 
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
@@ -239,6 +242,7 @@ def sync(sources=None):
         }
         for lang in ("zh", "en"):
             for tname in entry.get("tools", {}).get(lang, []):
+                tname = aliases[lang].get(tname, tname)
                 if tname not in valid_names[lang]:
                     raise ValueError(f"Tool {tname!r} ({lang}) in specimen {sid} not found in data.json")
                 lst = tool_map[lang].setdefault(tname, [])
