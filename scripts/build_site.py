@@ -1265,12 +1265,12 @@ def best_practice_article_page(article, articles, base):
 <nav class="breadcrumbs" aria-label="当前位置"><a href="{home}">工具目录</a><span aria-hidden="true"> / </span><a href="{index_href}">最佳实践</a><span aria-hidden="true"> / </span><span aria-current="page">{escape(short_title)}</span></nav>
 <div class="bp-card-top" style="margin-top:18px"><span class="bp-badge">{escape(article.get("category", "最佳实践"))}</span><div class="bp-tags">{tags_html}</div></div>
 <h1>{escape(article["title"])}</h1>
-<p class="bp-article-sub">{escape(article.get("subtitle", ""))}</p>
 <div class="bp-article-meta"><span>收录日期：{escape(article["date"])}</span>{f'<span>{escape(article["read_time"])}</span>' if article.get("read_time") else ''}</div>
+{lead_html}
+<p class="bp-article-sub">{escape(article.get("subtitle", ""))}</p>
 {speaker_html}
 {quick_links_html}
 </header>
-{lead_html}
 {stats_html}
 {thesis_html}
 {hero_figure_html}
