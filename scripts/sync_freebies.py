@@ -137,7 +137,11 @@ def parse_discussion(number, body, comments, lang):
         if line.strip().startswith("# "):
             continue
         intro_lines.append(line)
-    intro = [b for b in parse_markdown_blocks("\n".join(intro_lines)) if b["type"] in {"p", "quote"}]
+    self_web_url = f"ikaijua.github.io/Awesome-AITools-Site/{lang}/freebies/"
+    intro = [
+        b for b in parse_markdown_blocks("\n".join(intro_lines))
+        if b["type"] in {"p", "quote"} and self_web_url not in b.get("text", "")
+    ]
 
     sections = []
     ordered = sorted(comments, key=lambda c: c.get("databaseId") or 0)

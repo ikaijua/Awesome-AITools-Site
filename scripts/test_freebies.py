@@ -136,6 +136,20 @@ class FreebiesPageTests(unittest.TestCase):
         self.assertIn(self.base + "zh/freebies/", llms)
         self.assertIn(self.base + "en/freebies/", llms)
 
+    def test_freebies_pages_strip_self_referential_web_banners(self):
+        zh_html = (self.output / "zh/freebies/index.html").read_text(encoding="utf-8")
+        en_html = (self.output / "en/freebies/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("网页版更好逛", zh_html)
+        self.assertNotIn("Prefer a cleaner web view?", en_html)
+        parsed = sync_freebies.parse_discussion(
+            1616,
+            "# Title\n\n> 正常说明\n\n> 网页版更好逛：[清单](https://ikaijua.github.io/Awesome-AITools-Site/zh/freebies/)\n\n## 一、目录",
+            [{"databaseId": 1, "body": "## 一、最新羊毛\n\n正文内容"}],
+            "zh",
+        )
+        self.assertEqual(len(parsed["intro"]), 1)
+        self.assertNotIn("zh/freebies/", parsed["intro"][0]["text"])
+
 
 if __name__ == "__main__":
     unittest.main()
