@@ -6,6 +6,15 @@ class ParseReadmeTests(unittest.TestCase):
     def parse(self, row):
         return parse_readme("### Tools\n| Name | Description | Links | Fees |\n| --- | --- | --- | --- |\n" + row, "README.md")[0]
 
+    def test_two_discussions_keep_both_links_without_duplicate_labels(self):
+        base = 'https://github.com/ikaijua/Awesome-AITools/discussions/'
+        for label in ('More Info', '更多介绍'):
+            row = f'| Example | Text. [{label}]({base}1) [{label}]({base}2) | [Site](https://example.org) | Free |'
+            tool = self.parse(row)
+            self.assertEqual(tool['description'], 'Text.')
+            self.assertEqual(tool['more'], base + '1')
+            self.assertEqual(tool['links'][-1]['url'], base + '2')
+
     def test_links_and_markers_are_preserved_without_badge_images(self):
         tool = self.parse('| **Example** | 🌟 **Does work**<br>[Intro](https://github.com/ikaijua/Awesome-AITools/discussions/1) [Guide](https://example.org/guide) | [GitHub](https://github.com/example/tool) ![Stars](https://img.shields.io/github/stars/example/tool) | Free/Paid |')
         self.assertEqual(tool["name"], "Example")

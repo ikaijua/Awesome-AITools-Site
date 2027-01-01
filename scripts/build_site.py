@@ -596,6 +596,63 @@ def category_page(data, routes, lang, name, path, base, tool_links):
 {site_footer(lang, path)}<script src="{assets}compare.js?v={asset_version()}" defer></script></body></html>'''
 
 
+def combined_tools(data):
+    """Recognize only the documented bilingual upstream merges, never a partial match."""
+    names = {lang: {tool["name"] for tool in data[lang]} for lang in HOMES}
+    for slug, combined, old_slug in (
+        ("chatgpt", "ChatGPT / Codex", "codex"),
+        ("claude", "Claude / Claude Code", "claude-code"),
+        ("gemini", "Gemini / Antigravity", "antigravity"),
+        ("yuanbao", "WorkBuddy / 腾讯元宝", "workbuddy"),
+    ):
+        current = {"zh": combined, "en": combined.replace("腾讯元宝", "Tencent Yuanbao")}
+        if not all(current[lang] in names[lang] for lang in HOMES):
+            continue
+        if any(set(current[lang].split(" / ")) & names[lang] for lang in HOMES):
+            continue
+        yield slug, current, old_slug
+
+
+def combined_names(data):
+    aliases = {lang: {} for lang in HOMES}
+    for _, current, _ in combined_tools(data):
+        for lang, name in current.items():
+            for part in name.split(" / "):
+                aliases[lang][part] = name
+    return aliases
+
+
+def curated_tools(data):
+    spec = json.loads(TOOL_PAGES_FILE.read_text(encoding="utf-8"))
+    redirects = {}
+    for slug, current, old_slug in combined_tools(data):
+        spec[slug] = current
+        spec.pop(old_slug, None)
+        for lang in HOMES:
+            old = old_slug
+            # These two English URLs previously used generated slugs.
+            if lang == "en" and slug == "yuanbao":
+                old = "workbuddy-19b632"
+                redirects["en/tools/tencent-yuanbao/"] = "en/tools/yuanbao/"
+            redirects[f"{lang}/tools/{old}/"] = f"{lang}/tools/{slug}/"
+    return spec, redirects
+
+
+def write_tool_redirects(output, data, base):
+    """Preserve bookmarks without listing duplicate entries in the sitemap."""
+    _, redirects = curated_tools(data)
+    for path, target in redirects.items():
+        link = escape(base + target, quote=True)
+        page = output / path / "index.html"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        # A newly assigned route must never be overwritten by an old alias.
+        with page.open("x", encoding="utf-8") as f:
+            f.write('<!doctype html><meta charset="utf-8"><title>Awesome AI Tools</title>'
+                    f'<link rel="canonical" href="{link}">'
+                    f'<meta http-equiv="refresh" content="0;url={link}">'
+                    f'<a href="{link}">Awesome AI Tools</a>')
+
+
 def tool_routes(data):
     """Generate detail-page routes for every unique tool name in each language.
 
@@ -603,7 +660,7 @@ def tool_routes(data):
     entries get deterministic slugs and are marked noindex,follow (excluded from
     sitemap.xml) so near-duplicate template pages do not dilute search quality.
     """
-    spec = json.loads(TOOL_PAGES_FILE.read_text(encoding="utf-8"))
+    spec, _ = curated_tools(data)
     names = {lang: {tool["name"] for tool in data[lang]} for lang in HOMES}
     slug_routes, slug_names = {}, {}
     name_routes = {lang: {} for lang in HOMES}
@@ -1630,13 +1687,19 @@ def load_pelicans(data):
             if val and urlsplit(val).netloc not in {"simonwillison.net", "static.simonwillison.net"}:
                 raise ValueError(f"Unexpected pelican source URL for {sid}: {val}")
     names = {lang: {t["name"] for t in data[lang]} for lang in HOMES}
+    aliases = combined_names(data)
     for lang in ("zh", "en"):
+        tools = {}
         for tname, ids in doc.get("tools", {}).get(lang, {}).items():
+            tname = aliases[lang].get(tname, tname)
             if tname not in names[lang]:
                 raise ValueError(f"Pelican mapping tool not in {lang} catalog: {tname}")
             for i in ids:
                 if i not in specs:
                     raise ValueError(f"Unknown pelican specimen id {i} for {tname}")
+                if i not in tools.setdefault(tname, []):
+                    tools[tname].append(i)
+        doc.setdefault("tools", {})[lang] = tools
     return doc
 
 
@@ -1871,6 +1934,7 @@ def build(output, base):
         destination = output / path / "index.html"
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(inject_analytics(body, cf_analytics_tag), encoding="utf-8")
+    write_tool_redirects(output, data, base)
     ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     sitemap = ET.Element(ns + "urlset")
