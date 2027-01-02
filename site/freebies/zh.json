@@ -257,8 +257,8 @@
               "[微信小程序云开发（腾讯）](https://docs.cloudbase.net/ai/ai-inspire-plan)",
               "—",
               "—",
-              "10 亿 Token + 10 万张生图额度",
-              "到 12 月 31 日 · 资源包自申请成功起 6 个月有效 · 12-24 起仅限小程序基础库、小程序调用的云函数/云托管、云开发控制台抵扣赠额（其他来源改扣套餐额度） · 生文含 hy4-flash / hy4 / DeepSeek V4.1 Flash；生图改用 hy-image-v3.5-preview"
+              "三期：10 亿 Token + 10 万张生图；计划页可另领 14 亿视频 Token（pixverse-video-v7）",
+              "到 2027 年 6 月 30 日 · 资源包自申请成功起 6 个月有效 · 仅限小程序基础库、小程序调用的云函数/云托管、云开发控制台抵扣（其他来源可能扣套餐额度） · 生文单次输入超 5 万 Token 会暂停使用 · 每账号限参加一次（已参加过前两期的不能重复报名） · 生文 hy4 / hy4-flash / deepseek-v4.1-flash-1214；生图 hy-image-v3.5-preview"
             ],
             [
               "[阿里云（在读学生）（阿里云）](https://help.aliyun.com/zh/model-studio/introduction-to-yungongkaiwu)",
@@ -271,8 +271,8 @@
               "[阿里云百炼 新用户（阿里云）](https://help.aliyun.com/zh/model-studio/new-free-quota)",
               "—",
               "—",
-              "北京地域部分模型各送 100 万 Token（≈¥0.6 起）",
-              "新用户 · 要实名 · 需通用 API Key · 用完自动转付费"
+              "北京地域部分模型各送 100 万 Token（≈¥0.6 起）；另送语音转写/实时对话各 10 小时、语音合成 1 万字符",
+              "新用户 · 要实名 · 有效期 90 天 · 需通用 API Key · 用完自动转付费（可开启免费额度用完即停） · 部分新后缀型号不含"
             ],
             [
               "[火山方舟 新用户（字节跳动）](https://www.volcengine.com/product/ark)",
@@ -282,20 +282,6 @@
               "新用户"
             ],
             [
-              "[TokenHub 新用户（腾讯云）](https://cloud.tencent.com/document/product/1823/130053)",
-              "—",
-              "—",
-              "语言与多模态理解模型各送 100 万 Token",
-              "新用户 · 要实名 · 到 12-31"
-            ],
-            [
-              "[超算互联网 新用户（国家超算中心）](https://www.scnet.cn/home/subject/double11/index.html)",
-              "—",
-              "—",
-              "1 亿 Token（首期默认 GLM-5.3-Flash，到账后 30 天有效）",
-              "新用户 · 每日限量 · 到 2026-12-31 23:59"
-            ],
-            [
               "[DeepSeek Harness（深度求索）](https://www.deepseek.com/)",
               "—",
               "—",
@@ -303,11 +289,11 @@
               "新人"
             ],
             [
-              "[硅基流动（硅基流动）](https://cloud.siliconflow.cn/)",
+              "[硅基流动（硅基流动）](https://www.siliconflow.cn/pricing)",
               "—",
               "—",
-              "实名认证 16 元代金券；长期免费模型（OCR / 语音 / 向量 / 生图）",
-              "要实名 · 到 12 月 31 日（代金券）"
+              "长期免费模型（OCR / 语音 / 向量 / 生图）",
+              "要实名 · 按模型限速"
             ],
             [
               "[StepAudio 3 四款预览模型（阶跃星辰）](https://platform.stepfun.com/)",
@@ -356,14 +342,14 @@
           "type": "ul",
           "items": [
             "DeepSeek V4.1 Flash 1214 免费版、Hy4.1 flash、MiMo-V2.6-Flash",
-            "Muse Ember 1.1、Tidepool Alpha、Flint 1.1",
+            "Muse Ember 1.1、Crux-Alpha、Flint 1.1",
             "隐藏模型 Big Pickle、Iceman、Jev 1.13",
             "Nemotron 3.5 Lightning / Super VL"
           ]
         },
         {
           "type": "p",
-          "text": "官网说这些是团队在收集反馈，清单随时会变——今天免费不保证明天还在，别当成永久福利（近期 SubQ Savant 1.4 移出免费清单、Hy4 flash 升级为 Hy4.1 flash；Beam、Inkling 2 Small、LongCat 2.5、Seaglass Alpha 仍不在免费清单）。"
+          "text": "官网说这些是团队在收集反馈，清单随时会变——今天免费不保证明天还在，别当成永久福利（近期 Crux-Alpha 加入免费清单、Tidepool Alpha 移出；Beam、Inkling 2 Small、LongCat 2.5、Seaglass Alpha 仍不在免费清单）。"
         },
         {
           "type": "subhead",
@@ -373,8 +359,8 @@
           "type": "ul",
           "items": [
             "**只能在 OpenCode 里用**：Claude Code、Codex 等其它工具调不到这些免费模型。",
-            "**使用限制与测试说明**：Muse Ember 1.1 仅限部分地区可用；两款 Nemotron 3.5 仅供测试，勿提交个人或机密数据。",
-            "**数据训练与留存**：Tidepool Alpha、Iceman、Big Pickle 和 Flint 1.1 会留存数据用于改进模型（Flint 1.1 留存 30 天）；Muse Ember 1.1 留存 30 天、不用于训练；Jev 1.13 的数据策略请先查官网隐私表。 传敏感代码前先看隐私表。Hy4.1 flash 和 DeepSeek V4.1 Flash 免费版标注为供应商不留存数据、也不用于训练。"
+            "**使用限制与测试说明**：Muse Ember 1.1 仅限部分地区可用；Crux-Alpha 与两款 Nemotron 3.5 仅供测试，勿提交个人或机密数据。Crux-Alpha 托管在美欧以外、美国不可用。",
+            "**数据训练与留存**：Crux-Alpha、Iceman、Big Pickle 和 Flint 1.1 会留存数据用于改进模型（Flint 1.1 留存 30 天）；Muse Ember 1.1 留存 30 天、不用于训练；Jev 1.13 的数据策略请先查官网隐私表。 传敏感代码前先看隐私表。Hy4.1 flash 和 DeepSeek V4.1 Flash 免费版标注为供应商不留存数据、也不用于训练。"
           ]
         },
         {

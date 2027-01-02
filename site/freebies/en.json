@@ -213,7 +213,7 @@
           "type": "ul",
           "items": [
             "DeepSeek V4.1 Flash 1214 Free, Hy4.1 flash Free, MiMo-V2.6-Flash Free",
-            "Muse Ember 1.1 Free, Tidepool Alpha Free, Flint 1.1 Free",
+            "Muse Ember 1.1 Free, Crux-Alpha Free, Flint 1.1 Free",
             "Hidden models Big Pickle and Iceman Free, Jev 1.13 Free",
             "Nemotron 3.5 Lightning / Super VL Free"
           ]
@@ -230,8 +230,8 @@
           "type": "ul",
           "items": [
             "**OpenCode only**: Claude Code, Codex and other tools can't call these free models.",
-            "**Regional and usage limits**: Muse Ember 1.1 Free is only available in certain regions; the two Nemotron 3.5 models are for trial/testing only — do not submit personal or confidential data.",
-            "**Data training & retention**: Big Pickle, Tidepool Alpha, Iceman and Flint 1.1 may use collected data to improve the model (Flint 1.1 retains data for 30 days); Muse Ember 1.1 Free retains data for 30 days and does not use it for training. Check the privacy table before sending sensitive code. Hy4.1 flash Free and DeepSeek V4.1 Flash 1214 Free are marked zero-retention and are not used for training."
+            "**Regional and usage limits**: Muse Ember 1.1 Free is only available in certain regions; Crux-Alpha Free and the two Nemotron 3.5 models are for trial/testing only — do not submit personal or confidential data. Crux-Alpha Free is hosted outside the US and EU and is not available in the US.",
+            "**Data training & retention**: Big Pickle, Crux-Alpha Free, Iceman and Flint 1.1 may use collected data to improve the model (Flint 1.1 retains data for 30 days); Muse Ember 1.1 Free retains data for 30 days and does not use it for training. Check the privacy table before sending sensitive code. Hy4.1 flash Free and DeepSeek V4.1 Flash 1214 Free are marked zero-retention and are not used for training."
           ]
         },
         {
